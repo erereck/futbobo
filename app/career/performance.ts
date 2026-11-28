@@ -65,6 +65,12 @@ export const LEAGUE_MARKET_MULTIPLIER: Record<string, number> = {
   "persian-gulf-pro-league": 0.3,
   "tunisia-ligue-1": 0.3,
   "primera-nacional": 0.16,
+  "romania-superliga": 0.42,
+  "bulgaria-first-league": 0.34,
+  "cyprus-first-division": 0.4,
+  "hungary-nb1": 0.42,
+  "costa-rica-primera": 0.26,
+  "thai-league-1": 0.32,
 };
 
 export function marketValue(overall: number, age: number, club: Club, reputation = 0, form?: Partial<PlayerStats>) {

@@ -55,7 +55,7 @@ const NAME_STYLES = {
 const COUNTRY_STYLE: Record<string, keyof typeof NAME_STYLES> = {
   portugal: "pt",
   argentina: "es", espanha: "es", uruguai: "es", chile: "es", colombia: "es", paraguai: "es", equador: "es",
-  peru: "es", mexico: "es", bolivia: "es", venezuela: "es",
+  peru: "es", mexico: "es", bolivia: "es", venezuela: "es", "costa-rica": "es",
   inglaterra: "en", eua: "en", escocia: "en", australia: "en", "nova-zelandia": "en", "africa-do-sul": "en",
   italia: "it",
   franca: "fr", belgica: "fr", suica: "fr", marrocos: "fr", tunisia: "fr",

@@ -22,6 +22,8 @@ type NameStyle =
   | "hebrew"
   | "arabic"
   | "persian"
+  | "romanian"
+  | "hungarian"
   | "african"
   | "japanese"
   | "korean"
@@ -253,7 +255,7 @@ const POOLS: Record<NameStyle, NamePool> = {
       "Al Rashid", "Al Shammari", "Al Sulaiti", "Al Dawsari", "Al Nuaimi", "Al Kuwari", "Al Busaidi", "Al Khaldi", "Darwish", "Faraj",
     ],
   },
-  // Irã: nomes e sobrenomes persas (a liga iraniana tem elenco próprio desde a v98).
+  // Irã: nomes e sobrenomes persas (a liga iraniana tem elenco próprio no jogo).
   persian: {
     first: [
       "Abolfazl", "Ali", "Alireza", "Amir", "Amirhossein", "Arash", "Aria", "Babak", "Behnam", "Danial",
@@ -266,6 +268,32 @@ const POOLS: Record<NameStyle, NamePool> = {
       "Karimi", "Kazemi", "Khalili", "Mahmoudi", "Mohammadi", "Moradi", "Mousavi", "Najafi", "Nazari", "Rahimi",
       "Rezaei", "Rostami", "Sadeghi", "Salehi", "Shariati", "Sharifi", "Shirazi", "Soltani", "Tabrizi", "Tehrani",
       "Yazdani", "Zare", "Zarei", "Esfahani", "Kermani",
+    ],
+  },
+  // Romênia e Moldávia: nomes romenos (a SuperLiga tem elenco próprio no jogo).
+  romanian: {
+    first: [
+      "Adrian", "Alexandru", "Andrei", "Bogdan", "Cătălin", "Ciprian", "Constantin", "Cosmin", "Cristian", "Daniel",
+      "Darius", "Denis", "Dragoș", "Florin", "Gabriel", "George", "Ionuț", "Iulian", "Marius", "Mihai",
+      "Nicolae", "Ovidiu", "Paul", "Radu", "Răzvan", "Robert", "Sergiu", "Sorin", "Ștefan", "Vlad",
+    ],
+    last: [
+      "Alexe", "Anghel", "Barbu", "Bălan", "Constantinescu", "Dumitrescu", "Dinu", "Florea", "Ghiță", "Ionescu",
+      "Lazăr", "Manea", "Marin", "Matei", "Mihăilă", "Moldovan", "Munteanu", "Neagu", "Nedelcu", "Olaru",
+      "Popa", "Popescu", "Rădulescu", "Rusu", "Stan", "Stanciu", "Stoica", "Tănase", "Toma", "Vasile",
+    ],
+  },
+  // Hungria: nomes húngaros (a NB I tem elenco próprio no jogo).
+  hungarian: {
+    first: [
+      "Ádám", "András", "Attila", "Balázs", "Bálint", "Barnabás", "Bence", "Botond", "Dániel", "Dávid",
+      "Dominik", "Gábor", "Gergő", "Kristóf", "Krisztián", "László", "Levente", "Márk", "Márton", "Máté",
+      "Milán", "Norbert", "Patrik", "Péter", "Roland", "Szabolcs", "Tamás", "Zoltán", "Zsolt", "Benedek",
+    ],
+    last: [
+      "Balogh", "Bognár", "Csizmadia", "Farkas", "Fekete", "Fodor", "Gál", "Horváth", "Juhász", "Kelemen",
+      "Kiss", "Kovács", "Lakatos", "Mészáros", "Molnár", "Nagy", "Németh", "Oláh", "Papp", "Pintér",
+      "Simon", "Somogyi", "Szabó", "Szalai", "Szilágyi", "Takács", "Tóth", "Varga", "Vincze", "Varró",
     ],
   },
   african: {
@@ -412,8 +440,8 @@ const COUNTRY_STYLE: Record<string, NameStyle> = {
   servia: "east-europe",
   ucrania: "east-europe",
   "republica-tcheca": "east-europe",
-  romenia: "east-europe",
-  hungria: "east-europe",
+  romenia: "romanian",
+  hungria: "hungarian",
   albania: "east-europe",
   bosnia: "east-europe",
   bulgaria: "east-europe",
@@ -422,7 +450,7 @@ const COUNTRY_STYLE: Record<string, NameStyle> = {
   "macedonia-do-norte": "east-europe",
   eslovaquia: "east-europe",
   eslovenia: "east-europe",
-  moldavia: "east-europe",
+  moldavia: "romanian",
   estonia: "east-europe",
   letonia: "east-europe",
   lituania: "east-europe",

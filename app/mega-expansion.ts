@@ -210,6 +210,41 @@ export const RIVALRIES: Rivalry[] = [
     "Na Primera Nacional, Atlanta x Chacarita lota o estádio como jogo de primeira",
     "O clássico do ascenso portenho promete arquibancada fervendo",
   ]},
+  { id: "sap-lda", clubIds: ["saprissa", "alajuelense"], name: "Saprissa x Alajuelense", nickname: "Clássico Nacional", intensity: 5, headlines: [
+    "Clássico Nacional: a Costa Rica inteira se divide entre roxo e rubro-negro",
+    "Saprissa e Alajuelense fazem o jogo que vale mais do que qualquer título",
+    "No Clássico Nacional, a Cueva e o Morera Soto nunca ficam em silêncio",
+  ]},
+  { id: "bur-por", clubIds: ["buriram-united", "port-fc-thailand"], name: "Buriram United x Port", nickname: "Duelo pelo topo da Tailândia", intensity: 3, headlines: [
+    "Buriram e Port se encaram de novo com a liga tailandesa em jogo",
+    "O Port tenta derrubar a hegemonia do Buriram no confronto direto",
+    "O duelo entre as duas forças do futebol tailandês lota o estádio",
+  ]},
+  { id: "fcsb-din", clubIds: ["fcsb", "dinamo-bucuresti"], name: "FCSB x Dínamo Bucareste", nickname: "Dérbi Eterno", intensity: 5, headlines: [
+    "Dérbi Eterno: Bucareste se divide entre o vermelho e azul e o vermelho e branco",
+    "FCSB e Dínamo fazem o clássico mais carregado de história da Romênia",
+    "No Dérbi Eterno, a tabela fica em segundo plano por noventa minutos",
+  ]},
+  { id: "cfr-ucl", clubIds: ["cfr-cluj", "universitatea-cluj"], name: "CFR Cluj x Universitatea Cluj", nickname: "Dérbi de Cluj", intensity: 3, headlines: [
+    "Dérbi de Cluj: a ferrovia contra a universidade na mesma cidade",
+    "CFR e U Cluj disputam a Transilvânia num jogo só",
+    "Cluj-Napoca acorda dividida no dia do clássico",
+  ]},
+  { id: "cska-lev", clubIds: ["cska-sofia", "levski-sofia"], name: "CSKA Sofia x Levski", nickname: "Dérbi Eterno búlgaro", intensity: 5, headlines: [
+    "Dérbi Eterno búlgaro: Sófia inteira escolhe um lado",
+    "CSKA e Levski fazem o jogo mais tenso do futebol búlgaro",
+    "No clássico de Sófia, o Ludogorets assiste de longe",
+  ]},
+  { id: "apoel-omo", clubIds: ["apoel", "omonia-nicosia"], name: "APOEL x Omonia", nickname: "Dérbi de Nicósia", intensity: 5, headlines: [
+    "Dérbi de Nicósia: amarelo e azul contra verde e branco no GSP lotado",
+    "APOEL e Omonia dividem a capital cipriota há décadas",
+    "O Dérbi de Nicósia costuma decidir o rumo da liga",
+  ]},
+  { id: "fer-ujp", clubIds: ["ferencvaros", "ujpest"], name: "Ferencváros x Újpest", nickname: "Dérbi de Budapeste", intensity: 4, headlines: [
+    "Dérbi de Budapeste: verde e branco contra roxo e branco",
+    "Ferencváros e Újpest reacendem a rivalidade mais antiga da Hungria",
+    "No Dérbi de Budapeste, o favoritismo do Ferencváros vale pouco",
+  ]},
 ];
 
 export function findRivalry(clubIdA: string, clubIdB: string): Rivalry | undefined {

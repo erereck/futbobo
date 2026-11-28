@@ -722,6 +722,7 @@ export const ALTERNATIVE_EXILE_LEAGUES = new Set([
   "saudi-pro-league", "j1-league", "k-league", "csl", "brasileirao-b", "championship", "botola-pro",
   "super-league-greece", "liga-boliviana", "liga-futve", "chance-liga",
   "qatar-stars-league", "uae-pro-league", "persian-gulf-pro-league", "tunisia-ligue-1",
+  "romania-superliga", "bulgaria-first-league", "cyprus-first-division", "hungary-nb1", "costa-rica-primera", "thai-league-1",
 ]);
 export function selectAlternativeExileOffers(state: GameState, salt: number) {
   if (state.agentCountryFocus && state.contractYears <= 0) {
