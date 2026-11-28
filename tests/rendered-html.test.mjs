@@ -914,6 +914,9 @@ test("expande o mercado para ligas e clubes das Américas", async () => {
     "../app/middle-east-2026-clubs.ts",
     "../app/tunisia-2026-clubs.ts",
     "../app/argentina-b-2026-clubs.ts",
+    "../app/eastern-europe-2026-clubs.ts",
+    "../app/costa-rica-2026-clubs.ts",
+    "../app/thailand-2026-clubs.ts",
   ].map((path) => readFile(new URL(path, import.meta.url), "utf8")))).join("\n");
 
   for (const leagueId of [
@@ -2697,7 +2700,7 @@ test("publica metadados completos para buscadores no dominio oficial", async () 
   assert.match(layout, /simulador de carreira de jogador de futebol/);
   assert.match(layout, /"@type": "VideoGame"/);
   assert.match(layout, /alternates:[\s\S]*canonical: "\/"/);
-  assert.match(layout, /1\.112 clubes, 58 ligas, 140 seleções/);
+  assert.match(layout, /1\.194 clubes, 64 ligas, 140 seleções/);
   assert.match(robots, /https:\/\/futbobo\.top\/sitemap\.xml/);
   assert.match(sitemap, /https:\/\/futbobo\.top\/copa\//);
   assert.match(sitemap, /https:\/\/futbobo\.top\/botao\//);

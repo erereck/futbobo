@@ -4,6 +4,9 @@ import { RUSSIA_UKRAINE_CLUBS } from "./russia-ukraine-2026-clubs";
 import { MIDDLE_EAST_CLUBS } from "./middle-east-2026-clubs";
 import { TUNISIA_CLUBS } from "./tunisia-2026-clubs";
 import { ARGENTINA_B_CLUBS } from "./argentina-b-2026-clubs";
+import { COSTA_RICA_CLUBS } from "./costa-rica-2026-clubs";
+import { THAILAND_CLUBS } from "./thailand-2026-clubs";
+import { EASTERN_EUROPE_CLUBS } from "./eastern-europe-2026-clubs";
 
 export type PositionKey =
   | "GOL"
@@ -403,6 +406,14 @@ export const LEAGUES: League[] = [
   { id: "liga-boliviana", countryId: "bolivia", name: "División Profesional", cupName: "Copa Bolivia", prestige: 1, championsPlaces: 0, europaPlaces: 0, conferencePlaces: 0 },
   { id: "liga-futve", countryId: "venezuela", name: "Liga FUTVE", cupName: "Copa Venezuela", prestige: 1, championsPlaces: 0, europaPlaces: 0, conferencePlaces: 0 },
   { id: "chance-liga", countryId: "republica-tcheca", name: "Chance Liga", cupName: "Copa MOL", prestige: 2, championsPlaces: 1, europaPlaces: 3, conferencePlaces: 5 },
+  // Leste europeu e Chipre (2026/27): destinos clássicos de brasileiros com vaga europeia.
+  { id: "romania-superliga", countryId: "romenia", name: "SuperLiga", cupName: "Cupa României", prestige: 2, championsPlaces: 1, europaPlaces: 1, conferencePlaces: 3 },
+  { id: "bulgaria-first-league", countryId: "bulgaria", name: "efbet Liga", cupName: "Copa da Bulgária", prestige: 1, championsPlaces: 1, europaPlaces: 1, conferencePlaces: 3 },
+  { id: "cyprus-first-division", countryId: "chipre", name: "Cypriot First Division", cupName: "Copa do Chipre", prestige: 2, championsPlaces: 1, europaPlaces: 1, conferencePlaces: 3 },
+  { id: "hungary-nb1", countryId: "hungria", name: "NB I", cupName: "Copa da Hungria", prestige: 1, championsPlaces: 1, europaPlaces: 1, conferencePlaces: 3 },
+  // Costa Rica (Concacaf) e Tailândia (AFC): `championsPlaces` conta as vagas no continental.
+  { id: "costa-rica-primera", countryId: "costa-rica", name: "Liga Promerica", cupName: "Torneo de Copa", prestige: 1, championsPlaces: 3, europaPlaces: 0, conferencePlaces: 0 },
+  { id: "thai-league-1", countryId: "tailandia", name: "Thai League 1", cupName: "Copa FA da Tailândia", prestige: 1, championsPlaces: 3, europaPlaces: 0, conferencePlaces: 0 },
 ];
 
 export function leagueById(id: string): League {
@@ -1308,6 +1319,11 @@ export const CLUBS: Club[] = [
   ...CROATIA_CLUBS,
   ...SERBIA_CLUBS,
   ...CZECH_CLUBS,
+  // Ligas novas sempre no fim: a posição de cada clube na lista entra nos sorteios
+  // (propostas, olheiros), e os clubes que já existiam mantêm os mesmos resultados.
+  ...COSTA_RICA_CLUBS,
+  ...THAILAND_CLUBS,
+  ...EASTERN_EUROPE_CLUBS,
 ];
 
 export const FORMATIONS: Formation[] = [

@@ -100,3 +100,55 @@ test("jogadores iranianos ganham nomes persas e os clássicos novos apontam para
   }
   assert.equal(new Set(RIVALRIES.map((item) => item.id)).size, RIVALRIES.length);
 });
+
+test("Romênia, Bulgária, Chipre, Hungria, Costa Rica e Tailândia: elencos, vagas e rotas", () => {
+  const { VERIFIED_CLUB_ASSET_IDS } = loadTs("app/verified-club-assets.ts");
+  const MORE = [
+    { id: "romania-superliga", countryId: "romenia", clubs: 16 },
+    { id: "bulgaria-first-league", countryId: "bulgaria", clubs: 14 },
+    { id: "cyprus-first-division", countryId: "chipre", clubs: 14 },
+    { id: "hungary-nb1", countryId: "hungria", clubs: 12 },
+    { id: "costa-rica-primera", countryId: "costa-rica", clubs: 10 },
+    { id: "thai-league-1", countryId: "tailandia", clubs: 16 },
+  ];
+  for (const { id, countryId, clubs } of MORE) {
+    assert.equal(LEAGUES.find((item) => item.id === id).countryId, countryId);
+    const members = CLUBS.filter((item) => item.leagueId === id);
+    assert.equal(members.length, clubs, `${id}: ${members.length} clubes`);
+    assert.equal(new Set(members.map((item) => item.abbr)).size, members.length, `${id}: siglas únicas`);
+    for (const member of members) {
+      assert.equal(member.countryId, countryId, member.id);
+      assert.match(member.primary, /^#[0-9a-f]{6}$/i, member.id);
+      assert.ok(member.strength >= 50 && member.strength <= 80, `${member.id}: ${member.strength}`);
+    }
+    assert.ok(academy.PLAYABLE_ACADEMY_COUNTRIES.includes(countryId), countryId);
+  }
+  // Europa: campeão na Champions, copa na Europa League, 2º e 3º na Conference.
+  const hungary = LEAGUES.find((item) => item.id === "hungary-nb1");
+  assert.equal(academy.continentalSlotAfterSeason(club("ferencvaros"), hungary, true, false, 1), "champions");
+  assert.equal(academy.continentalSlotAfterSeason(club("ujpest"), hungary, false, true, 6), "europa");
+  assert.equal(academy.continentalSlotAfterSeason(club("ujpest"), hungary, false, false, 3), "conference");
+  assert.equal(academy.continentalSlotAfterSeason(club("ujpest"), hungary, false, false, 4), null);
+  // Concacaf e AFC: os três primeiros.
+  const costaRica = LEAGUES.find((item) => item.id === "costa-rica-primera");
+  assert.equal(academy.continentalSlotAfterSeason(club("herediano"), costaRica, false, false, 3), "concacaf");
+  assert.equal(academy.continentalSlotAfterSeason(club("herediano"), costaRica, false, false, 4), null);
+  const thailand = LEAGUES.find((item) => item.id === "thai-league-1");
+  assert.equal(academy.continentalSlotAfterSeason(club("port-fc-thailand"), thailand, false, false, 3), "asian");
+  // Rotas de base dos vizinhos e nomes do país.
+  assert.equal(academy.defaultAcademyCountry("honduras"), "costa-rica");
+  assert.equal(academy.defaultAcademyCountry("vietna"), "tailandia");
+  assert.equal(academy.defaultAcademyCountry("moldavia"), "romenia");
+  assert.equal(nameStyleForNationality("romenia"), "romanian");
+  assert.equal(nameStyleForNationality("moldavia"), "romanian");
+  assert.equal(nameStyleForNationality("hungria"), "hungarian");
+  assert.equal(nameStyleForNationality("bulgaria"), "east-europe");
+  // Clássicos e escudos (o do Dunav é todo branco e some no papel: fica com a sigla).
+  for (const id of ["sap-lda", "bur-por", "fcsb-din", "cfr-ucl", "cska-lev", "apoel-omo", "fer-ujp"]) {
+    const rivalry = RIVALRIES.find((item) => item.id === id);
+    assert.ok(rivalry, id);
+    for (const clubId of rivalry.clubIds) assert.ok(club(clubId), `${id}: ${clubId}`);
+  }
+  for (const id of ["ferencvaros", "saprissa", "buriram-united", "ludogorets", "apoel", "fcsb"]) assert.ok(VERIFIED_CLUB_ASSET_IDS.has(id), id);
+  assert.equal(VERIFIED_CLUB_ASSET_IDS.has("dunav-ruse"), false);
+});

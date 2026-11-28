@@ -4987,6 +4987,411 @@
       "providerId": "135157",
       "providerName": "Colón",
       "source": "https://r2.thesportsdb.com/images/media/team/badge/88icw21794091587.png"
+    },
+    "saprissa": {
+      "providerId": "139011",
+      "providerName": "Deportivo Saprissa",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/tvj33z1707630611.png"
+    },
+    "alajuelense": {
+      "providerId": "139703",
+      "providerName": "Alajuelense",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/zi9ft21707630526.png"
+    },
+    "herediano": {
+      "providerId": "139105",
+      "providerName": "Herediano",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/20qq911582143301.png"
+    },
+    "cartagines": {
+      "providerId": "139705",
+      "providerName": "Cartaginés",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/0mo64x1589122311.png"
+    },
+    "sporting-fc-costa-rica": {
+      "providerId": "140122",
+      "providerName": "Sporting San José",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/7wzxlo1606770023.png"
+    },
+    "puntarenas-fc": {
+      "providerId": "146464",
+      "providerName": "Puntarenas",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/ljzov51657724106.png"
+    },
+    "perez-zeledon": {
+      "providerId": "139707",
+      "providerName": "Pérez Zeledón",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/rbsepr1589122379.png"
+    },
+    "ad-san-carlos": {
+      "providerId": "139010",
+      "providerName": "San Carlos",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/v7hikt1606772054.png"
+    },
+    "inter-san-carlos": {
+      "providerId": "155931",
+      "providerName": "Inter de San Carlos",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/9doqdz1781200489.png"
+    },
+    "escorpiones-belen": {
+      "providerId": "156436",
+      "providerName": "Escorpiones de Belén",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/aeng4x1785697969.png"
+    },
+    "buriram-united": {
+      "providerId": "139208",
+      "providerName": "Buriram United",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/0z45791784587806.png"
+    },
+    "port-fc-thailand": {
+      "providerId": "139221",
+      "providerName": "Port",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/fmn4hj1582396491.png"
+    },
+    "bangkok-united": {
+      "providerId": "139222",
+      "providerName": "Bangkok United",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/1jsiim1582396416.png"
+    },
+    "bg-pathum-united": {
+      "providerId": "139227",
+      "providerName": "BG Pathum United",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/pyrvk31582396407.png"
+    },
+    "ratchaburi-fc": {
+      "providerId": "139217",
+      "providerName": "Ratchaburi",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/ry5yrz1720546386.png"
+    },
+    "pt-prachuap": {
+      "providerId": "139210",
+      "providerName": "Prachuap",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/w54llu1720546281.png"
+    },
+    "chiangrai-united": {
+      "providerId": "139019",
+      "providerName": "Chiangrai United",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/rtw1vo1580936277.png"
+    },
+    "chonburi-fc": {
+      "providerId": "139209",
+      "providerName": "Chonburi",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/ik5ifa1748658144.png"
+    },
+    "lamphun-warriors": {
+      "providerId": "143534",
+      "providerName": "Lamphun Warrior",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/7sj4f81629159125.png"
+    },
+    "ayutthaya-united": {
+      "providerId": "139239",
+      "providerName": "Ayutthaya United",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/mznhmk1721839289.png"
+    },
+    "uthai-thani-fc": {
+      "providerId": "139235",
+      "providerName": "Uthai Thani",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/2sak4y1639569612.png"
+    },
+    "sukhothai-fc": {
+      "providerId": "139211",
+      "providerName": "Sukhothai",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/bshsc21582396522.png"
+    },
+    "rayong-fc": {
+      "providerId": "139232",
+      "providerName": "Rayong",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/5838er1748657207.png"
+    },
+    "sisaket-united": {
+      "providerId": "149121",
+      "providerName": "Sisaket United",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/r4xufp1721812978.png"
+    },
+    "rasisalai-united": {
+      "providerId": "152721",
+      "providerName": "Rasisalai United",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/5nwvub1754281585.png"
+    },
+    "pattani-fc": {
+      "providerId": "152723",
+      "providerName": "Pattani",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/ej9tgg1754281976.png"
+    },
+    "fcsb": {
+      "providerId": "134005",
+      "providerName": "FCSB",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/123g021759420850.png"
+    },
+    "universitatea-craiova": {
+      "providerId": "138188",
+      "providerName": "Universitatea Craiova",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/1jdz2y1579793710.png"
+    },
+    "cfr-cluj": {
+      "providerId": "133955",
+      "providerName": "CFR Cluj",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/81uzfv1507891573.png"
+    },
+    "rapid-bucuresti": {
+      "providerId": "134017",
+      "providerName": "Rapid București",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/0qejdm1638479382.png"
+    },
+    "dinamo-bucuresti": {
+      "providerId": "134121",
+      "providerName": "Dinamo București",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/3x3m7i1782636831.png"
+    },
+    "universitatea-cluj": {
+      "providerId": "138198",
+      "providerName": "Universitatea Cluj",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/fn9rwv1579794565.png"
+    },
+    "farul-constanta": {
+      "providerId": "138926",
+      "providerName": "Farul Constanța",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/37r50u1638479392.png"
+    },
+    "petrolul-ploiesti": {
+      "providerId": "134398",
+      "providerName": "Petrolul Ploiești",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/mv8kh01656874656.png"
+    },
+    "corvinul-hunedoara": {
+      "providerId": "147629",
+      "providerName": "Corvinul Hunedoara",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/4xsvhl1690278556.png"
+    },
+    "arges-pitesti": {
+      "providerId": "138932",
+      "providerName": "Argeș Pitești",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/vjy06i1580765128.png"
+    },
+    "uta-arad": {
+      "providerId": "138924",
+      "providerName": "UTA Arad",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/m310bo1638479358.png"
+    },
+    "sepsi-osk": {
+      "providerId": "138192",
+      "providerName": "Sepsi OSK",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/ggoh1h1638479369.png"
+    },
+    "otelul-galati": {
+      "providerId": "135929",
+      "providerName": "Oțelul Galați",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/cfkqt61770049560.png"
+    },
+    "fc-botosani": {
+      "providerId": "138191",
+      "providerName": "Botoșani",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/1volx41719994247.png"
+    },
+    "fc-voluntari": {
+      "providerId": "138197",
+      "providerName": "Voluntari",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/ar8p2o1770089409.png"
+    },
+    "csikszereda": {
+      "providerId": "138930",
+      "providerName": "Csíkszereda Miercurea Ciuc",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/cbjteh1730928843.png"
+    },
+    "ludogorets": {
+      "providerId": "133981",
+      "providerName": "Ludogorets Razgrad",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/35cw6l1752946925.png"
+    },
+    "levski-sofia": {
+      "providerId": "134085",
+      "providerName": "Levski Sofia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/9krgx71781149189.png"
+    },
+    "cska-sofia": {
+      "providerId": "134088",
+      "providerName": "CSKA Sofia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/e9tykm1752947048.png"
+    },
+    "cska-1948": {
+      "providerId": "140107",
+      "providerName": "CSKA 1948",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/sk7o651690873092.png"
+    },
+    "botev-plovdiv": {
+      "providerId": "134343",
+      "providerName": "Botev Plovdiv",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/zcl7mx1789528416.png"
+    },
+    "lokomotiv-plovdiv": {
+      "providerId": "134092",
+      "providerName": "Lokomotiv Plovdiv",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/6gblh81639568003.png"
+    },
+    "arda-kardzhali": {
+      "providerId": "137916",
+      "providerName": "Arda Kardzhali",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/cd9dbr1753610663.png"
+    },
+    "cherno-more": {
+      "providerId": "137915",
+      "providerName": "Cherno More",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/2x9ixx1579033375.png"
+    },
+    "slavia-sofia": {
+      "providerId": "137914",
+      "providerName": "Slavia Sofia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/g3sbd81579033347.png"
+    },
+    "lokomotiv-sofia": {
+      "providerId": "140769",
+      "providerName": "Lokomotiv Sofia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/libst41614288023.png"
+    },
+    "spartak-varna": {
+      "providerId": "142832",
+      "providerName": "Spartak Varna",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/y2j4f31626443568.png"
+    },
+    "botev-vratsa": {
+      "providerId": "137920",
+      "providerName": "Botev Vratsa",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/qqbnti1726156886.png"
+    },
+    "septemvri-sofia": {
+      "providerId": "140036",
+      "providerName": "Septemvri Sofia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/3ss1da1594300740.png"
+    },
+    "pafos-fc": {
+      "providerId": "137928",
+      "providerName": "Pafos",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/xom9xf1579036010.png"
+    },
+    "omonia-nicosia": {
+      "providerId": "133986",
+      "providerName": "Omonia Nicosia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/nmd7vt1779579017.png"
+    },
+    "apoel": {
+      "providerId": "133999",
+      "providerName": "APOEL Nicosia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/j5m0pu1779579095.png"
+    },
+    "aek-larnaca": {
+      "providerId": "136251",
+      "providerName": "AEK Larnaca",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/150a2b1544814418.png"
+    },
+    "apollon-limassol": {
+      "providerId": "134407",
+      "providerName": "Apollon Limassol",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/17nj4k1511608842.png"
+    },
+    "aris-limassol": {
+      "providerId": "141094",
+      "providerName": "Aris Limassol",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/14iqnt1615835212.png"
+    },
+    "ael-limassol": {
+      "providerId": "137922",
+      "providerName": "AEL Limassol",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/kijo451579035930.png"
+    },
+    "anorthosis": {
+      "providerId": "133994",
+      "providerName": "Anorthosis Famagusta",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/gwf24l1627657894.png"
+    },
+    "olympiakos-nicosia": {
+      "providerId": "137927",
+      "providerName": "Olympiakos Nicosia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/mmo0kb1678201580.png"
+    },
+    "nea-salamina": {
+      "providerId": "137926",
+      "providerName": "Nea Salamis Famagusta",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/vup1i81656016654.png"
+    },
+    "omonia-aradippou": {
+      "providerId": "141101",
+      "providerName": "Omonia Aradippou",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/a7kaix1615835243.png"
+    },
+    "omonia-29m": {
+      "providerId": "143789",
+      "providerName": "Omonia 29M",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/1rijst1707410501.png"
+    },
+    "karmiotissa": {
+      "providerId": "140064",
+      "providerName": "Karmiotissa",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/1ggzz81787590345.png"
+    },
+    "krasava-ypsonas": {
+      "providerId": "141098",
+      "providerName": "Krasava Ypsonas",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/n9fcdh1731012337.png"
+    },
+    "ferencvaros": {
+      "providerId": "134620",
+      "providerName": "Ferencváros",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/wk17od1688115265.png"
+    },
+    "eto-gyor": {
+      "providerId": "134314",
+      "providerName": "Győri ETO",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/mk29081781160208.png"
+    },
+    "puskas-akademia": {
+      "providerId": "138182",
+      "providerName": "Puskás Akadémia",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/mojpg21625319167.png"
+    },
+    "debrecen": {
+      "providerId": "133945",
+      "providerName": "Debrecen",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/0e2yn71579728606.png"
+    },
+    "paksi-fc": {
+      "providerId": "138185",
+      "providerName": "Paks",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/kos9hc1604523576.png"
+    },
+    "ujpest": {
+      "providerId": "138183",
+      "providerName": "Újpest",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/03bmx91688115233.png"
+    },
+    "kispest-honved": {
+      "providerId": "134070",
+      "providerName": "Budapest Honvéd",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/9bskph1775184882.png"
+    },
+    "mtk-budapest": {
+      "providerId": "134028",
+      "providerName": "MTK Budapest",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/brw5tj1688115226.png"
+    },
+    "vasas": {
+      "providerId": "141231",
+      "providerName": "Vasas",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/603lg81617288485.png"
+    },
+    "zalaegerszeg": {
+      "providerId": "138186",
+      "providerName": "Zalaegerszeg",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/nvno281579728587.png"
+    },
+    "kisvarda": {
+      "providerId": "138184",
+      "providerName": "Kisvárda",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/gn4jb31604523586.png"
+    },
+    "nyiregyhaza-spartacus": {
+      "providerId": "141223",
+      "providerName": "Nyíregyháza",
+      "source": "https://r2.thesportsdb.com/images/media/team/badge/un2th71617288448.png"
     }
   },
   "flags": {
