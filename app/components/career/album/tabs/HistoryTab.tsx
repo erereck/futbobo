@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import type { Club } from "../../../../game-data";
 import { countryById } from "../../../../game-data";
 import type { GameState, SeasonRecord } from "../../../../career/model";
+import type { HeadlineFormat, PressClipping } from "../../../../career/headlines/model";
 import { clubById } from "../../../../career/shared";
 import { seasonAverageRating } from "../../../../career/performance";
 import { ClubBadge, NationBadge } from "../../CareerPrimitives";
@@ -24,9 +25,15 @@ function strongestAward(awards: string[]) {
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 const TILTS = ["-1.4deg", ".9deg", "-.6deg", "1.3deg", "-1deg", ".5deg"];
+const CLIPPING_SOURCE: Record<HeadlineFormat, string> = {
+  newspaper: "Jornal", tabloid: "Jornal popular", magazine: "Revista", reels: "Vídeo", tv: "Plantão", panel: "Mesa redonda", radio: "Rádio",
+  phone: "Celular", chat: "Grupo da torcida",
+};
 
 /** Aba Histórico: a carreira como coleção, uma figurinha por temporada. */
-export default function HistoryTab({ game, club }: { game: GameState; club: Club }) {
+export default function HistoryTab({ game, club, onOpenClipping }: { game: GameState; club: Club; onOpenClipping?: (clipping: PressClipping) => void }) {
+  // Os recortes mais recentes primeiro (a edição de cada temporada fica junta).
+  const clippings = useMemo(() => [...(game.headlineArchive ?? [])].reverse(), [game.headlineArchive]);
   const seasons = useMemo(() => game.history.map((record, index) => {
     const previous = index > 0 ? game.history[index - 1] : null;
     const seasonClub = clubById(record.clubId);
@@ -129,6 +136,22 @@ export default function HistoryTab({ game, club }: { game: GameState; club: Club
                 <li key={milestone.label}>
                   <time className={styles.num}>{milestone.season}</time>
                   <span><strong>{milestone.label}</strong>{milestone.detail}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {clippings.length > 0 && (
+          <section className={styles.clippings} aria-labelledby="recortes-titulo">
+            <BlockTitle id="recortes-titulo" note={plural(clippings.length, "notícia guardada", "notícias guardadas")}>Recortes</BlockTitle>
+            <ol>
+              {clippings.map((clipping, index) => (
+                <li key={clipping.id} style={{ "--tilt": TILTS[index % TILTS.length] } as CSSProperties}>
+                  <button type="button" className={styles.clipping} onClick={() => onOpenClipping?.(clipping)} disabled={!onOpenClipping}>
+                    <span className={styles.clippingMeta}><time className={styles.num}>{clipping.season}</time>{CLIPPING_SOURCE[clipping.format]} · {clipping.kicker}</span>
+                    <strong>{clipping.title}</strong>
+                  </button>
                 </li>
               ))}
             </ol>

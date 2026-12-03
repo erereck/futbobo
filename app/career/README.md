@@ -19,6 +19,7 @@ O `app/page.tsx` é apenas a entrada da rota. A implementação da carreira fica
 - `special-training.ts`: Treino especial da QUADRA, grátis. Duas fases sorteadas pela seed e pela temporada, 3 jogadas em cada; 3★ nas duas dá +1 OVR, no padrão do "Salto de nível". Uma vez por ciclo, fora do desafio e só com WebGL.
 - `scorebobo-track.ts` e `special-training-status.ts`: as partes que o save e a loja usam (ids e nomes da trilha; a situação do treino). Ficam fora de `youth-play.ts` e `special-training.ts`, que seguem reexportando, para que as transições só baixem com os painéis sob demanda.
 - `simulation.ts`: resolução da temporada e simulação Monte Carlo.
+- `headlines/`: "A temporada nas manchetes". Ver a seção própria abaixo.
 
 A interface está em `app/components/career/`:
 
@@ -27,6 +28,7 @@ A interface está em `app/components/career/`:
 - `TransferMarketScreen.tsx`: janela enxuta de propostas; consome propostas prontas do domínio e deixa contrato/detalhes sob demanda.
 - `PressConferenceDialog.tsx`: pergunta focada para todos os tipos de coletiva.
 - `CycleShopDialog.tsx`: loja `QUADRA`, aberta entre ciclos de quatro temporadas.
+- `press/PressEdition.tsx`: a edição de manchetes que abre antes do resumo da temporada (e reabre recortes do arquivo). Cada formato fica em `press/formats/`.
 
 ## Mercado e compatibilidade
 
@@ -45,6 +47,16 @@ Uma saída forçada de jogador sub-20 vira `youthLoanDecision`: o mercado oferec
 Cada carreira possui seu próprio `worldPlayers`, portanto slots nunca compartilham IDs ou evolução. A maior parte do universo fica em `population`, como coortes agregadas; `players` contém apenas a camada promovida e persistente. Rivais continuam sendo o contrato antigo da carreira, ligados por `rivalLinks`, e podem migrar gradualmente sem quebrar saves ou eventos existentes.
 
 O avanço é idempotente por `lastAdvancedSeason`. Nomes conhecidos de cerimônias podem ser resolvidos ou promovidos com `ensureKnownWorldPlayer`, enquanto `recordWorldPlayerHonor` registra prêmio ou taça sem conhecer critérios, rankings ou interface.
+
+## Manchetes da temporada
+
+Depois de uma temporada memorável, antes do resumo, abre uma edição com as histórias do ano em nove formatos: jornal, jornal popular, revista, vídeo (reels), plantão de TV, mesa redonda, rádio, celular e grupo da torcida.
+
+- `headlines/ledger.ts` lê a temporada (finais do botão, jogos derivados, seleção, ex-clubes, empréstimo) e `headlines/triggers.ts` decide as histórias: 48 tipos, de "4+ gols em decisões" e "lei do ex" a "emprestado que marca no rival do dono do passe". Saem no máximo `MAX_HEADLINES_PER_SEASON` por temporada, por prioridade, uma por família.
+- O save guarda só a semente (`HeadlineSeed`: tipo, formato, números, partida em foco). O texto é montado na hora por `headlines/copy/`, de forma determinística: reabrir um recorte mostra a mesma matéria.
+- Os textos ficam em `headlines/copy/kinds/*.ts`, um livro por família, carregados sob demanda (`import()`), para não pesar no carregamento da carreira. `copy/media.ts` tem jornais, canais, programas e perfis, todos fictícios.
+- `headlineArchive` guarda os recortes lidos (aba Histórico, "Recortes"); `headlinesSeenSeason` impede que a edição abra duas vezes.
+- `/prototipo-manchetes` (fora do índice) abre qualquer tipo, em qualquer formato e cenário. `node scripts/check-headline-copy.mjs` renderiza todos os textos e acusa marcador sobrando, artigo duplicado ou título longo demais.
 
 ## Regra para novos updates
 

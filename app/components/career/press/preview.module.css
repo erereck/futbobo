@@ -1,0 +1,53 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--grain), var(--desk);
+  color: var(--ink);
+  font-family: var(--font-text);
+}
+.panel {
+  display: grid;
+  gap: 14px;
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  padding: 22px;
+  background: var(--grain), var(--paper);
+  box-shadow: 0 12px 30px rgba(20, 24, 22, .22);
+}
+.panel h1 {
+  margin: 0;
+  font: 800 30px / 1 var(--font-display);
+  font-stretch: 80%;
+}
+.panel p { margin: 0; color: var(--ink-2); }
+.panel label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+.panel select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.actions button {
+  flex: 1;
+  min-height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font: 800 15px var(--font-text);
+  cursor: pointer;
+}
+.actions button + button { background: var(--paper); }

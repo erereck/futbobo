@@ -383,6 +383,60 @@
 }
 .milestones strong { display: block; font-weight: 650; color: var(--ink); }
 
+/* ───────────── recortes de jornal ───────────── */
+.clippings { display: grid; gap: 8px; }
+.clippings ol {
+  display: grid;
+  gap: 10px;
+  max-height: 340px;
+  margin: 0;
+  padding: 4px 4px 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+.clipping {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px 12px;
+  border: 0;
+  background: var(--grain), #f4f1e6;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .08), 0 4px 10px rgba(22, 22, 22, .14);
+  transform: rotate(calc(var(--tilt, 0deg) * .5));
+  clip-path: polygon(0 3%, 6% 0, 18% 2%, 34% 0, 52% 3%, 70% 0, 88% 2%, 100% 0, 99% 50%, 100% 97%, 84% 100%, 62% 97%, 40% 100%, 20% 97%, 0 100%, 1% 50%);
+  cursor: pointer;
+  transition: transform .15s var(--ease-out);
+}
+.clipping:hover { transform: rotate(0deg) translateY(-1px); }
+.clipping:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.clipping:disabled { cursor: default; }
+.clipping strong {
+  font: 800 16px / 1.12 var(--font-display);
+  font-stretch: 80%;
+}
+.clippingMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.clippingMeta time {
+  padding: 0 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  color: var(--ink);
+  font: 800 12px var(--font-display);
+}
+@media (prefers-reduced-motion: reduce) {
+  .clipping { transition: none; }
+}
+
 /* próximos anos: espaços vazios esperando figurinha */
 .futureSlot {
   align-self: stretch;
