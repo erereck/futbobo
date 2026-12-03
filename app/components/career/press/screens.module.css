@@ -583,7 +583,6 @@
 .panelPoll p { margin: 0; }
 .panelPollLabel { font: 700 12px var(--font-text); color: var(--yellow); }
 .panelPollQuestion { font: 800 17px / 1.2 var(--font-display); }
-.panelPoll > div { color: var(--ink); }
 .panelHashtag { font-size: 12px; opacity: .75; }
 
 @media (max-width: 760px) {

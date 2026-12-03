@@ -135,10 +135,13 @@ export const KIND_FORMATS: Record<HeadlineKind, Partial<Record<HeadlineFormat, n
 };
 
 const CONTINENTAL_IDS = new Set(["libertadores", "sudamericana", "championsLeague", "europaLeague", "conferenceLeague", "concacafChampions", "afcChampions", "cafChampions"]);
+/** Nota da temporada para a manchete de taça (a mediana das carreiras fica perto de 7,8). */
+const SOLID_RATING = 6.8;
+const BIG_RATING = 7.4;
 const GOAL_MILESTONES = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
 const CLEAN_SHEET_MILESTONES = [100, 200, 300, 400];
-export const MAX_HEADLINES_PER_SEASON = 3;
-const MIN_PRIORITY = [46, 58, 72];
+/** Piso de relevância: sai toda história acima dele (uma por família), sem teto por temporada. */
+export const MIN_HEADLINE_SCORE = 46;
 
 /** Histórias que cansam quando se repetem: cada vez anterior na carreira tira esses pontos. */
 const REPEAT_DECAY: Partial<Record<HeadlineKind, number>> = {
@@ -198,6 +201,15 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
   const titles = record.competitions.filter((competition) => competition.champion);
   const nationalTitle = ledger.nationalRecord?.champion ? ledger.nationalRecord : null;
   const titleCount = titles.length + (nationalTitle ? 1 : 0);
+  // Taça não basta: a manchete trata o jogador como peça do título, então ele precisa ter jogado
+  // uma temporada de verdade (titular ou rodando, nota sólida) e, nas taças grandes, ter decidido.
+  const regular = record.appearances >= 15 && record.squadRole !== "reserva" && record.squadRole !== "promessa";
+  const solidSeason = regular && rating >= SOLID_RATING;
+  const bigSeason = regular && rating >= BIG_RATING;
+  // Título só pela seleção: o que conta é ter jogado o torneio, não a temporada do clube.
+  const nationalTitlePlayed = (ledger.nationalRecord?.tournamentStats?.appearances ?? 0) >= 3;
+  const decisiveIn = (match: KeyMatch | undefined) => Boolean(match && match.won && playedMatch(match)
+    && (match.playerGoals + match.playerAssists >= 1 || (keeper && (match.goalsAgainst === 0 || match.decision === "penalties"))));
 
   // ───────────── decisões ─────────────
   const decisionGoals = sum(decisions, "playerGoals");
@@ -218,7 +230,7 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
       n: { matchGoals: hatTrick.playerGoals },
     });
   }
-  const shootout = decisions.find((match) => match.won && match.decision === "penalties");
+  const shootout = decisions.find((match) => match.won && match.decision === "penalties" && (keeper || match.playerGoals + match.playerAssists >= 1));
   if (shootout) {
     drafts.push({
       kind: "final-penalty-hero", family: "decisions-pens", priority: keeper ? 72 : 52 + (shootout.playerGoals > 0 ? 6 : 0),
@@ -254,14 +266,14 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
   const continental = titles.find((competition) => CONTINENTAL_IDS.has(competition.id));
   const leagueTitle = titles.find((competition) => competition.id === "domesticLeague");
   const finalFor = (name: string) => clubDecisions.find((match) => match.competition === name && isFinal(match));
-  if (titles.length >= 3) {
+  if (titles.length >= 3 && solidSeason) {
     drafts.push({
       kind: "treble", family: "titles", priority: 80 + (continental ? 8 : 0) + (titles.length - 3) * 3,
       competition: (continental ?? leagueTitle ?? titles[0]).name,
       n: { clubTitles: titles.length },
       t: { titleList: titles.map((competition) => competition.name).join(", ") },
     });
-  } else if (titles.length === 2 && leagueTitle) {
+  } else if (titles.length === 2 && leagueTitle && solidSeason) {
     const other = titles.find((competition) => competition.id !== "domesticLeague");
     drafts.push({
       kind: "double", family: "titles", priority: continental ? 74 : 64,
@@ -269,19 +281,22 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
       t: { titleList: titles.map((competition) => competition.name).join(" e "), league: leagueTitle.name },
     });
   }
-  if (continental) {
-    const final = finalFor(continental.name);
+  const continentalFinal = continental ? finalFor(continental.name) : undefined;
+  // Um gol na final com temporada apagada não faz de ninguém o herói da taça.
+  if (continental && solidSeason && (bigSeason || decisiveIn(continentalFinal))) {
+    const final = continentalFinal;
     drafts.push({
       kind: "continental-glory", family: "titles", priority: 74 + (final && final.playerGoals > 0 ? 6 : 0) + (continental.id === "championsLeague" || continental.id === "libertadores" ? 3 : 0),
       competition: continental.name, matches: final ? [final] : [], opponentId: final?.opponentId, opponentType: final ? "club" : undefined,
     });
   }
   const mundial = titles.find((competition) => competition.id === "mundial");
-  if (mundial) {
-    const final = finalFor(mundial.name);
+  const mundialFinal = mundial ? finalFor(mundial.name) : undefined;
+  if (mundial && solidSeason && (bigSeason || decisiveIn(mundialFinal))) {
+    const final = mundialFinal;
     drafts.push({ kind: "club-world-champion", family: "world-club", priority: 80, competition: mundial.name, matches: final ? [final] : [], opponentId: final?.opponentId, opponentType: final ? "club" : undefined });
   }
-  if (titleCount > 0 && !previousTitles(state, season)) {
+  if (titleCount > 0 && !previousTitles(state, season) && (solidSeason || (titles.length === 0 && nationalTitle && nationalTitlePlayed))) {
     drafts.push({ kind: "first-title", family: "titles", priority: 58, competition: (titles[0]?.name ?? nationalTitle?.name) || "", n: { national: titles[0] ? 0 : 1 } });
   }
   if (record.promotion && (record.goals >= 12 || (keeper && record.cleanSheets >= 12) || rating >= 7.3)) {
@@ -289,11 +304,11 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
   }
   if (leagueTitle && club) {
     const leagueTop = Math.max(...clubsInLeagueStrength(ledger.leagueId));
-    if (club.strength <= leagueTop - 9) {
+    if (club.strength <= leagueTop - 9 && solidSeason) {
       drafts.push({ kind: "underdog-title", family: "titles", priority: 70 + Math.min(8, leagueTop - 9 - club.strength), competition: leagueTitle.name, n: { gap: leagueTop - club.strength } });
     }
   }
-  if (club && club.id === state.academyClubId && titleCount > 0 && state.history.some((item) => item.season < season && item.clubId && item.clubId !== club.id)) {
+  if (club && club.id === state.academyClubId && titleCount > 0 && solidSeason && state.history.some((item) => item.season < season && item.clubId && item.clubId !== club.id)) {
     const away = state.history.filter((item) => item.season < season && item.clubId && item.clubId !== club.id);
     const awayClubs = [...new Set(away.slice().reverse().map((item) => clubById(item.clubId)?.shortName).filter(Boolean))].slice(0, 3) as string[];
     drafts.push({
@@ -316,7 +331,7 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
       t: { stageLabel: worldCup.stage },
     });
   }
-  if (worldCup?.champion) {
+  if (worldCup?.champion && (wc?.appearances ?? 0) >= 3) {
     const final = nationalDecisions.find((match) => match.competition === "Copa do Mundo" && isFinal(match));
     drafts.push({
       kind: "world-cup-champion", family: "wc-title", priority: 94,
@@ -328,8 +343,12 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
     drafts.push({ kind: "world-cup-flop", family: "wc-production", priority: 48, competition: "Copa do Mundo", n: { wcGoals: wc.goals, wcAssists: wc.assists, wcGames: wc.appearances }, t: { stageLabel: worldCup.stage } });
   }
   const nationalRecord = ledger.nationalRecord;
-  if (nationalRecord?.champion && nationalRecord.name !== "Copa do Mundo" && isMajorNationalTournament(nationalRecord.name)) {
-    const final = nationalDecisions.find((match) => match.competition === nationalRecord.name && isFinal(match));
+  const majorFinal = nationalRecord ? nationalDecisions.find((match) => match.competition === nationalRecord.name && isFinal(match)) : undefined;
+  const majorStats = nationalRecord?.tournamentStats;
+  const majorProduction = (majorStats?.goals ?? 0) + (majorStats?.assists ?? 0);
+  if (nationalRecord?.champion && nationalRecord.name !== "Copa do Mundo" && isMajorNationalTournament(nationalRecord.name)
+    && (decisiveIn(majorFinal) || majorProduction >= 3 || (keeper && (majorStats?.appearances ?? 0) >= 4))) {
+    const final = majorFinal;
     drafts.push({
       kind: "national-major-hero", family: "national-title", priority: 70 + Math.min(8, ((final?.playerGoals ?? 0) + (final?.playerAssists ?? 0)) * 3),
       competition: nationalRecord.name, matches: final ? [final] : [], opponentId: final?.opponentId, opponentType: final ? "country" : undefined,
@@ -431,7 +450,9 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
     if (derbyHatTrick) {
       drafts.push({ kind: "derby-hat-trick", family: "derby", priority: 82 + (derbyHatTrick.playerGoals - 3) * 3, opponentId: derbyHatTrick.opponentId, opponentType: "club", matches: [derbyHatTrick], competition: derbyHatTrick.competition, derby: derbyOf(derbyHatTrick.opponentId), n: { matchGoals: derbyHatTrick.playerGoals } });
     }
-    const derbyFinal = bestBy(derbyDecisions.filter(isFinal), (match) => Number(match.won) * 10 + match.playerGoals);
+    const contributed = (match: KeyMatch) => match.playerGoals + match.playerAssists >= 1 || (keeper && match.goalsAgainst === 0);
+    // Vitória na final só vira manchete dele se ele participou; derrota é drama de qualquer jeito.
+    const derbyFinal = bestBy(derbyDecisions.filter((match) => isFinal(match) && (!match.won || contributed(match))), (match) => Number(match.won) * 10 + match.playerGoals);
     if (derbyFinal) {
       drafts.push({
         kind: "derby-final", family: "derby", priority: derbyFinal.won ? 84 + derbyFinal.playerGoals : 58,
@@ -462,7 +483,7 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
     // ───────────── rival pessoal ─────────────
     const activeRivals = state.rivals.filter((rival) => rival.active && rival.currentClubId);
     for (const rival of activeRivals) {
-      const final = clubDecisions.find((match) => match.opponentId === rival.currentClubId && match.won && playedMatch(match));
+      const final = clubDecisions.find((match) => match.opponentId === rival.currentClubId && match.won && playedMatch(match) && match.playerGoals + match.playerAssists + Number(keeper && match.goalsAgainst === 0) >= 1);
       const meeting = ledger.meetings.find((item) => item.opponentId === rival.currentClubId);
       const bigLeagueWin = meeting?.matches.find((match) => playedMatch(match) && match.won && match.playerGoals >= 2);
       const chosen = final ?? bigLeagueWin;
@@ -592,11 +613,11 @@ export function seasonHeadlines(state: GameState, season = state.lastResult?.sea
   const families = new Set<string>();
   const chosen: Draft[] = [];
   for (const { draft, score } of scored) {
+    // Uma por família: a tríplice coroa já conta a Libertadores, a goleada no clássico já conta o hat-trick.
     if (families.has(draft.family)) continue;
-    if (score < (MIN_PRIORITY[chosen.length] ?? 999) && draft.kind !== "retirement") continue;
+    if (score < MIN_HEADLINE_SCORE && draft.kind !== "retirement") continue;
     families.add(draft.family);
     chosen.push(draft);
-    if (chosen.length >= MAX_HEADLINES_PER_SEASON) break;
   }
   // Aposentadoria abre a edição; o resto segue do maior para o menor.
   chosen.sort((a, b) => Number(b.kind === "retirement") - Number(a.kind === "retirement"));
