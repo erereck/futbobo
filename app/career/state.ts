@@ -19,6 +19,7 @@ import { emptyWorldPlayerUniverse, normalizeWorldPlayerUniverse } from "./world-
 import { bumpWorldClubRevision } from "./world-memo";
 import { applyNationalBotaoProduction } from "./botao-production";
 import { EMPTY_ATTENTION, normalizeAttention } from "./attention";
+import { normalizeHeadlineArchive } from "./headlines/archive";
 
 export function awardPresentation(award: string): AwardPresentation {
   if (award === "Bola de Ouro") return { icon: "◉", tier: "legendary", kicker: "MAIOR PRÊMIO DO FUTEBOL", description: "Você foi eleito o melhor jogador do mundo." };
@@ -511,6 +512,8 @@ export function initialState(seedOverride?: number): GameState {
     matchesMissedInjuries: 0,
     challengeId: "",
     challengeDate: "",
+    headlineArchive: [],
+    headlinesSeenSeason: 0,
   };
 }
 
@@ -837,6 +840,8 @@ export function normalizeSave(value: unknown): GameState {
     matchesMissedInjuries: saved.matchesMissedInjuries ?? 0,
     challengeId: saved.challengeId ?? "",
     challengeDate: saved.challengeDate ?? "",
+    headlineArchive: normalizeHeadlineArchive(saved.headlineArchive),
+    headlinesSeenSeason: typeof saved.headlinesSeenSeason === "number" && Number.isFinite(saved.headlinesSeenSeason) ? saved.headlinesSeenSeason : 0,
     attributes: saved.attributes ?? createPlayerAttributes(
       saved.position ?? base.position,
       saved.overall ?? base.overall,

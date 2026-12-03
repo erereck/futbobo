@@ -4,6 +4,7 @@ import type { PlayerAppearance } from "../player-appearance";
 import type { BotaoMatchResult } from "../botao/types";
 import type { PlayerStoryId } from "../player-stories";
 import type { WorldPlayerUniverse } from "./world-player-model";
+import type { PressClipping } from "./headlines/model";
 
 export type Phase =
   | "welcome"
@@ -676,6 +677,10 @@ export type GameState = {
   matchesMissedInjuries: number;
   challengeId: string;
   challengeDate: string;
+  /** Capas de jornal, reels, plantões e mesas redondas que a carreira já rendeu (mais antigas primeiro). */
+  headlineArchive?: PressClipping[];
+  /** Última temporada cujas manchetes já foram lidas (0 = nenhuma). */
+  headlinesSeenSeason?: number;
 };
 
 export type MedicalRecord = {

@@ -4,7 +4,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { FUTBOBO_VERSION, FUTBOBO_VERSION_NAME } from "../../version";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ComponentType } from "react";
 import { CLUBS, COUNTRIES, FIRST_MATCH_EVENT, FORMATIONS, LEAGUES, POSITIONS, countryById, leagueById } from "../../game-data";
 import type { GameEvent, PositionKey } from "../../game-data";
@@ -75,6 +75,12 @@ import { buildFarewellInput, clubLegendStatus, farewellDue } from "../../career/
 import { isBannedFromFootball } from "../../career/football-ban";
 import { presentationViewMode } from "../../presentation/presentation-mode";
 import type { FarewellCutsceneProps, FarewellInput } from "../../farewell/FarewellCutscene";
+import { headlinesPending, seasonHeadlines } from "../../career/headlines/triggers";
+import { archiveSeasonHeadlines } from "../../career/headlines/archive";
+import type { HeadlineSeed, PressClipping } from "../../career/headlines/model";
+import type { StoryExtras } from "../../career/headlines/copy";
+import { buildWorldSnapshot } from "../../career/world-memory";
+import type { PressClippingDraft, PressEditionProps } from "./press/PressEdition";
 
 // Nomes extras de jogadores: entram com o pacote da carreira (o menu inicial não sorteia nomes).
 installExpandedPlayerNames();
@@ -128,6 +134,30 @@ function FarewellUnavailable({ onFinish }: FarewellCutsceneProps) {
 }
 // A despedida da lenda (estádio, som e o palco 3D) só baixa quando acontece.
 const FarewellCutscene = dynamic(() => import("../../farewell/FarewellCutscene").catch(() => ({ default: FarewellUnavailable as ComponentType<FarewellCutsceneProps> })), { ssr: false });
+
+/** Sem rede para baixar as manchetes: a edição fica para a próxima e o resumo da temporada abre direto. */
+function PressEditionUnavailable({ onFinish }: PressEditionProps) {
+  useEffect(() => {
+    onFinish([]);
+  }, [onFinish]);
+  return null;
+}
+// As manchetes da temporada (textos de todas as histórias e os nove formatos) só baixam quando há notícia.
+const PressEdition = dynamic(() => import("./press/PressEdition").catch(() => ({ default: PressEditionUnavailable as ComponentType<PressEditionProps> })), { ssr: false });
+
+/**
+ * A edição da temporada que acabou: calculada uma vez por temporada (o mesmo array volta
+ * enquanto nada que muda a história mudar, então a edição não recarrega a cada render).
+ */
+let pressEditionCache: { key: string; seeds: HeadlineSeed[]; extras: StoryExtras } | null = null;
+function pressEditionFor(state: GameState) {
+  const key = [state.seed, state.name, state.lastResult?.season ?? 0, state.history.length, state.headlineArchive?.length ?? 0].join("|");
+  if (pressEditionCache?.key === key) return pressEditionCache;
+  const seeds = seasonHeadlines(state);
+  const ticker = seeds.length ? buildWorldSnapshot(state).news.slice(0, 6).map((item) => item.title) : [];
+  pressEditionCache = { key, seeds, extras: { ticker } };
+  return pressEditionCache;
+}
 
 type CareerGameProps = {
   initialHallEntry?: CareerHallEntry | null;
@@ -659,6 +689,15 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
     () => appSettings.characterButtonsEnabled !== false ? { ...game.playerAppearance, kitPattern: teamKitPattern(game.seed, currentClub.id) } : null,
     [appSettings.characterButtonsEnabled, game.playerAppearance, game.seed, currentClub.id],
   );
+  // Manchetes: a edição da temporada abre antes do resumo; os recortes reabrem pela aba Histórico.
+  const pressEdition = !hallPreview && headlinesPending(game) ? pressEditionFor(game) : null;
+  const pressOpen = Boolean(pressEdition?.seeds.length);
+  const [pressReopen, setPressReopen] = useState<PressClipping | null>(null);
+  const reopenSeeds = useMemo(() => (pressReopen ? [pressReopen.seed] : []), [pressReopen]);
+  const finishPressEdition = useCallback((read: PressClippingDraft[]) => {
+    setGame((current) => (current.lastResult ? archiveSeasonHeadlines(current, current.lastResult.season, read) : current));
+  }, []);
+  const closePressReopen = useCallback(() => setPressReopen(null), []);
 
   useEffect(() => {
     if (!luckSpin) return;
@@ -2633,7 +2672,11 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
           }}
         />
       )}
-      {game.phase === "season-result" && game.pendingStoryDecision && (
+      {pressOpen && pressEdition && (
+        <PressEdition seeds={pressEdition.seeds} extras={pressEdition.extras} appearance={albumAppearance} onFinish={finishPressEdition} />
+      )}
+      {pressReopen && <PressEdition seeds={reopenSeeds} mode="archive" appearance={albumAppearance} onFinish={closePressReopen} />}
+      {game.phase === "season-result" && game.pendingStoryDecision && !pressOpen && (
         <StoryDecisionSheet
           decision={game.pendingStoryDecision}
           story={playerStoryById(game.playerStoryId)}
@@ -3374,7 +3417,7 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
             />
           )}
           {game.phase === "career" && albumTab === "team" && <TeamTab game={game} club={currentClub} />}
-          {game.phase === "career" && albumTab === "history" && <HistoryTab game={game} club={currentClub} />}
+          {game.phase === "career" && albumTab === "history" && <HistoryTab game={game} club={currentClub} onOpenClipping={setPressReopen} />}
           {game.phase === "career" && albumTab === "stats" && <StatsTab game={game} club={currentClub} />}
           {game.phase === "career" && albumTab === "world" && <WorldTab game={game} club={currentClub} />}
         </AlbumShell>
