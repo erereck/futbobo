@@ -1,7 +1,7 @@
 import { countryById } from "../../../game-data";
 import { clubById } from "../../shared";
 import type { HeadlineFormat, HeadlineKind, HeadlineSeed, HeadlineTone } from "../model";
-import { buildCopyCtx, choose, fill } from "./context";
+import { buildCopyCtx, choose, fill, rotating } from "./context";
 import type { CopyCtx } from "./context";
 import { CHAT_FILLER, TICKER_FILLER, TONE_LINES, goalCall } from "./generic";
 import {
@@ -233,6 +233,8 @@ export function buildStory(seed: HeadlineSeed, book: CopyBook, extras: StoryExtr
   const f = (template: string) => fill(template, ctx);
   const raw = (template: string) => fill(template, ctx, true);
   const one = (items: string[], label: string) => f(choose(items, ctx, label));
+  /** Variação seguinte a cada vez que a mesma história volta na carreira. */
+  const fresh = (items: string[], label: string) => f(rotating(items, ctx, label));
   const tone = TONE_LINES[seed.tone];
   const club = seed.clubId ? clubById(seed.clubId) : null;
   const match = seed.matches[0] ?? null;
@@ -316,13 +318,13 @@ export function buildStory(seed: HeadlineSeed, book: CopyBook, extras: StoryExtr
     seed,
     format: seed.format,
     tone: seed.tone,
-    kicker: one(copy.kicker, "kicker").toLocaleUpperCase("pt-BR"),
-    title: one(copy.title, "title"),
-    shout: one(copy.shout, "shout").toLocaleUpperCase("pt-BR"),
-    subtitle: one(copy.subtitle, "subtitle"),
-    lead: one(copy.lead, "lead"),
+    kicker: fresh(copy.kicker, "kicker").toLocaleUpperCase("pt-BR"),
+    title: fresh(copy.title, "title"),
+    shout: fresh(copy.shout, "shout").toLocaleUpperCase("pt-BR"),
+    subtitle: fresh(copy.subtitle, "subtitle"),
+    lead: fresh(copy.lead, "lead"),
     body: sample(copy.body, 3, ctx, "body").map(f),
-    quote: one(copy.quote, "quote"),
+    quote: fresh(copy.quote, "quote"),
     voices: sample(copy.voices ?? [], 2, ctx, "voices").map((voice) => ({ who: f(voice.who), text: f(voice.text) })),
     fans,
     takes: {

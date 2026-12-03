@@ -140,27 +140,45 @@ const SOLID_RATING = 6.8;
 const BIG_RATING = 7.4;
 const GOAL_MILESTONES = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
 const CLEAN_SHEET_MILESTONES = [100, 200, 300, 400];
-/** Piso de relevância: sai toda história acima dele (uma por família), sem teto por temporada. */
+/** Quantas histórias a edição da temporada traz, no máximo. */
+export const MAX_HEADLINES_PER_SEASON = 2;
+/** Piso de relevância: abaixo disso a temporada passa sem capa. */
 export const MIN_HEADLINE_SCORE = 46;
+/** Quanto cada vez anterior na carreira tira da história (o padrão vale para os tipos fora da lista). */
+const DEFAULT_REPEAT_DECAY = 5;
 
 /** Histórias que cansam quando se repetem: cada vez anterior na carreira tira esses pontos. */
 const REPEAT_DECAY: Partial<Record<HeadlineKind, number>> = {
+  // Craque de 92+ ganha isso quase todo ano: a terceira vez já não é capa.
   ageless: 9,
   "keeper-wall": 9,
-  "assist-king": 7,
-  "derby-thrash": 4,
+  "assist-king": 8,
+  "derby-thrash": 11,
+  "derby-hat-trick": 7,
+  "golden-shoe": 10,
+  "ballon-dor": 7,
+  viral: 12,
+  "record-signing": 10,
+  "flop-signing": 8,
   "underdog-title": 6,
-  "lei-do-ex": 3,
+  "lei-do-ex": 6,
   "academy-revenge": 5,
   "young-phenom": 7,
   "defender-scorer": 7,
-  "season-record": 4,
+  "season-record": 6,
   "serious-injury": 5,
   "derby-ghost": 12,
   "loan-star": 6,
-  "record-signing": 6,
-  "final-assist-king": 5,
+  "final-assist-king": 6,
   "keeper-goal": 6,
+  // Marcos diferentes (100, 200 gols...) são notícias diferentes.
+  "career-milestone": 2,
+  // Raras demais para cansar.
+  "world-cup-champion": 2,
+  "club-world-champion": 3,
+  treble: 3,
+  "scandal-ban": 2,
+  retirement: 0,
 };
 
 const sum = (matches: KeyMatch[], key: "playerGoals" | "playerAssists") => matches.reduce((total, match) => total + match[key], 0);
@@ -233,7 +251,7 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
   const shootout = decisions.find((match) => match.won && match.decision === "penalties" && (keeper || match.playerGoals + match.playerAssists >= 1));
   if (shootout) {
     drafts.push({
-      kind: "final-penalty-hero", family: "decisions-pens", priority: keeper ? 72 : 52 + (shootout.playerGoals > 0 ? 6 : 0),
+      kind: "final-penalty-hero", family: "decisions", priority: keeper ? 72 : 52 + (shootout.playerGoals > 0 ? 6 : 0),
       matches: [shootout], competition: shootout.competition, opponentId: shootout.opponentId, opponentType: shootout.opponentType,
       n: { keeper: keeper ? 1 : 0 },
     });
@@ -249,7 +267,7 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
   const extraTime = decisions.find((match) => match.won && match.decision === "extra-time" && match.playerGoals > 0);
   if (extraTime) {
     drafts.push({
-      kind: "extra-time-winner", family: "decisions-late", priority: 62,
+      kind: "extra-time-winner", family: "decisions", priority: 62,
       matches: [extraTime], competition: extraTime.competition, opponentId: extraTime.opponentId, opponentType: extraTime.opponentType,
     });
   }
@@ -325,7 +343,7 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
     // O último jogo da Copa (a final, quando houve) vem primeiro: é o que os textos citam.
     const wcMatches = nationalDecisions.filter((match) => match.competition === "Copa do Mundo").slice(-3).reverse();
     drafts.push({
-      kind: "world-cup-decisive", family: "wc-production", priority: 90 + (worldCup.champion ? 4 : 0),
+      kind: "world-cup-decisive", family: "world-cup", priority: 90 + (worldCup.champion ? 6 : 0),
       competition: "Copa do Mundo", matches: wcMatches, opponentId: wcMatches[0]?.opponentId, opponentType: wcMatches[0] ? "country" : undefined,
       n: { wcGoals: wc.goals, wcAssists: wc.assists, wcGames: wc.appearances, wcChampion: worldCup.champion ? 1 : 0 },
       t: { stageLabel: worldCup.stage },
@@ -334,13 +352,13 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
   if (worldCup?.champion && (wc?.appearances ?? 0) >= 3) {
     const final = nationalDecisions.find((match) => match.competition === "Copa do Mundo" && isFinal(match));
     drafts.push({
-      kind: "world-cup-champion", family: "wc-title", priority: 94,
+      kind: "world-cup-champion", family: "world-cup", priority: 94,
       competition: "Copa do Mundo", matches: final ? [final] : [], opponentId: final?.opponentId, opponentType: final ? "country" : undefined,
       n: { wcGoals: wc?.goals ?? 0, wcAssists: wc?.assists ?? 0, wcGames: wc?.appearances ?? 0 },
     });
   }
   if (worldCup && wc && !worldCup.champion && worldCup.stage !== "Vice" && record.overall >= 84 && wc.goals + wc.assists <= 1 && !keeper) {
-    drafts.push({ kind: "world-cup-flop", family: "wc-production", priority: 48, competition: "Copa do Mundo", n: { wcGoals: wc.goals, wcAssists: wc.assists, wcGames: wc.appearances }, t: { stageLabel: worldCup.stage } });
+    drafts.push({ kind: "world-cup-flop", family: "world-cup", priority: 48, competition: "Copa do Mundo", n: { wcGoals: wc.goals, wcAssists: wc.assists, wcGames: wc.appearances }, t: { stageLabel: worldCup.stage } });
   }
   const nationalRecord = ledger.nationalRecord;
   const majorFinal = nationalRecord ? nationalDecisions.find((match) => match.competition === nationalRecord.name && isFinal(match)) : undefined;
@@ -502,7 +520,9 @@ export function evaluate(state: GameState, record: SeasonRecord | SeasonResult, 
   const previous = state.history.filter((item) => item.season < season);
   const bestPreviousGoals = previous.reduce((best, item) => Math.max(best, item.goals), 0);
   if (!keeper && (record.goals >= 40 || (record.goals >= 30 && record.goals > bestPreviousGoals))) {
-    drafts.push({ kind: "season-record", family: "season", priority: 64 + Math.min(12, record.goals - 30), n: { previousBest: bestPreviousGoals } });
+    // Recorde pessoal é capa; mais um ano de 40 gols sem bater a própria marca, para um craque, é rotina.
+    const personalBest = record.goals > bestPreviousGoals;
+    drafts.push({ kind: "season-record", family: "season", priority: personalBest ? 64 + Math.min(12, record.goals - 30) : 50, n: { previousBest: bestPreviousGoals } });
   }
   const goalsBefore = previous.reduce((total, item) => total + item.goals, 0);
   const goalsAfter = goalsBefore + record.goals;
@@ -601,14 +621,18 @@ export function seasonHeadlines(state: GameState, season = state.lastResult?.sea
   const drafts = evaluate(state, record, ledger);
   if (!drafts.length) return [];
   const previousKinds = archive.filter((clipping) => clipping.season < season);
-  const lastSeasonKinds = new Set(previousKinds.filter((clipping) => clipping.season === season - 1).map((clipping) => clipping.kind));
+  const lastSeason = previousKinds.filter((clipping) => clipping.season === season - 1);
+  const lastSeasonKinds = new Set(lastSeason.map((clipping) => clipping.kind));
+  const lastSeasonFamilies = new Set(lastSeason.map((clipping) => clipping.seed?.family).filter(Boolean));
+  // A nota de cada história: o tamanho do feito (prioridade) menos o desgaste de já ter saído.
+  // Repetir o tipo do ano anterior pesa mais; repetir só a família (outro clássico, outra taça) pesa menos.
   const scored = drafts.map((draft) => ({
     draft,
-    // Repetir a mesma manchete do ano anterior cansa: cai um pouco na fila (taças não).
     score: draft.priority
       + roll(state.seed, season, `jitter-${draft.kind}`) * 3
-      - (lastSeasonKinds.has(draft.kind) && KIND_TONE[draft.kind] !== "glory" ? 10 : 0)
-      - previousKinds.filter((clipping) => clipping.kind === draft.kind).length * (REPEAT_DECAY[draft.kind] ?? 0),
+      - (lastSeasonKinds.has(draft.kind) && draft.kind !== "retirement" ? (KIND_TONE[draft.kind] === "glory" ? 6 : 12) : 0)
+      - (lastSeasonFamilies.has(draft.family) && !lastSeasonKinds.has(draft.kind) ? 4 : 0)
+      - previousKinds.filter((clipping) => clipping.kind === draft.kind).length * (REPEAT_DECAY[draft.kind] ?? DEFAULT_REPEAT_DECAY),
   })).sort((a, b) => b.score - a.score);
   const families = new Set<string>();
   const chosen: Draft[] = [];
@@ -618,6 +642,7 @@ export function seasonHeadlines(state: GameState, season = state.lastResult?.sea
     if (score < MIN_HEADLINE_SCORE && draft.kind !== "retirement") continue;
     families.add(draft.family);
     chosen.push(draft);
+    if (chosen.length >= MAX_HEADLINES_PER_SEASON) break;
   }
   // Aposentadoria abre a edição; o resto segue do maior para o menor.
   chosen.sort((a, b) => Number(b.kind === "retirement") - Number(a.kind === "retirement"));
