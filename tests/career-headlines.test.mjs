@@ -241,3 +241,38 @@ test("manchetes: celular, grupo e hashtags falam com a torcida certa", async () 
   assert.equal(hashtag("Bola na Mesa"), "BolaNaMesa");
   for (const tag of cup.hashtags) assert.doesNotMatch(tag, /\s/);
 });
+
+test("manchetes: taça com temporada apagada não faz herói (Conference pelo Bodø com nota 6,1)", () => {
+  const conference = (rating, playerGoals, overrides = {}) => record("bodo-glimt", {
+    averageRating: rating, goals: 4, assists: 2, appearances: 28, squadRole: "rotacao",
+    competitions: [
+      { id: "domesticLeague", name: "Eliteserien", icon: "NO", stage: "3º lugar", champion: false },
+      { id: "conferenceLeague", name: "Conference League", icon: "UECL", stage: "Campeão", champion: true },
+    ],
+    botaoResults: [botaoFinal({ opponentId: "chelsea", goalsFor: 2, goalsAgainst: 1, playerGoals, competition: "Conference League" })],
+    ...overrides,
+  });
+  const continental = (seasonRecord) => kinds(stateWith("bodo-glimt", seasonRecord, { academyClubId: "flamengo" })).includes("continental-glory");
+  assert.ok(!continental(conference(6.1, 1)), "nota 6,1 com 1 gol na final não é manchete de herói");
+  assert.ok(!continental(conference(7.0, 0)), "temporada boa sem participar da final também não");
+  assert.ok(continental(conference(7.0, 1)), "temporada sólida e gol na final: sai");
+  assert.ok(continental(conference(7.6, 0)), "temporada grande: sai mesmo sem gol na final");
+  assert.ok(!continental(conference(7.6, 0, { squadRole: "reserva" })), "reserva não é peça do título");
+});
+
+test("manchetes: sem teto por temporada, uma história por família", () => {
+  // Ano cheio: 4 gols em decisões, hat-trick na final, lei do ex e goleada de 40 gols.
+  const previous = { ...record("bahia"), season: SEASON - 1 };
+  const seasonRecord = record("flamengo", {
+    goals: 41, assists: 12, averageRating: 8.9,
+    botaoResults: [
+      botaoFinal({ opponentId: "palmeiras", goalsFor: 4, goalsAgainst: 1, playerGoals: 3 }),
+      botaoFinal({ opponentId: "bahia", goalsFor: 3, goalsAgainst: 0, playerGoals: 2, competition: "Copa do Nordeste" }),
+    ],
+  });
+  const state = stateWith("flamengo", seasonRecord, { history: [previous, seasonRecord], academyClubId: "santos" });
+  const seeds = seasonHeadlines(state);
+  assert.ok(seeds.length > 3, `esperava mais de 3 manchetes, vieram ${seeds.map((seed) => seed.kind).join(", ")}`);
+  const families = seeds.map((seed) => seed.family);
+  assert.equal(new Set(families).size, families.length, "nenhuma família repete");
+});

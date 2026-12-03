@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 import styles from "../screens.module.css";
-import shared from "../press.module.css";
 import type { FormatProps } from "./shared";
-import { Initials, ScoreBug, StatGrid, formatCount } from "./shared";
+import { Initials, PollBar, ScoreBug, StatGrid, formatCount } from "./shared";
 import { hashtag } from "../../../../career/headlines/copy";
 
 /** Mesa redonda de domingo à noite: quatro na bancada, cada um com seu papel, e a enquete. */
@@ -48,10 +47,7 @@ export function PanelShow({ story, portrait, crest, opponentCrest }: FormatProps
       <section className={styles.panelPoll} aria-label="Enquete do programa">
         <p className={styles.panelPollLabel}>Enquete ao vivo · {formatCount(story.poll.votes)} votos</p>
         <p className={styles.panelPollQuestion}>{story.poll.question}</p>
-        <div className={shared.pollBar} style={{ "--share": `${story.poll.yesShare}%` } as CSSProperties}>
-          <span>{story.poll.yes} {story.poll.yesShare}%</span>
-          <span>{story.poll.no} {100 - story.poll.yesShare}%</span>
-        </div>
+        <PollBar poll={story.poll} />
         <p className={styles.panelHashtag}>#{hashtag(panel.show)} · #{story.hashtags[0] ?? "Futebol"}</p>
       </section>
     </article>

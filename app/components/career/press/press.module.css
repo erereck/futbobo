@@ -259,30 +259,46 @@
 }
 
 /* ───── enquete ───── */
-.pollBar {
-  position: relative;
+.pollMeter {
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--club, var(--blue)) 0 var(--share), var(--paper-2) var(--share));
+}
+.pollLegend {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  overflow: hidden;
-  min-height: 32px;
-  padding: 0 10px;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--club, var(--blue)) 0 var(--share), var(--paper-2) var(--share));
-  font: 700 13px / 32px var(--font-text);
+  gap: 14px;
+  margin-top: 7px;
+  font: 600 13px / 1.25 var(--font-text);
+}
+.pollLegend span {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pollLegend b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 800 20px / 1 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
-.pollBar span:first-child {
-  color: var(--club-ink, #fff);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+/* Quadradinho da cor de cada lado, como legenda de gráfico de jornal. */
+.pollLegend b::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  background: var(--club, var(--blue));
 }
-.pollBar span {
-  position: relative;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.pollNo { justify-items: end; text-align: right; }
+.pollNo b { flex-direction: row-reverse; }
+.pollNo b::before { background: var(--paper-2); }
 
 /* ───── avatar ───── */
 .initials {

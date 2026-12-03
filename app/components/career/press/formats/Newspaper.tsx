@@ -1,8 +1,6 @@
-import type { CSSProperties } from "react";
 import styles from "../print.module.css";
-import shared from "../press.module.css";
 import type { FormatProps } from "./shared";
-import { ScoreBug, StatGrid } from "./shared";
+import { PollBar, ScoreBug, StatGrid } from "./shared";
 
 /** Capa de jornal tradicional (a que gira na tela, como nos filmes). */
 export function Newspaper({ story, portrait, crest, opponentCrest }: FormatProps) {
@@ -55,10 +53,7 @@ export function Newspaper({ story, portrait, crest, opponentCrest }: FormatProps
           <div className={styles.poll}>
             <h4>Enquete do leitor</h4>
             <p>{story.poll.question}</p>
-            <div className={shared.pollBar} style={{ "--share": `${story.poll.yesShare}%` } as CSSProperties}>
-              <span>{story.poll.yes} {story.poll.yesShare}%</span>
-              <span>{story.poll.no} {100 - story.poll.yesShare}%</span>
-            </div>
+            <PollBar poll={story.poll} />
           </div>
         </aside>
       </div>
