@@ -122,8 +122,15 @@ test("manchetes: decisivo na Copa do Mundo (8+ participações em gol)", () => {
     }],
   });
   const seeds = seasonHeadlines(state);
-  assert.ok(seeds.some((seed) => seed.kind === "world-cup-decisive"), seeds.map((seed) => seed.kind).join(", "));
-  assert.ok(seeds.some((seed) => seed.kind === "world-cup-champion"));
+  const cup = seeds.filter((seed) => seed.family === "world-cup");
+  // Decisivo e campeão é uma história só (a mais completa), para não ocupar as duas vagas da edição.
+  assert.deepEqual(cup.map((seed) => seed.kind), ["world-cup-decisive"], seeds.map((seed) => seed.kind).join(", "));
+  assert.equal(cup[0].n.wcChampion, 1, "a capa sabe que ele foi campeão");
+  // Campeão sem os números de decisivo: a capa é a do título.
+  const champion = stateWith("flamengo", seasonRecord, {
+    nationalHistory: [{ season: SEASON, tier: "main", name: "Copa do Mundo", icon: "WC", stage: "CAMPEÃO", champion: true, countryId: "brasil", tournamentStats: { appearances: 6, goals: 2, assists: 1, groupAppearances: 3, groupGoals: 1, groupAssists: 0, knockoutAppearances: 3, knockoutGoals: 1, knockoutAssists: 1 } }],
+  });
+  assert.ok(kinds(champion).includes("world-cup-champion"), kinds(champion).join(", "));
   // 7 participações não bastam.
   const short = stateWith("flamengo", seasonRecord, {
     nationalHistory: [{ season: SEASON, tier: "main", name: "Copa do Mundo", icon: "WC", stage: "Quartas", champion: false, tournamentStats: { appearances: 5, goals: 4, assists: 3, groupAppearances: 3, groupGoals: 2, groupAssists: 1, knockoutAppearances: 2, knockoutGoals: 2, knockoutAssists: 2 } }],
@@ -260,19 +267,54 @@ test("manchetes: taça com temporada apagada não faz herói (Conference pelo Bo
   assert.ok(!continental(conference(7.6, 0, { squadRole: "reserva" })), "reserva não é peça do título");
 });
 
-test("manchetes: sem teto por temporada, uma história por família", () => {
-  // Ano cheio: 4 gols em decisões, hat-trick na final, lei do ex e goleada de 40 gols.
-  const previous = { ...record("bahia"), season: SEASON - 1 };
+test("manchetes: no máximo 2 por temporada, as de maior feito, sem repetir família", () => {
+  // Ano cheio: hat-trick na final, lei do ex, 41 gols (recorde pessoal), 100º gol e Chuteira de Ouro.
+  const previous = [{ ...record("bahia"), season: SEASON - 2, goals: 45 }, { ...record("bahia"), season: SEASON - 1, goals: 40 }];
   const seasonRecord = record("flamengo", {
-    goals: 41, assists: 12, averageRating: 8.9,
+    goals: 46, assists: 12, averageRating: 8.9, awards: ["Chuteira de Ouro Europeia"],
     botaoResults: [
       botaoFinal({ opponentId: "palmeiras", goalsFor: 4, goalsAgainst: 1, playerGoals: 3 }),
       botaoFinal({ opponentId: "bahia", goalsFor: 3, goalsAgainst: 0, playerGoals: 2, competition: "Copa do Nordeste" }),
     ],
   });
-  const state = stateWith("flamengo", seasonRecord, { history: [previous, seasonRecord], academyClubId: "santos" });
+  const state = stateWith("flamengo", seasonRecord, { history: [...previous, seasonRecord], academyClubId: "santos" });
+  const ledger = buildSeasonLedger(state, seasonRecord);
+  const candidates = evaluate(state, seasonRecord, ledger);
+  assert.ok(new Set(candidates.map((draft) => draft.family)).size > 2, "o ano teria mais de 2 histórias");
   const seeds = seasonHeadlines(state);
-  assert.ok(seeds.length > 3, `esperava mais de 3 manchetes, vieram ${seeds.map((seed) => seed.kind).join(", ")}`);
-  const families = seeds.map((seed) => seed.family);
-  assert.equal(new Set(families).size, families.length, "nenhuma família repete");
+  assert.equal(seeds.length, 2, `vieram ${seeds.map((seed) => seed.kind).join(", ")}`);
+  assert.notEqual(seeds[0].family, seeds[1].family);
+  // As escolhidas são as de maior feito entre as famílias.
+  const bestByFamily = new Map();
+  for (const draft of candidates) bestByFamily.set(draft.family, Math.max(bestByFamily.get(draft.family) ?? 0, draft.priority));
+  const top = [...bestByFamily.values()].sort((a, b) => b - a);
+  assert.ok(seeds.every((seed) => seed.priority >= Math.floor(top[1]) - 3), `prioridades ${seeds.map((seed) => seed.priority)} x ${top.slice(0, 3)}`);
+});
+
+test("manchetes: história que já saiu muito perde a vaga para a novidade", () => {
+  // 41 gols (recorde pessoal) passando dos 100 na carreira e mais uma Chuteira de Ouro.
+  // Mirassol não tem clássico com nome: nada de goleada no rival atravessando o teste.
+  const previous = [7, 6, 5, 4].map((back) => ({ ...record("mirassol"), season: SEASON - back, goals: back === 4 ? 30 : 15 }));
+  const seasonRecord = record("mirassol", { goals: 41, averageRating: 8.4, awards: ["Chuteira de Ouro Europeia"] });
+  const fresh = stateWith("mirassol", seasonRecord, { history: [...previous, seasonRecord] });
+  assert.ok(kinds(fresh).includes("golden-shoe"), `sem desgaste a Chuteira sai: ${kinds(fresh).join(", ")}`);
+  // A Chuteira já foi capa nos três anos anteriores: dessa vez cede a vaga ao 100º gol.
+  const clipping = (back) => ({ id: `${SEASON - back}-golden-shoe-season`, season: SEASON - back, kind: "golden-shoe", format: "newspaper", kicker: "", title: "", seed: { family: "award" } });
+  const worn = { ...fresh, headlineArchive: [clipping(3), clipping(2), clipping(1)] };
+  const chosen = kinds(worn);
+  assert.ok(!chosen.includes("golden-shoe"), `a quarta Chuteira seguida não devia ser capa: ${chosen.join(", ")}`);
+  assert.ok(chosen.includes("career-milestone"), `o 100º gol entra no lugar: ${chosen.join(", ")}`);
+});
+
+test("manchetes: a mesma história, quando volta, vem com outro título", async () => {
+  const base = sampleSeeds("derby-thrash")[0];
+  const titles = [];
+  const shouts = [];
+  for (let repeat = 0; repeat < 5; repeat += 1) {
+    const story = await loadStory({ ...base, id: `${base.id}-${repeat}`, season: base.season + repeat, repeat });
+    titles.push(story.title);
+    shouts.push(story.shout);
+  }
+  assert.equal(new Set(titles).size, titles.length, titles.join(" | "));
+  assert.equal(new Set(shouts).size, shouts.length, shouts.join(" | "));
 });

@@ -154,5 +154,5 @@ export type PressClipping = {
   seed: HeadlineSeed;
 };
 
-/** Teto do arquivo de recortes no save (uma carreira de 30 anos com 3 capas por ano cabe). */
+/** Teto do arquivo de recortes no save (uma carreira de 30 anos com 2 capas por ano cabe com folga). */
 export const PRESS_ARCHIVE_LIMIT = 120;

@@ -273,3 +273,14 @@ function fillTokens(template: string, ctx: CopyCtx): string {
 export function choose<T>(items: readonly T[], ctx: CopyCtx, label: string): T {
   return items[Math.floor(ctx.rand(label) * items.length) % items.length];
 }
+
+/**
+ * Para os textos que o jogador lê de cara (título, chapéu, grito, linha fina, abertura, aspas):
+ * a mesma história, quando volta na carreira, sai com a variação seguinte. O ponto de partida
+ * é fixo por jogador e tipo, e `repeat` (quantas vezes já saiu) anda a lista, então nada se
+ * repete até as variações acabarem.
+ */
+export function rotating<T>(items: readonly T[], ctx: CopyCtx, label: string): T {
+  const start = hash(`${ctx.seed.player.name}|${ctx.seed.kind}|${label}`);
+  return items[(start + Math.max(0, ctx.seed.repeat ?? 0)) % items.length];
+}
