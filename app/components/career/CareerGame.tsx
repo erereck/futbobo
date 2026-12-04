@@ -674,14 +674,27 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
     () => clubCareerSummary.find((entry) => entry.clubId === summaryClubId) ?? clubCareerSummary[0] ?? null,
     [clubCareerSummary, summaryClubId],
   );
+  const clubTitleHighlights = useMemo(() => TROPHY_PRESENTATIONS
+    .map((presentation) => ({ label: presentation.label, shortLabel: presentation.shortLabel, count: displayGame.trophyCabinet[presentation.id] }))
+    .filter((entry) => entry.count > 0)
+    .sort((a, b) => b.count - a.count), [displayGame.trophyCabinet]);
+  const summaryTitles = useMemo(() => {
+    const nationalTitles = new Map<string, number>();
+    for (const record of displayGame.nationalHistory) {
+      if (record.champion) nationalTitles.set(record.name, (nationalTitles.get(record.name) ?? 0) + 1);
+    }
+    const entries = Array.from(nationalTitles, ([label, count]) => ({ label, count }))
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "pt-BR"));
+    // Saves antigos podem ter o total de taças, mas não o histórico detalhado.
+    const unlisted = displayGame.nationalTrophies - entries.reduce((total, entry) => total + entry.count, 0);
+    if (unlisted > 0) entries.push({ label: "Títulos pela Seleção", count: unlisted });
+    return [...clubTitleHighlights, ...entries];
+  }, [clubTitleHighlights, displayGame.nationalHistory, displayGame.nationalTrophies]);
   const shareTitleHighlights = useMemo(() => {
-    const clubTitles = TROPHY_PRESENTATIONS
-      .map((presentation) => ({ label: presentation.label, shortLabel: presentation.shortLabel, count: displayGame.trophyCabinet[presentation.id] }))
-      .filter((entry) => entry.count > 0)
-      .sort((a, b) => b.count - a.count);
-    if (displayGame.nationalTrophies > 0) clubTitles.push({ label: "Títulos pela Seleção", shortLabel: "SEL", count: displayGame.nationalTrophies });
-    return clubTitles.slice(0, 5);
-  }, [displayGame.trophyCabinet, displayGame.nationalTrophies]);
+    const highlights = [...clubTitleHighlights];
+    if (displayGame.nationalTrophies > 0) highlights.push({ label: "Títulos pela Seleção", shortLabel: "SEL", count: displayGame.nationalTrophies });
+    return highlights.slice(0, 5);
+  }, [clubTitleHighlights, displayGame.nationalTrophies]);
   const currentEvent = eventForState(game);
   const albumTab: AlbumTabId = activeTab === "life" || activeTab === "legacy" ? "event" : activeTab;
   // A figurinha do jogador usa o boneco da mesa, na camisa do clube atual (ou o número, se os bonecos estiverem desligados).
@@ -3435,7 +3448,7 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
             publicImageLabel={publicImage.label}
             followers={formatFollowers(displayGame.followers)}
             sponsorCount={displayGame.sponsorHistory.length + (displayGame.activeSponsor ? 1 : 0)}
-            titles={shareTitleHighlights}
+            titles={summaryTitles}
             awards={awardEntries}
             totalAwards={totalIndividualAwards}
             achievements={`${displayGame.unlockedAchievements.length}/${ACHIEVEMENTS.length}`}
