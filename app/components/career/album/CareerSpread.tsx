@@ -186,7 +186,7 @@ export default function CareerSpread(props: CareerSpreadProps) {
             <p className={styles.loanStatus}>
               <strong>Emprestado até {plannedLoan.endSeason}</strong>
               <span>Vínculo com {loanParentName}</span>
-              <span>Volta antes com {plannedLoan.recallOverall} OVR</span>
+              {game.season + 1 < plannedLoan.endSeason ? <span>Volta antes com {plannedLoan.recallOverall} OVR</span> : null}
             </p>
           ) : null}
         </div>

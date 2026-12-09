@@ -61,7 +61,8 @@ export function ArrivalLoanTerms({ id, plan, offer }: { id: string; plan: Arriva
       <span className={styles.arrivalCrest} aria-hidden="true"><ClubBadge club={borrower} size="sm" /></span>
       <div>
         <p><strong>Estreia no {borrower.shortName} por empréstimo</strong><span> · {seasons} como {ROLE_LABELS[plan.role].toLocaleLowerCase("pt-BR")}</span></p>
-        <p>Volta ao {buyer.shortName} em {offer.season + plan.seasons}, ou antes, entre temporadas, ao atingir {plan.recallOverall} de overall.</p>
+        <p>Volta ao {buyer.shortName} em {offer.season + plan.seasons}{plan.seasons > 1
+          ? `, ou antes, entre temporadas, ao atingir ${plan.recallOverall} de overall.` : "."}</p>
         {plan.groupName ? <small>{plan.groupName}</small> : null}
       </div>
     </div>

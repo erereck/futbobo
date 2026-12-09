@@ -198,4 +198,11 @@ test("overall antecipa a volta entre temporadas, inclusive em contrato de agente
   assert.match(returned.newsFeed[0], /antecipou a volta.*85 de overall/);
   assert.ok(generateTransferOffers(ready, 57).every((offer) =>
     offer.fromClubId === "man-city" && offer.clubId !== "girona" && offer.type !== "loan" && !offer.arrivalLoan));
+
+  const shortState = cityProspect({ overall: 83 });
+  const shortOffer = cityOffer(shortState);
+  assert.equal(shortOffer.arrivalLoan.seasons, 1);
+  const shortLoan = applyAcceptedTransfer(shortState, shortOffer);
+  assert.equal(loanReturnReason({ ...shortLoan, overall: 85 }), null);
+  assert.equal(loanReturnReason({ ...shortLoan, overall: 85, season: shortLoan.season + 1 }), "ended");
 });
