@@ -38,7 +38,7 @@ import { applyEffect, applyStoryOrigin, createYouthJourney, selectNextEvent, sto
 import { buildFormerClubConference, buildPressConference, buildTransferPresentation } from "../../career/press-conferences";
 import { isCycleShopDue, purchaseCycleShopItem } from "../../career/cycle-shop";
 import type { CycleShopItemId } from "../../career/cycle-shop";
-import { applyAcceptedTransfer, buildRenewalOffer, completeLoanReturn, generateTransferOffers, loanClubPermanentOffer, materializeTransferOffers, requestPlayerLoan, resolveTransferRequest, settleSeasonScouting, stayAfterYouthLoanRecommendation } from "../../career/transfer-market";
+import { applyAcceptedTransfer, buildRenewalOffer, completeLoanReturn, generateTransferOffers, loanClubPermanentOffer, loanReturnReason, materializeTransferOffers, requestPlayerLoan, resolveTransferRequest, settleSeasonScouting, stayAfterYouthLoanRecommendation } from "../../career/transfer-market";
 import { WORLD_CUP_ASSIST_LEADER } from "../../career/attention";
 import { exportCareerStorageSnapshot, importCareerStorageSnapshot } from "../../career/save-system";
 import { compactBotaoMatchResult, compactGameForPersistence } from "../../career/save-compaction";
@@ -1835,15 +1835,17 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
       vibrate();
       return;
     }
-    if ((game.activeLoan || game.loanParentClubId) && game.season >= (game.activeLoan?.endSeason ?? game.loanEndSeason)) {
+    if (loanReturnReason(game)) {
       setGame((current) => {
         const loanBuyout = loanClubPermanentOffer(current);
         const returned = completeLoanReturn(current);
+        if (returned === current) return current;
         const parentClub = clubById(returned.currentClubId);
         const loanClub = loanBuyout ? clubById(loanBuyout.offer.clubId) : null;
-        const league = leagueById(parentClub.leagueId);
-        const managerTrust = 48;
-        const squadRole = peneiraGiantRole(returned, parentClub.id, returned.overall, calculateSquadRole(returned.overall, parentClub, league.prestige, managerTrust, returned.age));
+        const planned = current.activeLoan?.recallOverall != null;
+        const nextEventId = planned && !returned.pendingNationalitySwitchTarget
+          ? selectNextEvent(returned, returned.season * 47)
+          : returned.nextEventId || "extra-training";
         const transferMarketOffers = loanBuyout
           ? [
               loanBuyout.offer,
@@ -1858,11 +1860,10 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
           phase: transferOffers.length ? "transfer" : "career",
           transferOffers,
           transferMarketOffers,
-          currentEventId: returned.nextEventId || "extra-training",
+          currentEventId: nextEventId,
+          nextEventId,
           lastResult: transferOffers.length ? returned.lastResult : null,
           lastConsequence: null,
-          managerTrust,
-          squadRole,
           transferStatus: loanBuyout && loanClub
             ? {
                 success: true,
@@ -1871,13 +1872,10 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
                 text: `Sua média ${loanBuyout.averageRating.toFixed(1)} durante o empréstimo convenceu o clube a tentar uma contratação definitiva. A proposta aparece primeiro no mercado.`,
               }
             : returned.transferStatus,
-          currentObjective: createSeasonObjective(positionByKey(returned.position), squadRole, returned.season, returned.seed + 701),
-          newsFeed: [
-            loanBuyout && loanClub
-              ? `${returned.season}: após média ${loanBuyout.averageRating.toFixed(1)}, o ${loanClub.shortName} apresentou proposta para comprar ${returned.name} em definitivo.`
-              : `${returned.season}: retorno ao ${parentClub.shortName} após o fim do empréstimo.`,
-            ...returned.newsFeed,
-          ].slice(0, 16),
+          newsFeed: loanBuyout && loanClub
+            ? [`${returned.season}: após média ${loanBuyout.averageRating.toFixed(1)}, o ${loanClub.shortName} apresentou proposta para comprar ${returned.name} em definitivo.`, ...returned.newsFeed].slice(0, 16)
+            : planned ? returned.newsFeed
+              : [`${returned.season}: retorno ao ${parentClub.shortName} após o fim do empréstimo.`, ...returned.newsFeed].slice(0, 16),
         };
       });
       setActiveTab("event");
@@ -1966,13 +1964,10 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
         squadRole,
         clubCaptain: newClub ? false : current.clubCaptain,
         currentObjective: createSeasonObjective(positionByKey(current.position), squadRole, current.season, current.seed + current.season),
-        newsFeed: [
-          transferHeadline,
-          ...current.newsFeed,
-        ].slice(0, 12),
+        newsFeed: (acceptedOffer?.arrivalLoan ? moved.newsFeed : [transferHeadline, ...current.newsFeed]).slice(0, 12),
       };
       const presentation = transferred.pendingPressConference ?? (acceptedOffer && newClub && current.overall > 80
-        ? buildTransferPresentation(transferred, oldClub, newClub, acceptedOffer)
+        ? buildTransferPresentation(transferred, oldClub, clubById(moved.currentClubId), acceptedOffer)
         : null);
       return {
         ...transferred,
@@ -3384,7 +3379,7 @@ export default function CareerGame({ initialHallEntry = null, onCloseHallPreview
             <SeasonResultSpread
               game={game}
               club={currentClub}
-              continueLabel={game.retireAfterSeason ? "Concluir carreira" : isBannedFromFootball(game) ? "Cumprir a pena" : game.transferMarketOffers.some((offer) => offer.reason === "scouted") ? "Ver propostas recebidas" : game.transferOffers.length ? "Abrir janela de transferências" : "Próxima temporada"}
+              continueLabel={game.retireAfterSeason ? "Concluir carreira" : isBannedFromFootball(game) ? "Cumprir a pena" : game.activeLoan?.recallOverall != null && loanReturnReason(game) ? `Voltar ao ${clubById(game.activeLoan.parentClubId).shortName}` : game.transferMarketOffers.some((offer) => offer.reason === "scouted") ? "Ver propostas recebidas" : game.transferOffers.length ? "Abrir janela de transferências" : "Próxima temporada"}
               onContinue={continueAfterResult}
             />
           )}

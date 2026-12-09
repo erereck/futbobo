@@ -26,6 +26,28 @@
 .deal strong { color: #f8c932; font-size: 15px; }
 .deal b { position: absolute; right: 0; top: 50%; color: #f8c932; font-size: 22px; transform: translateY(-50%); }
 .reason { margin: -5px 14px 10px 86px; color: #b7c9c1; font-size: 13px; }
+.arrivalLoan {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0 6px;
+  color: var(--ink-2, #cad8d2);
+  border-inline-start: 2px solid var(--rule-strong, #58a9e8);
+  border-radius: 0 6px 6px 0;
+  background: var(--paper-2, rgba(128, 169, 151, .1));
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+.arrivalLoan p { margin: 0; }
+.arrivalLoan p + p { margin-top: 3px; }
+.arrivalLoan strong { color: var(--ink, #f2f5ed); }
+.arrivalLoan small { display: block; margin-top: 4px; font-size: 12px; font-weight: 650; }
+.arrivalCrest :global(.club-badge) { width: 34px; height: 34px; box-shadow: none; }
+.screen .arrivalLoan { margin: 0 14px 12px; }
 .details { border-top: 1px solid rgba(128, 169, 151, .13); }
 .details summary { padding: 9px 14px 10px 86px; color: #83a397; font-size: 11px; font-weight: 800; cursor: pointer; }
 .details div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 14px 14px 86px; }

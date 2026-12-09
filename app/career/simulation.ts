@@ -11,7 +11,7 @@ import { ALL_PRO_EVENTS, BALLON_DOR_EXCLUDED_TROPHIES, POSITION_PRIMARY_ATTRIBUT
 import { clamp, clubById, pick, seeded } from "./shared";
 import { DOMESTIC_SUPER_CUP_NAMES, clubConfederation, continentalSlotAfterSeason, initialAdaptation, initialContinentalSlot, isEuropeanClub, isOutsideAcademyHome, isOutsideCountry, positionByKey, randomAcademyClubs } from "./academy";
 import { addStats, competitiveStrength, describeEffects, isIdolAtClub, marketValue, medicalRecordForSeason, mergeEffects, seasonAverageRating, seasonPerformanceScore, simulatedWorldCupStats, worldCupGamesThroughStage } from "./performance";
-import { applyAcceptedTransfer, completeLoanReturn, materializeTransferOffers, selectAlternativeExileOffers, selectTransferOffers, settleSeasonScouting, shouldOfferYouthLoanInsteadOfSale } from "./transfer-market";
+import { applyAcceptedTransfer, completeLoanReturn, loanReturnReason, materializeTransferOffers, selectAlternativeExileOffers, selectTransferOffers, settleSeasonScouting, shouldOfferYouthLoanInsteadOfSale } from "./transfer-market";
 import { attentionAtOverall, worldCupProductionAwards } from "./attention";
 import { advanceWorldPlayerUniverse, ensureClubSquadPlayers } from "./world-players";
 import { seasonFitnessAfterLoad } from "./fatigue";
@@ -860,7 +860,7 @@ export function completeSimulationTransfer(state: GameState, clubId: string | nu
   if (clubId && richOffer) {
     const moved = applyAcceptedTransfer(state, richOffer);
     const next = { ...moved, phase: "career" as const, currentEventId: "", nextEventId: "", lastResult: null, lastConsequence: null };
-    return { ...next, currentEventId: state.nextEventId || selectNextEvent(next, state.season * 47) };
+    return { ...next, currentEventId: richOffer.arrivalLoan ? selectNextEvent(next, state.season * 47) : state.nextEventId || selectNextEvent(next, state.season * 47) };
   }
   const newClub = clubId ? clubById(clubId) : null;
   const oldClub = clubById(state.currentClubId);
@@ -893,7 +893,7 @@ export function simulateMonteCarloCareer(seed: number, careerIndex: number): Mon
   let seasons = 0;
   // Sem teto de idade: a carreira acaba pelo retireAfterSeason (aos 40+, overall abaixo de 78).
   while (seasons < 30) {
-    if ((state.activeLoan || state.loanParentClubId) && state.season >= (state.activeLoan?.endSeason ?? state.loanEndSeason)) state = completeLoanReturn(state);
+    if (loanReturnReason(state)) state = completeLoanReturn(state);
     const event = eventForState(state);
     const choiceIndex = Math.floor(seeded(seed, state.season * 401 + seasons * 17) * event.choices.length);
     const choice = event.choices[choiceIndex] ?? event.choices[0];
@@ -918,6 +918,10 @@ export function simulateMonteCarloCareer(seed: number, careerIndex: number): Mon
       if (!comeback.length) break;
       state = completeSimulationTransfer({ ...state, transferOffers: comeback, transferMarketOffers: [] }, pick(comeback, seed, state.season * 431 + seasons));
       continue;
+    }
+    if (state.activeLoan?.recallOverall != null && loanReturnReason(state)) {
+      state = completeLoanReturn(state);
+      state = { ...state, nextEventId: state.pendingNationalitySwitchTarget ? NATIONALITY_SWITCH_EVENT_ID : selectNextEvent(state, state.season * 47) };
     }
     if (state.transferOffers.length) {
       const mustMove = state.renewalDenied || state.transferRequested || state.pendingTransferMode === "loan" || state.isFreeAgent;

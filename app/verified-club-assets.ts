@@ -599,6 +599,7 @@ export const VERIFIED_CLUB_ASSET_IDS = new Set([
   "malmo",
   "mamelodi-sundowns",
   "man-city",
+  "girona",
   "man-utd",
   "manta-fc",
   "maritimo",

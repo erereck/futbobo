@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { ROLE_LABELS } from "../../career-systems";
 import type { Club } from "../../game-data";
 import { countryById, leagueById } from "../../game-data";
-import type { GameState, TransferOffer } from "../../career/model";
+import type { ArrivalLoanPlan, GameState, TransferOffer } from "../../career/model";
 import { formatMoney } from "../../career/performance";
 import { clubById } from "../../career/shared";
 import { ClubBadge } from "./CareerPrimitives";
@@ -41,14 +41,32 @@ export function windowCopy(state: GameState, currentClub: Club, count: number) {
   if (state.forcedClubExit) return { eyebrow: "SAÍDA OBRIGATÓRIA", title: "O clube colocou você no mercado", text: `${count} destino${count === 1 ? "" : "s"} compatíveis com sua fase.` };
   if (state.renewalDenied) return { eyebrow: "CONTRATO ENCERRADO", title: "Hora de escolher", text: `O ${currentClub.shortName} não renovou. Permanecer não está disponível.` };
   if (state.transferRequested) return { eyebrow: "PEDIDO ACEITO", title: "Escolha a próxima camisa", text: "Sua saída foi autorizada e não tem volta." };
-  return { eyebrow: "MERCADO", title: "Seu próximo passo", text: `${count} propostas e a opção de continuar o projeto atual.` };
+  return { eyebrow: "MERCADO", title: "Seu próximo passo", text: `${count} ${count === 1 ? "proposta" : "propostas"} e a opção de continuar o projeto atual.` };
 }
 
 export function moveLabel(offer: TransferOffer) {
+  if (offer.arrivalLoan) return "Contratação com empréstimo";
   if (offer.type === "loan") { const seasons = Math.max(1, (offer.loanEndSeason || offer.season + 1) - offer.season); return `Empréstimo · ${seasons} temporada${seasons === 1 ? "" : "s"}`; }
   if (offer.type === "free-agent") return "Sem taxa de transferência";
   if (offer.type === "renewal") return "Renovação";
   return `Proposta de ${formatMoney(offer.transferFee)}`;
+}
+
+export function ArrivalLoanTerms({ id, plan, offer }: { id: string; plan: ArrivalLoanPlan; offer: TransferOffer }) {
+  const borrower = clubById(plan.clubId);
+  const buyer = clubById(offer.clubId);
+  const seasons = `${plan.seasons} ${plan.seasons === 1 ? "temporada" : "temporadas"}`;
+  return (
+    <div className={styles.arrivalLoan} id={id}>
+      <span className={styles.arrivalCrest} aria-hidden="true"><ClubBadge club={borrower} size="sm" /></span>
+      <div>
+        <p><strong>Estreia no {borrower.shortName} por empréstimo</strong><span> · {seasons} como {ROLE_LABELS[plan.role].toLocaleLowerCase("pt-BR")}</span></p>
+        <p>Volta ao {buyer.shortName} em {offer.season + plan.seasons}{plan.seasons > 1
+          ? `, ou antes, entre temporadas, ao atingir ${plan.recallOverall} de overall.` : "."}</p>
+        {plan.groupName ? <small>{plan.groupName}</small> : null}
+      </div>
+    </div>
+  );
 }
 
 function cubicPoint(start: Point, controlA: Point, controlB: Point, end: Point, t: number): Point {
@@ -94,7 +112,8 @@ export function TransferJourneyOverlay({ journey, origin, leaving }: { journey: 
   const originCountry = countryById(origin.countryId);
   const destinationCountry = countryById(destination.countryId);
   const routeLabel = mode === "plane" ? "Voo internacional" : "Viagem nacional";
-  const transferLabel = offer.type === "loan" ? "Empréstimo confirmado" : "Transferência confirmada";
+  const transferLabel = offer.arrivalLoan ? `Contrato com ${clubById(offer.clubId).shortName}`
+    : offer.type === "loan" ? "Empréstimo confirmado" : "Transferência confirmada";
   // a faixa da passagem sai impressa na cor do clube de destino, com tinta que dá contraste
   const toInks = clubInks(destination.primary, destination.secondary) as Record<string, string>;
   const style = {
@@ -209,7 +228,7 @@ export function TransferJourneyOverlay({ journey, origin, leaving }: { journey: 
 
           <div className={`${styles.terminal} ${styles.destinationTerminal}`}>
             <div className={styles.badgeShell}><ClubBadge club={destination} /></div>
-            <span>Destino</span>
+            <span>{offer.arrivalLoan ? "Destino do empréstimo" : "Destino"}</span>
             <strong>{destination.shortName}</strong>
             <small>{destination.city} · {destinationCountry.name}</small>
           </div>
@@ -271,7 +290,7 @@ export default function TransferMarketScreen({ state, currentClub, offers, renew
       onChoose(offer);
       return;
     }
-    const destination = clubById(offer.clubId);
+    const destination = clubById(offer.arrivalLoan?.clubId ?? offer.clubId);
     setJourneyLeaving(false);
     setJourney({
       offer,
@@ -296,7 +315,7 @@ export default function TransferMarketScreen({ state, currentClub, offers, renew
             const changesCountry = club.countryId !== currentClub.countryId;
             return (
               <article className={styles.offer} key={offer.id}>
-                <button className={styles.offerMain} disabled={Boolean(journey)} onClick={() => chooseWithJourney(offer)}>
+                <button className={styles.offerMain} disabled={Boolean(journey)} aria-describedby={offer.arrivalLoan ? `arrival-${offer.id}` : undefined} onClick={() => chooseWithJourney(offer)}>
                   <ClubBadge club={club} />
                   <span className={styles.identity}>
                     <small>{offer.reasonLabel}</small>
@@ -305,17 +324,19 @@ export default function TransferMarketScreen({ state, currentClub, offers, renew
                   </span>
                   <span className={styles.deal}>
                     <small>{moveLabel(offer)}</small>
-                    <strong>{ROLE_LABELS[offer.role]}</strong>
+                    <strong>{offer.arrivalLoan ? clubById(offer.arrivalLoan.clubId).shortName : ROLE_LABELS[offer.role]}</strong>
                     <b aria-hidden><FutboboIcon name="arrow-right" /></b>
                   </span>
                 </button>
-                <p className={styles.reason}>{offer.reasonText}</p>
+                {offer.arrivalLoan ? <ArrivalLoanTerms id={`arrival-${offer.id}`} plan={offer.arrivalLoan} offer={offer} /> : null}
+                {offer.reasonText ? <p className={styles.reason}>{offer.reasonText}</p> : null}
                 <details className={styles.details}>
                   <summary>Ver contrato</summary>
                   <div>
                     <span><small>Salário anual</small><strong>{formatMoney(offer.annualSalary)}</strong></span>
                     <span><small>Vínculo</small><strong>{offer.type === "loan" ? `Até ${offer.loanEndSeason}` : `${offer.contractYears} ano${offer.contractYears === 1 ? "" : "s"}`}</strong></span>
                     {offer.type === "loan" && <span><small>Salário pago pelo destino</small><strong>{offer.destinationSalaryShare}%</strong></span>}
+                    {offer.arrivalLoan ? <span><small>Taxa de transferência</small><strong>{offer.transferFee ? formatMoney(offer.transferFee) : "Sem taxa"}</strong></span> : null}
                   </div>
                 </details>
               </article>

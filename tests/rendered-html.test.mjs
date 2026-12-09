@@ -1271,11 +1271,11 @@ test("centraliza propostas reais, empréstimos e histórico de transferências s
   assert.match(page, /transferFee: actualTransferFee/);
   assert.match(
     page,
-    /transferHistory: isRenewal \? state\.transferHistory : \[\.\.\.state\.transferHistory, transferRecord\(state, offer\)\]/,
+    /const moves = isRenewal \? \[\] : \[transferRecord\(state, offer\)\]/,
   );
   assert.match(
     page,
-    /contractYears: isLoan \? Math\.max\(2, state\.contractYears\) : offer\.contractYears/,
+    /const contractYears = isLoan \? Math\.max\(2, state\.contractYears\) : offer\.contractYears/,
   );
   assert.match(
     page,

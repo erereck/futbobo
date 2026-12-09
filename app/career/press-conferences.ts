@@ -2,7 +2,7 @@ import { playerStoryById } from "../player-stories";
 import type { BotaoMatchResult } from "../botao/types";
 import type { Club } from "../game-data";
 import type { GameState, PendingBotaoMatch, PressAnswer, PressConference, PressQuestion, TransferOffer } from "./model";
-import { pick, seeded } from "./shared";
+import { clubById, pick, seeded } from "./shared";
 
 type AnswerDraft = Omit<PressAnswer, "tone"> & { tone: PressAnswer["tone"] };
 
@@ -261,7 +261,9 @@ export function buildTransferPresentation(state: GameState, source: Club, destin
     { context: `O clube trata sua contratação como uma peça central do projeto.`, prompt: "Por que este é o momento certo para essa mudança?" },
     { context: `Seu novo papel no elenco será ${offer.role}.`, prompt: "Como você pretende transformar expectativa em resultado?" },
   ];
-  const selected = pick(questions, state.seed, state.season * 2179 + destination.id.length);
+  const selected = offer.arrivalLoan
+    ? { context: `Você assinou com o ${clubById(offer.clubId).shortName} e começa emprestado no ${destination.shortName}.`, prompt: "O que você quer mostrar à torcida nesta passagem?" }
+    : pick(questions, state.seed, state.season * 2179 + destination.id.length);
   return {
     kind: "presentation",
     matchId: `presentation-${state.season}-${destination.id}`,

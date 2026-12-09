@@ -9,6 +9,7 @@ import { ROLE_LABELS } from "../../../career-systems";
 import { buildWorldSnapshot, worldPulseForState } from "../../../career/world-memory";
 import { isNegativeConsequence } from "../../../career/simulation";
 import { seasonAverageRating } from "../../../career/performance";
+import { clubById } from "../../../career/shared";
 import { ClubBadge, NationBadge } from "../CareerPrimitives";
 import FutboboIcon from "../../FutboboIcon";
 import { AlbumPage } from "./AlbumShell";
@@ -152,11 +153,13 @@ export default function CareerSpread(props: CareerSpreadProps) {
   const ovrGain = lastSeason && previousOverall !== undefined ? game.overall - previousOverall : lastSeason?.development ?? 0;
   const contractText = game.isFreeAgent
     ? "Sem clube"
-    : game.loanParentClubId
+    : game.loanParentClubId && game.activeLoan?.recallOverall == null
       ? `Emprestado até ${game.activeLoan?.endSeason ?? game.loanEndSeason}`
       : game.contractYears
         ? `${game.contractYears} ano${game.contractYears > 1 ? "s" : ""}`
         : "Encerrado";
+  const plannedLoan = game.activeLoan?.recallOverall != null ? game.activeLoan : null;
+  const loanParentName = plannedLoan ? clubById(plannedLoan.parentClubId).shortName : null;
 
   const headlines = useMemo(() => {
     const news = buildWorldSnapshot(game).news.slice(0, 4).map((item) => ({ id: item.id, title: item.title }));
@@ -179,6 +182,13 @@ export default function CareerSpread(props: CareerSpreadProps) {
       <AlbumPage side="left" label="Página do jogador">
         <div className={styles["o-band"]}>
           <ClubBand club={club} subtitle={`${club.city}, ${props.leagueName}`} page={age} />
+          {plannedLoan ? (
+            <p className={styles.loanStatus}>
+              <strong>Emprestado até {plannedLoan.endSeason}</strong>
+              <span>Vínculo com {loanParentName}</span>
+              {game.season + 1 < plannedLoan.endSeason ? <span>Volta antes com {plannedLoan.recallOverall} OVR</span> : null}
+            </p>
+          ) : null}
         </div>
 
         <div className={styles.playerRow}>
