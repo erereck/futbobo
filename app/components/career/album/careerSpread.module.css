@@ -300,6 +300,19 @@
 .newsCrest :global(.club-badge), .newsCrest :global(.nation-badge) { width: 24px; height: 24px; box-shadow: none; }
 .newsCrest svg { width: 18px; height: 18px; color: var(--ink-3); }
 
+.loanStatus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 8px 0 0;
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid var(--rule-strong);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.loanStatus strong { color: var(--ink); }
+
 /* ════════════════ DESKTOP ════════════════ */
 @media (min-width: 1024px) {
   .mobileOnly { display: none !important; }

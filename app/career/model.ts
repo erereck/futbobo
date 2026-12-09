@@ -252,6 +252,15 @@ export type MarketReason =
   | "alternative-route"
   | "scouted";
 
+export type ArrivalLoanPlan = {
+  clubId: string;
+  seasons: number;
+  role: SquadRole;
+  recallOverall: number;
+  groupName?: string;
+  destinationSalaryShare: number;
+};
+
 export type TransferOffer = {
   id: string;
   clubId: string;
@@ -269,6 +278,7 @@ export type TransferOffer = {
   parentSalaryShare: number;
   destinationSalaryShare: number;
   expiresSeason: number;
+  arrivalLoan?: ArrivalLoanPlan;
 };
 
 export type TransferRecord = {
@@ -298,6 +308,7 @@ export type LoanAgreement = {
   parentSalaryShare: number;
   destinationSalaryShare: number;
   contractYearsAtStart: number;
+  recallOverall?: number;
 };
 
 export type SocialPost = {

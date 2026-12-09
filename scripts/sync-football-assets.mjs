@@ -619,6 +619,7 @@ const TEAM_QUERY_OVERRIDES = {
   "bragantino": "Red Bull Bragantino",
   gremio: "Gremio",
   "man-city": "Manchester City",
+  girona: "Girona",
   "man-utd": "Manchester United",
   "nottingham-forest": "Nottingham Forest",
   "real-betis": "Real Betis",
@@ -822,6 +823,7 @@ const TEAM_ID_OVERRIDES = {
   // Evita que a busca por nome confunda o Liverpool FC com AFC Liverpool.
   liverpool: "133602",
   "man-city": "133613",
+  girona: "134700",
   "man-utd": "133612",
   "real-madrid": "133738",
   "rayo-vallecano": "133728",

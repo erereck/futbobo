@@ -1324,6 +1324,7 @@ export const CLUBS: Club[] = [
   ...COSTA_RICA_CLUBS,
   ...THAILAND_CLUBS,
   ...EASTERN_EUROPE_CLUBS,
+  { id: "girona", name: "Girona Futbol Club", shortName: "Girona", abbr: "GIR", city: "Girona", countryId: "espanha", leagueId: "laliga", primary: "#d71920", secondary: "#ffffff", reputation: 3, strength: 78, academy: 4 },
 ];
 
 export const FORMATIONS: Formation[] = [

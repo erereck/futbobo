@@ -11,7 +11,7 @@ import { positionByKey } from "../../../career/academy";
 import { fanMood, formatMoney } from "../../../career/performance";
 import { clubById } from "../../../career/shared";
 import { clubLegendStatus } from "../../../career/farewell";
-import { TransferJourneyOverlay, moveLabel, windowCopy } from "../TransferMarketScreen";
+import { ArrivalLoanTerms, TransferJourneyOverlay, moveLabel, windowCopy } from "../TransferMarketScreen";
 import type { TransferJourney } from "../TransferMarketScreen";
 import { ClubBadge } from "../CareerPrimitives";
 import { AlbumPage } from "./AlbumShell";
@@ -142,7 +142,7 @@ export function TransferSpread({ game, club, appearance, offers, renewalOffer, o
   }, [journey]);
 
   function startJourney(offer: TransferOffer) {
-    const destination = clubById(offer.clubId);
+    const destination = clubById(offer.arrivalLoan?.clubId ?? offer.clubId);
     setJourneyLeaving(false);
     setJourney({ offer, destination, mode: destination.countryId === club.countryId ? "bus" : "plane" });
   }
@@ -177,7 +177,7 @@ export function TransferSpread({ game, club, appearance, offers, renewalOffer, o
             const changesCountry = destination.countryId !== club.countryId;
             return (
               <article className={styles.offer} key={offer.id}>
-                <button type="button" className={styles.offerSticker} style={offerInks(destination)} disabled={Boolean(journey)} onClick={() => chooseWithJourney(offer)}>
+                <button type="button" className={styles.offerSticker} style={offerInks(destination)} disabled={Boolean(journey)} aria-describedby={offer.arrivalLoan ? `arrival-${offer.id}` : undefined} onClick={() => chooseWithJourney(offer)}>
                   <span className={styles.offerBand} aria-hidden="true"><span className={styles.offerCrest}><ClubBadge club={destination} /></span></span>
                   <span className={styles.offerBody}>
                     <small>{sentence(offer.reasonLabel)}</small>
@@ -193,11 +193,12 @@ export function TransferSpread({ game, club, appearance, offers, renewalOffer, o
                     {offer.type === "loan" && <span>destino paga <b>{offer.destinationSalaryShare}%</b></span>}
                   </span>
                   <span className={styles.offerDeal}>
-                    <small>{moveLabel(offer)}</small>
-                    <b>{ROLE_LABELS[offer.role]}</b>
+                    <small>{offer.arrivalLoan ? (offer.transferFee ? formatMoney(offer.transferFee) : "Sem taxa de transferência") : moveLabel(offer)}</small>
+                    <b>{offer.arrivalLoan ? "Com empréstimo" : ROLE_LABELS[offer.role]}</b>
                   </span>
                 </button>
-                <p className={styles.reason}>{offer.reasonText}</p>
+                {offer.arrivalLoan ? <ArrivalLoanTerms id={`arrival-${offer.id}`} plan={offer.arrivalLoan} offer={offer} /> : null}
+                {offer.reasonText ? <p className={styles.reason}>{offer.reasonText}</p> : null}
               </article>
             );
           })}

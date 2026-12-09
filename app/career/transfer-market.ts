@@ -1,9 +1,9 @@
 import { CLUBS, leagueById } from "../game-data";
 import type { Club } from "../game-data";
 import type { PositionKey } from "../game-data";
-import { calculateSquadRole, createContract } from "../career-systems";
+import { calculateSquadRole, createContract, createSeasonObjective } from "../career-systems";
 import type { SquadRole } from "../career-systems";
-import type { GameState, MarketMoveType, MarketReason, TransferOffer, TransferRecord } from "./model";
+import type { ArrivalLoanPlan, GameState, LoanAgreement, MarketMoveType, MarketReason, TransferOffer, TransferRecord } from "./model";
 import { competitiveStrength, marketValue, seasonAverageRating, seasonPerformanceScore, transferMarketProfile } from "./performance";
 import { clamp, clubById, seeded } from "./shared";
 import { clubConfederation, initialAdaptation, initialContinentalSlot, isEuropeanClub, positionByKey, regionAffinity } from "./academy";
@@ -15,7 +15,7 @@ import { ensureClubSquadPlayers } from "./world-players";
 import { seasonScouting } from "./attention";
 import type { ScoutingSpotlight } from "./attention";
 import { leagueDivision } from "./league-divisions";
-import { loanFits, loanSquadRole } from "./squad-role";
+import { isOnLoan, loanFits, loanSquadRole, peneiraGiantRole } from "./squad-role";
 
 export const SECOND_DIVISION_LEAGUES = new Set(["brasileirao-b", "championship", "primera-nacional"]);
 export type TransferTrigger = "season-end" | "requested" | "forced-exit" | "youth-development" | "contract-expired" | "free-agent-wait" | "event";
@@ -61,6 +61,12 @@ const ROLE_TEXT: Record<SquadRole, string> = {
   titular: "Vaga de titular", estrela: "Papel de protagonista",
 };
 
+const CLUB_GROUPS = [
+  { name: "City Football Group", clubIds: ["man-city", "girona", "bahia", "nycfc", "melbourne-city", "yokohama-marinos", "troyes", "montevideo-city-torque"] },
+  { name: "Red Bull", clubIds: ["leipzig", "salzburg", "bragantino", "ny-red-bulls"] },
+];
+const GROUP_CLUBS = CLUBS.filter((club) => CLUB_GROUPS.some((group) => group.clubIds.includes(club.id)));
+
 /**
  * Um sub-20 sem espaço continua vinculado ao clube: a saída esportiva vira
  * empréstimo, nunca venda obrigatória. Não interfere em fim de contrato nem
@@ -93,14 +99,16 @@ export function stayAfterYouthLoanRecommendation(state: GameState): GameState {
 function latestSeason(state: GameState) { return state.history.at(-1) ?? null; }
 
 export function buildMarketContext(state: GameState, options: TransferOfferOptions = {}): MarketContext {
-  const sourceClub = clubWithPlayerImpact(clubById(state.currentClubId || state.academyClubId), state.overall);
+  const mode = options.mode ?? (state.pendingTransferMode === "loan" ? "loan" : state.isFreeAgent ? "free-agent" : "permanent");
+  const arrivalLoan = mode === "permanent" && state.activeLoan?.recallOverall != null ? state.activeLoan : null;
+  const sourceClub = clubWithPlayerImpact(clubById(arrivalLoan?.parentClubId || state.currentClubId || state.academyClubId), state.overall);
   const latest = latestSeason(state);
   const currentRole = state.squadRole || calculateSquadRole(state.overall, sourceClub, leagueById(state.currentLeagueId || sourceClub.leagueId).prestige, state.managerTrust, state.age);
   const performanceScore = seasonPerformanceScore(state.position, latest);
   return {
-    mode: options.mode ?? (state.pendingTransferMode === "loan" ? "loan" : state.isFreeAgent ? "free-agent" : "permanent"),
+    mode,
     trigger: options.trigger ?? (state.youthLoanDecision ? "youth-development" : state.forcedClubExit ? "forced-exit" : state.renewalDenied ? "contract-expired" : state.transferRequested ? "requested" : "season-end"),
-    sourceClub, sourceLeagueId: options.sourceLeagueId ?? state.currentLeagueId ?? sourceClub.leagueId,
+    sourceClub, sourceLeagueId: arrivalLoan?.parentLeagueId || options.sourceLeagueId || state.currentLeagueId || sourceClub.leagueId,
     performanceScore, careerPhase: state.age <= 22 ? "promise" : state.age <= 31 ? "prime" : "veteran", currentRole,
     champion: Boolean(latest?.competitions.some((competition) => competition.champion)),
     standout: performanceScore >= 76 || state.squadRole === "estrela",
@@ -172,14 +180,19 @@ function targetStrength(context: MarketContext) {
   const ageStep = context.careerPhase === "promise" && context.standout ? 2 : context.careerPhase === "veteran" ? -2 : 0;
   return clamp(competitiveStrength(context.sourceClub) + performanceStep + ageStep, 55, 94);
 }
-function candidateEligible(state: GameState, club: Club, context: MarketContext, options: TransferOfferOptions) {
+function marketRouteAllows(state: GameState, club: Club, context: MarketContext, options: TransferOfferOptions) {
   if (club.id === context.sourceClub.id) return false;
+  if (state.activeLoan?.recallOverall != null && club.id === state.currentClubId) return false;
   if (state.betrayedClubIds.includes(club.id)) return false;
   if (options.forceDomestic && club.countryId !== (options.domesticCountryId ?? context.sourceClub.countryId)) return false;
   if (options.forceForeign && !isEuropeanClub(club)) return false;
   if (!options.includeForeign && !options.forceForeign && club.countryId !== context.sourceClub.countryId) return false;
   if (SECOND_DIVISION_LEAGUES.has(context.sourceLeagueId) && club.countryId !== context.sourceClub.countryId) return false;
   if (["brasileirao-c", "brasileirao-d", "league-one", "league-two"].includes(context.sourceLeagueId) && club.countryId !== context.sourceClub.countryId) return false;
+  return true;
+}
+function candidateEligible(state: GameState, club: Club, context: MarketContext, options: TransferOfferOptions) {
+  if (!marketRouteAllows(state, club, context, options)) return false;
   const role = candidateRole(state, club);
   const strengthGap = competitiveStrength(club) - competitiveStrength(context.sourceClub);
   if (context.mode === "loan") {
@@ -233,6 +246,51 @@ function showcaseRival(state: GameState, seller: Club, buyer: Club) {
   );
 }
 
+function arrivalLoanPlan(
+  state: GameState,
+  buyer: Club,
+  context: MarketContext,
+  options: TransferOfferOptions = {},
+  groupOnly = false,
+): ArrivalLoanPlan | undefined {
+  if ((context.mode !== "permanent" && context.mode !== "free-agent") || isOnLoan(state)
+    || state.age > 22 || buyer.reputation < 3 || buyer.strength < 77) return;
+  const recallOverall = buyer.strength - 5;
+  const gap = recallOverall - state.overall;
+  if (gap <= 0 || gap > 13 || state.potential < recallOverall - 2) return;
+
+  const group = CLUB_GROUPS.find(({ clubIds }) => clubIds.includes(buyer.id));
+  const sameGroup = (club: Club) => Boolean(group?.clubIds.includes(club.id));
+  // Trava o sorteio por jogador, comprador e janela, mesmo que a lista seja reordenada.
+  const roll = seeded(state.seed, state.season * 1361 + CLUBS.indexOf(buyer) * 43 + 19_001);
+  if (roll >= (group ? 0.9 : 0.18) || (groupOnly && !group)) return;
+  const route = { includeForeign: true, ...options };
+  const destinations = (groupOnly || roll >= 0.18 ? GROUP_CLUBS : CLUBS)
+    .filter((club) => club.id !== buyer.id && marketRouteAllows(state, club, context, route)
+      && club.strength <= buyer.strength - 4 && loanFits(state.overall, club.strength)
+      && leagueDivision(club.leagueId) <= 2 && !findRivalry(buyer.id, club.id)
+      && (sameGroup(club) || (!groupOnly && roll < 0.18 && club.countryId === buyer.countryId)))
+    .sort((a, b) => Number(sameGroup(b)) - Number(sameGroup(a))
+      || Number(clubConfederation(b) === clubConfederation(buyer)) - Number(clubConfederation(a) === clubConfederation(buyer))
+      || b.strength - a.strength || a.id.localeCompare(b.id));
+  const destination = destinations[0];
+  if (!destination) return;
+
+  const groupName = sameGroup(destination) ? group?.name : undefined;
+  const seasons = gap >= 7 && groupName ? 3 : gap >= 4 ? 2 : 1;
+  const destinationSalaryShare = clamp(Math.round((50 - (buyer.strength - destination.strength) * 2) / 5) * 5, 15, 50);
+  return { clubId: destination.id, seasons, role: loanSquadRole(candidateRole(state, destination)), recallOverall, groupName, destinationSalaryShare };
+}
+
+function groupDevelopmentBuyer(state: GameState, context: MarketContext, options: TransferOfferOptions, allowed: (club: Club) => boolean) {
+  if (context.performanceScore < 64 && state.attention.global < 30) return;
+  return GROUP_CLUBS.filter((club) => allowed(club)
+    && marketRouteAllows(state, club, context, { includeForeign: true, ...options })
+    && club.strength >= context.sourceClub.strength + 3 && !showcaseRival(state, clubById(context.sourceClub.id), club)
+    && arrivalLoanPlan(state, club, context, options, true))
+    .sort((a, b) => b.strength - a.strength)[0];
+}
+
 function offerReason(state: GameState, club: Club, role: SquadRole, context: MarketContext): { reason: MarketReason; label: string; text: string } {
   const local = club.countryId === context.sourceClub.countryId;
   const home = club.countryId === state.academyCountryId && !local;
@@ -259,28 +317,33 @@ function actualTransferFee(state: GameState, buyer: Club, context: MarketContext
   const buyerLimit = Math.max(750_000, Math.pow(buyer.reputation, 3) * (isEuropeanClub(buyer) ? 3_600_000 : 1_150_000));
   return Math.round(Math.min(raw, buyerLimit) / 100_000) * 100_000;
 }
-function materializeOffer(state: GameState, club: Club, context: MarketContext, salt: number): TransferOffer {
+function materializeOffer(state: GameState, club: Club, context: MarketContext, salt: number, options?: TransferOfferOptions): TransferOffer {
   // Empréstimo é para jogar: quem te pede emprestado te quer como titular.
   const role = context.mode === "loan" ? loanSquadRole(candidateRole(state, club)) : candidateRole(state, club);
   const contract = createContract(state.overall, state.age, club, state.seed + state.season * 97 + salt + CLUBS.indexOf(club));
   const reason = offerReason(state, club, role, context);
+  const arrivalLoan = arrivalLoanPlan(state, club, context, options);
+  const contractYears = Math.max(1, contract.years + state.nextContractYearsAdjustment,
+    arrivalLoan ? arrivalLoan.seasons + (arrivalLoan.groupName ? 2 : 1) : 0);
   const parentShare = context.mode === "loan" ? clamp(Math.round((44 + (competitiveStrength(club) - competitiveStrength(context.sourceClub)) * 2) / 5) * 5, 20, 75) : 0;
   return {
     id: `${state.season}-${context.sourceClub.id}-${club.id}-${context.mode}`, clubId: club.id,
     fromClubId: context.sourceClub.id, season: state.season, type: context.mode, role,
-    reason: reason.reason, reasonLabel: reason.label, reasonText: reason.text,
+    reason: reason.reason, reasonLabel: arrivalLoan ? "Plano de desenvolvimento" : reason.label,
+    reasonText: arrivalLoan ? "" : reason.text,
     transferFee: actualTransferFee(state, club, context, role, salt),
     annualSalary: context.mode === "loan" ? state.annualSalary : contract.annualSalary,
-    contractYears: context.mode === "loan" ? state.contractYears : Math.max(1, contract.years + state.nextContractYearsAdjustment),
+    contractYears: context.mode === "loan" ? state.contractYears : contractYears,
     loanEndSeason: context.mode === "loan" ? state.season + (seeded(state.seed, state.season * 1301 + salt + CLUBS.indexOf(club) * 17) < 0.5 ? 2 : 1) : 0,
     parentSalaryShare: parentShare, destinationSalaryShare: context.mode === "loan" ? 100 - parentShare : 100,
     expiresSeason: state.season + 1,
+    ...(arrivalLoan ? { arrivalLoan } : {}),
   };
 }
 
 
-export function loanClubPermanentOffer(state: GameState): { offer: TransferOffer; averageRating: number } | null {
-  const agreement = state.activeLoan ?? (state.loanParentClubId ? {
+function currentLoanAgreement(state: GameState): LoanAgreement | null {
+  return state.activeLoan ?? (state.loanParentClubId ? {
     id: `legacy-loan-${state.season}`,
     parentClubId: state.loanParentClubId,
     parentLeagueId: state.loanParentLeagueId || clubById(state.loanParentClubId).leagueId,
@@ -292,7 +355,20 @@ export function loanClubPermanentOffer(state: GameState): { offer: TransferOffer
     destinationSalaryShare: 50,
     contractYearsAtStart: state.contractYears,
   } : null);
-  if (!agreement || state.season < agreement.endSeason) return null;
+}
+
+export function loanReturnReason(state: GameState): "ended" | "recalled" | null {
+  if (!isOnLoan(state)) return null;
+  const agreement = state.activeLoan;
+  if (state.season >= (agreement?.endSeason ?? state.loanEndSeason)) return "ended";
+  if (agreement?.recallOverall != null && state.season > agreement.startSeason && state.overall >= agreement.recallOverall) return "recalled";
+  return null;
+}
+
+export function loanClubPermanentOffer(state: GameState): { offer: TransferOffer; averageRating: number } | null {
+  if (loanReturnReason(state) !== "ended") return null;
+  const agreement = currentLoanAgreement(state);
+  if (!agreement) return null;
 
   const loanRecord = state.lastResult?.clubId === agreement.destinationClubId
     ? state.lastResult
@@ -327,7 +403,7 @@ export function loanClubPermanentOffer(state: GameState): { offer: TransferOffer
     mode,
     trigger: contractExpired ? "contract-expired" : "season-end",
   });
-  const offer = materializeOffer(returnedView, destination, context, state.season * 563 + 85);
+  const offer = materializeOffer(state, destination, context, state.season * 563 + 85);
   return {
     averageRating,
     offer: {
@@ -374,7 +450,7 @@ export function generateTransferOffers(state: GameState, salt: number, options: 
   if (options.forceForeign) selected = rest.filter(isEuropeanClub).slice(0, wanted);
   if (options.forceDomestic) selected = domestic.slice(0, wanted);
   let loanId = "";
-  if (context.mode === "permanent" && state.contractYears >= 1 && state.age <= 25 && (context.needsMinutes || context.careerPhase === "promise") && !state.forcedClubExit) {
+  if (context.mode === "permanent" && state.contractYears >= 1 && state.age <= 25 && (context.needsMinutes || context.careerPhase === "promise") && !state.forcedClubExit && !isOnLoan(state)) {
     const loanCandidate = selected.findLast((club) => candidateRole(state, club) !== "reserva" && competitiveStrength(club) <= competitiveStrength(context.sourceClub) + 3 && loanFits(state.overall, competitiveStrength(club)));
     loanId = loanCandidate?.id ?? "";
   }
@@ -438,8 +514,11 @@ export function generateTransferOffers(state: GameState, salt: number, options: 
     const fill = pool.filter((club) => !focusedIds.has(club.id) && !ordinary.some((item) => item.id === club.id) && !state.betrayedClubIds.includes(club.id));
     selected = [...focused, ...ordinary, ...fill].slice(0, wanted);
   }
+  const groupBuyer = groupDevelopmentBuyer(state, context, options,
+    (club) => !usesCountryFocus || club.countryId === state.agentCountryFocus);
+  if (groupBuyer) selected = [groupBuyer, ...selected.filter((club) => club.id !== groupBuyer.id)].slice(0, wanted);
   return selected.map((club, index) => {
-    const offer = materializeOffer(state, club, club.id === loanId ? { ...context, mode: "loan" } : context, salt + index * 41);
+    const offer = materializeOffer(state, club, club.id === loanId && club.id !== groupBuyer?.id ? { ...context, mode: "loan" } : context, salt + index * 41, options);
     return club.id === alternativeId ? {
       ...offer,
       reason: "alternative-route" as const,
@@ -448,7 +527,7 @@ export function generateTransferOffers(state: GameState, salt: number, options: 
         ? "Um salto financeiro fora da rota esportiva óbvia."
         : club.countryId === state.academyCountryId
           ? "Menos prestígio para voltar cedo ao país onde você começou."
-          : `${ROLE_TEXT[offer.role]} em um projeto abaixo do seu nível atual.`,
+          : offer.arrivalLoan ? offer.reasonText : `${ROLE_TEXT[offer.role]} em um projeto abaixo do seu nível atual.`,
     } : offer;
   });
 }
@@ -470,7 +549,7 @@ export function settleSeasonScouting(state: GameState): GameState {
     next.history = state.history.map((item) => item.season === record.season
       ? { ...item, awards: [...item.awards, ...newAwards] } : item);
   }
-  if (!spotlights.length || state.retireAfterSeason || state.youthLoanDecision || state.forcedAlternativeTransfer
+  if (state.retireAfterSeason || state.youthLoanDecision || state.forcedAlternativeTransfer
     || state.pendingTransferMode === "loan" || state.forcedFreeAgentUntilSeason > state.season) return next;
 
   const seller = clubById(state.activeLoan?.parentClubId || state.loanParentClubId || state.currentClubId);
@@ -501,9 +580,18 @@ export function settleSeasonScouting(state: GameState): GameState {
         ...offer,
         reason: "scouted",
         reasonLabel: spotlight.award ?? `Vitrine: ${spotlight.competition}`,
-        reasonText: `A atuação na ${spotlight.competition} chamou a atenção do clube. ${ROLE_TEXT[offer.role]}.`,
+        reasonText: `A atuação na ${spotlight.competition} chamou a atenção do clube.${offer.arrivalLoan ? "" : ` ${ROLE_TEXT[offer.role]}.`}`,
       });
     }
+  }
+  if ((international || (!spotlights.length && next.attention.global >= 30 && context.performanceScore >= 64))
+    && !bids.some((offer) => offer.arrivalLoan?.groupName)) {
+    const buyer = groupDevelopmentBuyer(sellingState, context, {}, (club) =>
+      allowed(club) && isEuropeanClub(club) && club.strength >= 85
+      && !bids.some((offer) => offer.clubId === club.id));
+    if (buyer) bids.unshift({ ...materializeOffer(sellingState, buyer, context, salt),
+      reason: "scouted", reasonLabel: "Olheiros do grupo" });
+    bids.splice(5);
   }
 
   for (const spotlight of spotlights) {
@@ -556,8 +644,9 @@ export function settleSeasonScouting(state: GameState): GameState {
 
 export function materializeTransferOffers(state: GameState, clubIds: string[], salt: number, options: TransferOfferOptions = {}) {
   const context = buildMarketContext(state, options);
-  return Array.from(new Set(clubIds)).filter((id) => id && id !== context.sourceClub.id && !state.betrayedClubIds.includes(id))
-    .map((id, index) => materializeOffer(state, clubById(id), context, salt + index * 41));
+  return Array.from(new Set(clubIds)).filter((id) => id && id !== context.sourceClub.id && !state.betrayedClubIds.includes(id)
+    && (state.activeLoan?.recallOverall == null || id !== state.currentClubId))
+    .map((id, index) => materializeOffer(state, clubById(id), context, salt + index * 41, options));
 }
 export function buildRenewalOffer(state: GameState): TransferOffer {
   const club = clubById(state.currentClubId || state.academyClubId);
@@ -589,43 +678,71 @@ function clubQualifiedForWorldSeason(state: GameState, club: Club) {
 }
 
 export function applyAcceptedTransfer(state: GameState, offer: TransferOffer): GameState {
-  const destination = clubById(offer.clubId);
+  const buyer = clubById(offer.clubId);
   const source = clubById(offer.fromClubId || state.currentClubId || state.academyClubId);
   const isLoan = offer.type === "loan";
   const isRenewal = offer.type === "renewal";
+  const plan = offer.arrivalLoan;
+  const destination = plan ? clubById(plan.clubId) : buyer;
+  const contractYears = isLoan ? Math.max(2, state.contractYears) : offer.contractYears;
+  const annualSalary = isLoan ? state.annualSalary : offer.annualSalary;
+  const loanParent = plan ? buyer : source;
+  const endSeason = plan ? state.season + plan.seasons : offer.loanEndSeason || state.season + 1;
+  const parentLeagueId = plan ? buyer.leagueId : state.currentLeagueId || source.leagueId;
+  const squadRole = plan?.role ?? offer.role;
+  const startLoan: LoanAgreement | null = plan || isLoan ? {
+    id: plan ? `${offer.id}-arrival-loan` : offer.id,
+    parentClubId: loanParent.id, parentLeagueId, destinationClubId: destination.id,
+    startSeason: state.season, endSeason, annualSalary,
+    parentSalaryShare: plan ? 100 - plan.destinationSalaryShare : offer.parentSalaryShare,
+    destinationSalaryShare: plan?.destinationSalaryShare ?? offer.destinationSalaryShare,
+    contractYearsAtStart: contractYears,
+    ...(plan ? { recallOverall: plan.recallOverall } : {}),
+  } : null;
   const destinationQualifiedForWorld = clubQualifiedForWorldSeason(state, destination);
   const formerClubIds = new Set([source.id, ...state.history.map((record) => record.clubId), ...state.transferHistory.flatMap((record) => [record.fromClubId, record.toClubId])].filter(Boolean));
   const betrayalTargets = !isLoan && !isRenewal
-    ? [...formerClubIds].filter((clubId) => clubId !== destination.id && Boolean(findRivalry(clubId, destination.id)))
+    ? [...formerClubIds].filter((clubId) => clubId !== buyer.id && Boolean(findRivalry(clubId, buyer.id)))
     : [];
   const betrayedClubIds = Array.from(new Set([...state.betrayedClubIds, ...betrayalTargets]));
-  const directRivalry = !isLoan && !isRenewal ? findRivalry(source.id, destination.id) : undefined;
+  const directRivalry = !isLoan && !isRenewal ? findRivalry(source.id, buyer.id) : undefined;
   const worldPlayers = isRenewal ? state.worldPlayers : ensureClubSquadPlayers(state.worldPlayers, destination.id, state.season, 14);
-  const betrayalConference = directRivalry ? buildBetrayalConference(state, source, destination, directRivalry.nickname) : null;
+  const betrayalConference = directRivalry ? buildBetrayalConference(state, source, buyer, directRivalry.nickname) : null;
   const agentCountryRouteConsumed = Boolean(
     state.agentCountryFocus &&
     !isLoan &&
     !isRenewal &&
     (state.contractYears <= 0 || state.isFreeAgent || offer.type === "free-agent")
   );
+  const moves = isRenewal ? [] : [transferRecord(state, offer)];
+  if (plan && startLoan) moves.push({
+    ...moves[0], id: startLoan.id, type: "loan", fromClubId: buyer.id, toClubId: destination.id,
+    transferFee: 0, role: squadRole, reason: "needs-minutes",
+  });
+  const announcements = betrayalTargets.length
+    ? [`${state.season}: ${state.name} assinou com ${buyer.shortName} e rompeu de vez com ${betrayalTargets.map((id) => clubById(id).shortName).join(", ")}.`] : [];
+  if (plan) announcements.unshift(`${state.season}: ${state.name} assinou por ${contractYears} anos com ${buyer.shortName} e começa no ${destination.shortName} por empréstimo.`);
+  const playingOrigin = plan ? clubById(state.currentClubId) : source;
   return {
     ...state, currentClubId: destination.id, currentLeagueId: isRenewal ? state.currentLeagueId : destination.leagueId,
-    contractYears: isLoan ? Math.max(2, state.contractYears) : offer.contractYears, annualSalary: isLoan ? state.annualSalary : offer.annualSalary,
-    squadRole: offer.role, managerTrust: isRenewal ? Math.max(state.managerTrust, 56) : offer.role === "estrela" ? 68 : offer.role === "titular" ? 59 : 48,
-    fanSupport: isRenewal ? state.fanSupport : 50, adaptation: isRenewal ? state.adaptation : initialAdaptation(source.countryId, destination.countryId),
+    contractYears, annualSalary,
+    squadRole, managerTrust: isRenewal ? Math.max(state.managerTrust, 56) : squadRole === "estrela" ? 68 : squadRole === "titular" ? 59 : 48,
+    fanSupport: isRenewal ? state.fanSupport : 50, adaptation: isRenewal ? state.adaptation : initialAdaptation(playingOrigin.countryId, destination.countryId),
     continentalSlot: isRenewal ? state.continentalSlot : initialContinentalSlot(destination),
     worldQualifiedSeason: destinationQualifiedForWorld ? state.season : state.worldQualifiedSeason,
     worldQualifiedClubId: destinationQualifiedForWorld ? destination.id : state.worldQualifiedClubId,
     transferOffers: [], transferMarketOffers: [], transferRequested: false, transferStatus: null,
     renewalDenied: false, forcedClubExit: false, youthLoanDecision: false, reducedOpportunitySeason: 0,
     isFreeAgent: false, freeAgentSinceSeason: 0, pendingTransferMode: "permanent",
-    activeLoan: isLoan ? { id: offer.id, parentClubId: source.id, parentLeagueId: state.currentLeagueId || source.leagueId,
-      destinationClubId: destination.id, startSeason: state.season, endSeason: offer.loanEndSeason || state.season + 1,
-      annualSalary: state.annualSalary, parentSalaryShare: offer.parentSalaryShare, destinationSalaryShare: offer.destinationSalaryShare,
-      contractYearsAtStart: isLoan ? Math.max(2, state.contractYears) : state.contractYears } : null,
-    loanParentClubId: isLoan ? source.id : "", loanParentLeagueId: isLoan ? (state.currentLeagueId || source.leagueId) : "",
-    loanEndSeason: isLoan ? (offer.loanEndSeason || state.season + 1) : 0,
-    transferHistory: isRenewal ? state.transferHistory : [...state.transferHistory, transferRecord(state, offer)],
+    activeLoan: startLoan,
+    loanParentClubId: startLoan?.parentClubId ?? "", loanParentLeagueId: startLoan?.parentLeagueId ?? "",
+    loanEndSeason: startLoan?.endSeason ?? 0,
+    transferHistory: moves.length ? [...state.transferHistory, ...moves] : state.transferHistory,
+    ...(plan ? {
+      clubCaptain: false,
+      abroadSeasons: playingOrigin.countryId === destination.countryId ? state.abroadSeasons : 0,
+      currentObjective: createSeasonObjective(positionByKey(state.position), squadRole, state.season, state.seed + state.season),
+    } : {}),
     betrayedClubIds,
     agentCountryFocus: agentCountryRouteConsumed ? "" : state.agentCountryFocus,
     nextContractYearsAdjustment: isLoan ? state.nextContractYearsAdjustment : 0,
@@ -633,30 +750,44 @@ export function applyAcceptedTransfer(state: GameState, offer: TransferOffer): G
     pendingPressConference: betrayalConference ?? state.pendingPressConference,
     socialSentiment: directRivalry ? clamp(state.socialSentiment - 7) : state.socialSentiment,
     mediaRelation: directRivalry ? clamp(state.mediaRelation - 4) : state.mediaRelation,
-    newsFeed: betrayalTargets.length ? [`${state.season}: ${state.name} assinou com ${destination.shortName} e rompeu de vez com ${betrayalTargets.map((id) => clubById(id).shortName).join(", ")}.`, ...state.newsFeed].slice(0, 16) : state.newsFeed,
+    newsFeed: announcements.length ? [...announcements, ...state.newsFeed].slice(0, 16) : state.newsFeed,
   };
 }
 export function completeLoanReturn(state: GameState): GameState {
-  const agreement = state.activeLoan ?? (state.loanParentClubId ? {
-    id: `legacy-loan-${state.season}`, parentClubId: state.loanParentClubId,
-    parentLeagueId: state.loanParentLeagueId || clubById(state.loanParentClubId).leagueId,
-    destinationClubId: state.currentClubId, startSeason: Math.max(0, state.loanEndSeason - 1), endSeason: state.loanEndSeason,
-    annualSalary: state.annualSalary, parentSalaryShare: 50, destinationSalaryShare: 50, contractYearsAtStart: state.contractYears,
-  } : null);
-  if (!agreement || state.season < agreement.endSeason) return state;
+  const reason = loanReturnReason(state);
+  const agreement = currentLoanAgreement(state);
+  if (!reason || !agreement) return state;
   const parent = clubById(agreement.parentClubId);
+  const parentLeagueId = agreement.parentLeagueId || parent.leagueId;
+  const destination = clubById(agreement.destinationClubId);
   const contractExpired = state.contractYears <= 0;
   const parentQualifiedForWorld = clubQualifiedForWorldSeason(state, parent);
+  const planned = agreement.recallOverall != null;
+  const managerTrust = reason === "recalled" ? 56 : 48;
+  const squadRole = peneiraGiantRole(state, parent.id, state.overall,
+    calculateSquadRole(state.overall, parent, leagueById(parentLeagueId).prestige, managerTrust, state.age));
+  const returnNews = reason === "recalled"
+    ? `${state.season}: ${parent.shortName} antecipou a volta de ${state.name} após atingir ${agreement.recallOverall} de overall.`
+    : `${state.season}: ${state.name} se apresenta ao ${parent.shortName} após o empréstimo no ${destination.shortName}.`;
   const record: TransferRecord = { id: `${agreement.id}-return`, season: state.season, age: state.age, playerName: state.name,
     position: state.position, type: "loan-return", fromClubId: agreement.destinationClubId, toClubId: parent.id,
-    transferFee: 0, annualSalary: agreement.annualSalary, contractYears: state.contractYears, role: state.squadRole, reason: "needs-minutes" };
-  const returned: GameState = { ...state, currentClubId: parent.id, currentLeagueId: agreement.parentLeagueId || parent.leagueId,
+    transferFee: 0, annualSalary: agreement.annualSalary, contractYears: state.contractYears, role: squadRole, reason: "needs-minutes" };
+  const returned: GameState = { ...state, currentClubId: parent.id, currentLeagueId: parentLeagueId,
     worldQualifiedSeason: parentQualifiedForWorld ? state.season : state.worldQualifiedSeason,
     worldQualifiedClubId: parentQualifiedForWorld ? parent.id : state.worldQualifiedClubId,
     activeLoan: null, loanParentClubId: "", loanParentLeagueId: "", loanEndSeason: 0, pendingTransferMode: "permanent",
     youthLoanDecision: false, reducedOpportunitySeason: 0,
     isFreeAgent: contractExpired, freeAgentSinceSeason: contractExpired ? state.season : state.freeAgentSinceSeason,
     transferOffers: [], transferMarketOffers: [], transferStatus: null, forcedClubExit: false,
+    managerTrust, squadRole,
+    currentObjective: createSeasonObjective(positionByKey(state.position), squadRole, state.season, state.seed + 701),
+    ...(planned ? {
+      clubCaptain: false, fanSupport: 50, continentalSlot: initialContinentalSlot(parent),
+      adaptation: initialAdaptation(destination.countryId, parent.countryId),
+      abroadSeasons: destination.countryId === parent.countryId ? state.abroadSeasons : 0,
+      worldPlayers: ensureClubSquadPlayers(state.worldPlayers, parent.id, state.season, 14),
+      newsFeed: [returnNews, ...state.newsFeed].slice(0, 16),
+    } : {}),
     transferHistory: [...state.transferHistory, record] };
   const scouted = state.transferMarketOffers.filter((offer) => offer.reason === "scouted" && offer.fromClubId === parent.id);
   if (contractExpired) {

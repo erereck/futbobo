@@ -17,6 +17,7 @@ import { BETTING_BAN_SEASONS, BETTING_SCANDAL_CHANCE, BETTING_SIGNING_BONUS } fr
 export function eligibleEvents(state: GameState) {
   const club = clubById(state.currentClubId || state.academyClubId);
   return ALL_PRO_EVENTS.filter((event) => {
+    if (state.activeLoan?.recallOverall != null && event.choices.some((choice) => choice.effect.loan)) return false;
     if (!canOfferNationalEvent(state, event.id)) return false;
     if (event.minAge !== undefined && state.age < event.minAge) return false;
     if (event.maxAge !== undefined && state.age > event.maxAge) return false;
