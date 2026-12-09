@@ -834,7 +834,9 @@ export function normalizeSave(value: unknown): GameState {
     legacyPoints: saved.legacyPoints ?? 0,
     unlockedAchievements: saved.unlockedAchievements ?? [],
     economyPurchases: saved.economyPurchases ?? [],
-    newsFeed: saved.newsFeed ?? [],
+    newsFeed: Array.isArray(saved.newsFeed) ? saved.newsFeed.filter((headline) => typeof headline === "string").map((headline) =>
+      headline.replace(/(antecipou a volta de .*) após atingir \d+ de overall\.$/, "$1 após a evolução durante o empréstimo."),
+    ) : [],
     medicalHistory: Array.isArray(saved.medicalHistory) ? saved.medicalHistory : [],
     injuryFreeSeasons: saved.injuryFreeSeasons ?? 0,
     matchesMissedInjuries: saved.matchesMissedInjuries ?? 0,
