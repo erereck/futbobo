@@ -767,7 +767,7 @@ export function completeLoanReturn(state: GameState): GameState {
   const squadRole = peneiraGiantRole(state, parent.id, state.overall,
     calculateSquadRole(state.overall, parent, leagueById(parentLeagueId).prestige, managerTrust, state.age));
   const returnNews = reason === "recalled"
-    ? `${state.season}: ${parent.shortName} antecipou a volta de ${state.name} após atingir ${agreement.recallOverall} de overall.`
+    ? `${state.season}: ${parent.shortName} antecipou a volta de ${state.name} após a evolução durante o empréstimo.`
     : `${state.season}: ${state.name} se apresenta ao ${parent.shortName} após o empréstimo no ${destination.shortName}.`;
   const record: TransferRecord = { id: `${agreement.id}-return`, season: state.season, age: state.age, playerName: state.name,
     position: state.position, type: "loan-return", fromClubId: agreement.destinationClubId, toClubId: parent.id,

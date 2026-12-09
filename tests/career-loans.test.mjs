@@ -195,7 +195,14 @@ test("overall antecipa a volta entre temporadas, inclusive em contrato de agente
   assert.equal(returned.currentClubId, "man-city");
   assert.equal(returned.contractYears, 4);
   assert.equal(returned.transferHistory.length, 3);
-  assert.match(returned.newsFeed[0], /antecipou a volta.*85 de overall/);
+  assert.match(returned.newsFeed[0], /antecipou a volta.*evolução durante o empréstimo/);
+  assert.doesNotMatch(returned.newsFeed[0], /\d+ de overall/);
+  const previousSave = normalizeSave({ ...returned, newsFeed: [
+    `${returned.season}: Manchester City antecipou a volta de ${returned.name} após atingir 85 de overall.`,
+    "O jogador chegou a 85 de overall durante a temporada.",
+  ] });
+  assert.equal(previousSave.newsFeed[0], returned.newsFeed[0]);
+  assert.equal(previousSave.newsFeed[1], "O jogador chegou a 85 de overall durante a temporada.");
   assert.ok(generateTransferOffers(ready, 57).every((offer) =>
     offer.fromClubId === "man-city" && offer.clubId !== "girona" && offer.type !== "loan" && !offer.arrivalLoan));
 
