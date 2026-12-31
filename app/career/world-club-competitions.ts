@@ -1,4 +1,4 @@
-import { CLUBS, leagueById } from "../game-data";
+import { findClubById, CLUBS, leagueById } from "../game-data";
 import type { Club, Country } from "../game-data";
 import type { GameState, SeasonRecord } from "./model";
 import type { WorldPlayer } from "./world-player-model";
@@ -416,7 +416,7 @@ function buildContinentalCompetition(
     champions.push({ season, winnerId, source });
 
     if (source === "generated") {
-      const club = CLUBS.find((item) => item.id === winnerId);
+      const club = findClubById(winnerId);
       if (club) {
         news.push({
           id: `world-${config.id}-${season}-${winnerId}`,
@@ -553,7 +553,7 @@ function buildMundialCompetition(
     champions.push({ season, winnerId, source });
 
     if (source === "generated") {
-      const club = CLUBS.find((item) => item.id === winnerId);
+      const club = findClubById(winnerId);
       if (club) {
         const championsFavored = !playerCompeted && winnerId === championsWinnerId;
         const continentalOrigin = continentalChampions.find((entry) => entry.clubId === winnerId)?.competitionId;
@@ -615,7 +615,7 @@ export function continentalChampionForWorldSeason(
 
 /** Mesma fonte usada pelo Arquivo Vivo e pela partida jogável. */
 export function worldFinalOpponentForSeason(state: GameState, playerClubId: string, worldSeason: number) {
-  const playerClub = CLUBS.find((club) => club.id === playerClubId);
+  const playerClub = findClubById(playerClubId);
   if (!playerClub) return "";
   const feeder = clubConfederation(playerClub) === "EUROPE" ? "libertadores" : "champions-league";
   const winnerId = continentalChampionForWorldSeason(state, feeder, worldSeason);

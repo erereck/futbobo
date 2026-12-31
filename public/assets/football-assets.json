@@ -4023,8 +4023,8 @@
       "externalSource": "https://assets.football-logos.cc/logos/brazil/700x700/ivinhema.99731d8a.png"
     },
     "abecat-ouvidorense": {
-      "providerName": "ABECAT Ouvidorense",
-      "externalSource": "https://assets.football-logos.cc/logos/brazil/700x700/abecat-ouvidorense.6214f2e8.png"
+      "providerName": "Agro Esporte Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/1/1e/AgroEC_escudo.png"
     },
     "operario-ms": {
       "providerName": "Operário-MS",
@@ -5397,6 +5397,518 @@
       "providerId": "141223",
       "providerName": "Nyíregyháza",
       "source": "https://r2.thesportsdb.com/images/media/team/badge/un2th71617288448.png"
+    },
+    "rio-branco-ac": {
+      "providerName": "Rio Branco Football Club",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/5/55/Escudorbfc.png"
+    },
+    "santa-cruz-ac": {
+      "providerName": "Santa Cruz-AC",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/5/5a/Santa_Cruz-AC.png"
+    },
+    "sao-jose-ap": {
+      "providerName": "São José-AP",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/2/2e/SERS%C3%A3oJos%C3%A9.png"
+    },
+    "santos-ap": {
+      "providerName": "Santos-AP",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Santos_Futebol_Clube_%28Macap%C3%A1%29_logo.png"
+    },
+    "cameta": {
+      "providerName": "Cametá",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/3/3b/CametaSC.png"
+    },
+    "castanhal": {
+      "providerName": "Castanhal",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Castanhal_Esporte_Clube.svg"
+    },
+    "rondoniense": {
+      "providerName": "Rondoniense",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/a/a1/RondonienseSocialClube.png"
+    },
+    "bare": {
+      "providerName": "Baré",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Bar%C3%A9EC_logo.png"
+    },
+    "uniao-to": {
+      "providerName": "União Atlético Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/9/93/Uni%C3%A3o_Atl%C3%A9tico_Clube_%28Tocantins%29.png"
+    },
+    "murici": {
+      "providerName": "Murici Futebol Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/7/77/Murici_FC_%282017%29.png"
+    },
+    "jequie": {
+      "providerName": "Jequié",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Jequi%C3%A9Futebol.png"
+    },
+    "horizonte": {
+      "providerName": "Horizonte",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Horizonte_Futebol_Clube.png"
+    },
+    "campinense": {
+      "providerName": "Campinense Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/6/67/Campinense_Clube_logo_%287_stars%2C_with_name%29.png"
+    },
+    "atletico-pi": {
+      "providerName": "Clube Atlético Piauiense",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/9/9a/Escudo_Atl%C3%A9tico_Piauiense.png"
+    },
+    "potiguar-mossoro": {
+      "providerName": "Potiguar de Mossoró",
+      "externalSource": "https://s.sde.globo.com/media/organizations/2019/01/11/Potiguar_de_Mossor%C3%B3-RN.svg"
+    },
+    "desportiva-aracaju": {
+      "providerName": "Associação Desportiva Aracaju",
+      "externalSource": "https://fsf-se.com.br/wp-content/uploads/escudos-512/desportiva-aracaju.png"
+    },
+    "sobradinho": {
+      "providerName": "Sobradinho Esporte Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/b/b5/SobradinhoEC.png"
+    },
+    "anapolina": {
+      "providerName": "Anapolina",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/f/f2/AA_Anapolina-06.svg"
+    },
+    "jataiense": {
+      "providerName": "Jataiense",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Associa%C3%A7%C3%A3o_Esportiva_Jataiense_2025%281%29.png"
+    },
+    "bataguassu": {
+      "providerName": "Bataguassu",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/2/24/Bataguassu-MS.png"
+    },
+    "porto-vitoria": {
+      "providerName": "Porto Vitória",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/f/fa/Escudo_Porto_Vit%C3%B3ria.png"
+    },
+    "rio-branco-vn": {
+      "providerName": "Rio Branco-VN",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Rio-branco-futebol-clube-de-venda-nova-es.png"
+    },
+    "urt": {
+      "providerName": "União Recreativa dos Trabalhadores",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/d/d2/URTmg.png"
+    },
+    "north-mg": {
+      "providerName": "North Esporte Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/8/8d/Logo_do_North_Esporte_Clube.png"
+    },
+    "bangu": {
+      "providerName": "Bangu Atlético Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Bangu_Atletico_Clube.svg"
+    },
+    "boavista-rj": {
+      "providerName": "Boavista Sport Club",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Boavista_Sport_Club_SAF_logo.png"
+    },
+    "capivariano": {
+      "providerName": "Capivariano",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/4/43/Capivariano_FC.png"
+    },
+    "primavera-sp": {
+      "providerName": "Esporte Clube Primavera",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/0/0c/Esporte_Clube_Primavera_logo.png"
+    },
+    "sao-jose-sp": {
+      "providerName": "São José Esporte Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/8/85/S%C3%A3o_Jos%C3%A9_Esporte_Clube.svg"
+    },
+    "foz-do-iguacu": {
+      "providerName": "Foz do Iguaçu",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/c/c2/FOZ-FC-2014-229x300_%281%29.png"
+    },
+    "camboriu": {
+      "providerName": "Camboriú",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/pt/1/17/Escudo_do_Cambori%C3%BA_FC_%282022%29.png"
+    },
+    "novo-hamburgo": {
+      "providerName": "Novo Hamburgo",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Esporte_Clube_Novo_Hamburgo.svg"
+    },
+    "gramadense": {
+      "providerName": "Gramadense",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/e/e4/CEGramadense.svg"
+    },
+    "excursionistas": {
+      "providerName": "Excursionistas",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/1/10/Club_Atletico_Excursionistas.svg"
+    },
+    "arsenal-sarandi": {
+      "providerName": "Arsenal Fútbol Club",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/6/60/Arsenal_Sarand%C3%AD_logo.svg"
+    },
+    "san-martin-formosa": {
+      "providerName": "San Martín de Formosa",
+      "externalSource": "https://img.sofascore.com/api/v1/team/314629/image"
+    },
+    "cipolletti": {
+      "providerName": "Cipolletti",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/0/0c/Club_Cipolletti_logo.svg"
+    },
+    "albion-uru": {
+      "providerName": "Albion",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/21403.png"
+    },
+    "central-espanol": {
+      "providerName": "Central Español",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/131688.png"
+    },
+    "deportivo-maldonado": {
+      "providerName": "Deportivo Maldonado",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/10000.png"
+    },
+    "rentistas": {
+      "providerName": "Rentistas",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/c/ca/C.A._Rentistas.svg"
+    },
+    "colon-uru": {
+      "providerName": "Colón-URU",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/7/72/Col%C3%B3n_F%C3%BAtbol_Club_logo.png"
+    },
+    "cobreloa": {
+      "providerName": "Cobreloa",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/6/64/Escudo_cobreloa.svg"
+    },
+    "san-luis-quillota": {
+      "providerName": "San Luis de Quillota",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LOGO_SAN_LUIS_DE_QUILLOTA_OFICIAL.png"
+    },
+    "deportivo-pereira": {
+      "providerName": "Deportivo Pereira",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/5486.png"
+    },
+    "real-cartagena": {
+      "providerName": "Real Cartagena Fútbol Club",
+      "externalSource": "https://img.sofascore.com/api/v1/team/6119/image"
+    },
+    "deportes-quindio": {
+      "providerName": "Deportes Quindío",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/0/08/ESCUDO_DEP_QUINDIO_2023.png"
+    },
+    "deportivo-santani": {
+      "providerName": "Deportivo Santaní",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/8/8c/Deportivo_Santan%C3%AD.svg"
+    },
+    "guayaquil-city": {
+      "providerName": "Guayaquil City",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/11124.png"
+    },
+    "leones-norte": {
+      "providerName": "Leones del Norte",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/131702.png"
+    },
+    "atletico-rojiblanco": {
+      "providerName": "Atlético Rojiblanco",
+      "externalSource": "https://img.sofascore.com/api/v1/team/1173418/image"
+    },
+    "9-de-octubre": {
+      "providerName": "9 de Octubre",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/3/30/9_de_Octubre_FC_escudo.png"
+    },
+    "deportivo-moquegua": {
+      "providerName": "Deportivo Moquegua",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/131654.png"
+    },
+    "carlos-mannucci": {
+      "providerName": "Carlos A. Mannucci",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/f/fb/Carlos_A._Mannucci.svg"
+    },
+    "san-martin-peru": {
+      "providerName": "Universidad San Martín",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/commons/4/40/Club_USMP.png"
+    },
+    "deportivo-binacional": {
+      "providerName": "Deportivo Binacional",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/c/c5/Deportivo_Binacional.png"
+    },
+    "san-juan-bol": {
+      "providerName": "Integración del Norte San Juan FC",
+      "externalSource": "https://img.sofascore.com/api/v1/team/1084619/image"
+    },
+    "rayo-zuliano": {
+      "providerName": "Rayo Zuliano",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/2/27/Deportivo_Rayo_Zuliano.svg"
+    },
+    "barquisimeto-sc": {
+      "providerName": "Barquisimeto SC",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/d/d7/Barquisimeto_S.C.svg"
+    },
+    "atlante": {
+      "providerName": "Atlante",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/226.png"
+    },
+    "sabadell": {
+      "providerName": "CE Sabadell",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/11487.png"
+    },
+    "celta-fortuna": {
+      "providerName": "Real Club Celta Fortuna",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/131858.png"
+    },
+    "real-sociedad-b": {
+      "providerName": "Real Sociedad B",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png"
+    },
+    "arezzo": {
+      "providerName": "Arezzo",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/3345.png"
+    },
+    "ascoli": {
+      "providerName": "Ascoli",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/3346.png"
+    },
+    "benevento": {
+      "providerName": "Benevento",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/4059.png"
+    },
+    "hellas-verona": {
+      "providerName": "Hellas Verona",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/119.png"
+    },
+    "padova": {
+      "providerName": "Padova",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/3952.png"
+    },
+    "vicenza": {
+      "providerName": "Vicenza",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/120.png"
+    },
+    "virtus-entella": {
+      "providerName": "Virtus Entella",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/11137.png"
+    },
+    "energie-cottbus": {
+      "providerName": "Energie Cottbus",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/123.png"
+    },
+    "osnabruck": {
+      "providerName": "VfL Osnabrück",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/7013.png"
+    },
+    "dijon": {
+      "providerName": "Dijon FCO",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/3170.png"
+    },
+    "sochaux": {
+      "providerName": "Sochaux",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png"
+    },
+    "amarante": {
+      "providerName": "Amarante Futebol Clube",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/1/1a/Amarante_F.C._logo.svg"
+    },
+    "avs": {
+      "providerName": "AVS Futebol SAD",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/3/34/AVS_Futebol_SAD_logo.svg"
+    },
+    "benfica-b": {
+      "providerName": "Benfica B",
+      "externalSource": "https://r2.thesportsdb.com/images/media/team/badge/hj4kyc1781152436.png"
+    },
+    "porto-b": {
+      "providerName": "Porto B",
+      "externalSource": "https://r2.thesportsdb.com/images/media/team/badge/xu47rb1628855600.png"
+    },
+    "sporting-b": {
+      "providerName": "Sporting B",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png"
+    },
+    "lusitania-lourosa": {
+      "providerName": "Lusitânia de Lourosa",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/4/45/Lusit%C3%A2nia_F.C._logo.svg"
+    },
+    "lommel": {
+      "providerName": "Lommel SK",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/22269.png"
+    },
+    "raal-la-louviere": {
+      "providerName": "RAAL La Louvière",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/131235.png"
+    },
+    "beveren": {
+      "providerName": "SK Beveren",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/13450.png"
+    },
+    "zulte-waregem": {
+      "providerName": "Zulte Waregem",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/4691.png"
+    },
+    "amed-sfk": {
+      "providerName": "Amed SK",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png"
+    },
+    "erzurumspor": {
+      "providerName": "Erzurumspor",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/19267.png"
+    },
+    "eyupspor": {
+      "providerName": "Eyüpspor",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/20729.png"
+    },
+    "kocaelispor": {
+      "providerName": "Kocaelispor",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/995.png"
+    },
+    "corum-fk": {
+      "providerName": "Çorum FK",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png"
+    },
+    "austria-lustenau": {
+      "providerName": "Austria Lustenau",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/21540.png"
+    },
+    "ried": {
+      "providerName": "SV Ried",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/3759.png"
+    },
+    "thun": {
+      "providerName": "FC Thun",
+      "externalSource": "https://img.sofascore.com/api/v1/team/2454/image"
+    },
+    "vaduz": {
+      "providerName": "FC Vaduz",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/c/c5/FC_Vaduz_logo.svg"
+    },
+    "falkirk": {
+      "providerName": "Falkirk",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png"
+    },
+    "abha": {
+      "providerName": "Abha",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png"
+    },
+    "al-diriyah": {
+      "providerName": "Al-Diriyah",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png"
+    },
+    "al-faisaly-ksa": {
+      "providerName": "Al-Faisaly",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png"
+    },
+    "neom": {
+      "providerName": "NEOM SC",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png"
+    },
+    "bucheon": {
+      "providerName": "Bucheon FC 1995",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/9/9e/Bucheon_FC_1995_logo.svg"
+    },
+    "incheon-united": {
+      "providerName": "Incheon United",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/6/66/Emblem_of_Incheon_United.svg"
+    },
+    "suwon-bluewings": {
+      "providerName": "Suwon Samsung Bluewings",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/7/7b/Suwon_Samsung_Bluewings.svg"
+    },
+    "chongqing-tonglianglong": {
+      "providerName": "Chongqing Tonglianglong",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/d/d4/Chongqing_Tongliang_Long_F.C.svg"
+    },
+    "liaoning-tieren": {
+      "providerName": "Liaoning Tieren",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/b/be/Liaoning_Tieren_F.C.svg"
+    },
+    "guangdong": {
+      "providerName": "Guangdong GZ-Power",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/c/c9/Guangzhou_E-Power_F.C.svg"
+    },
+    "nantong": {
+      "providerName": "Nantong Zhiyun",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/9/9c/Nantong_Zhiyun_F.C.svg"
+    },
+    "abu-qir": {
+      "providerName": "Abu Qir Semad",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/0/00/Abou_Qir_Fertilizers_SC_logo.svg"
+    },
+    "asyut-petroleum": {
+      "providerName": "Asyut Petroleum",
+      "externalSource": "https://img.sofascore.com/api/v1/team/270807/image"
+    },
+    "el-qanah": {
+      "providerName": "El Qanah",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/f/f6/El_Qanah_FC_logo.svg"
+    },
+    "kruger-united": {
+      "providerName": "Kruger United FC",
+      "externalSource": "https://img.sofascore.com/api/v1/team/828831/image"
+    },
+    "milford": {
+      "providerName": "Milford FC",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/a/ad/Milford_FC_logo.jpg"
+    },
+    "widad-temara": {
+      "providerName": "Widad Témara",
+      "externalSource": "https://img.sofascore.com/api/v1/team/204302/image"
+    },
+    "moghreb-tetouan": {
+      "providerName": "Moghreb Tétouan",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/a/a5/Moghreb_Atl%C3%A9tico_Tetu%C3%A1n_logo.webp"
+    },
+    "amal-tiznit": {
+      "providerName": "US Amal Tiznit",
+      "externalSource": "https://img.sofascore.com/api/v1/team/223445/image"
+    },
+    "iraklis": {
+      "providerName": "Iraklis",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/2575.png"
+    },
+    "kalamata": {
+      "providerName": "Kalamata",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png"
+    },
+    "horsens": {
+      "providerName": "AC Horsens",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/3585.png"
+    },
+    "lyngby": {
+      "providerName": "Lyngby BK",
+      "externalSource": "https://a.espncdn.com/i/teamlogos/soccer/500/7860.png"
+    },
+    "stromsgodset": {
+      "providerName": "Strømsgodset",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/3/30/Str%C3%B8msgodset_IF_logo.svg"
+    },
+    "haugesund": {
+      "providerName": "Haugesund",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/0/06/FK_Haugesund_logo.svg"
+    },
+    "falkenberg": {
+      "providerName": "Falkenbergs FF",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/a/a9/Falkenbergs_FF_new_logo.svg"
+    },
+    "norrkoping": {
+      "providerName": "IFK Norrköping",
+      "externalSource": "https://img.sofascore.com/api/v1/team/1769/image"
+    },
+    "wisla-krakow": {
+      "providerName": "Wisła Kraków",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/1/15/Wis%C5%82a_Krak%C3%B3w_logo.svg"
+    },
+    "slask-wroclaw": {
+      "providerName": "Śląsk Wrocław",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/1/15/%C5%9Al%C4%85sk_Wroc%C5%82aw_logo.svg"
+    },
+    "wieczysta": {
+      "providerName": "Wieczysta Kraków",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/f/f2/Wieczysta_Krak%C3%B3w_logo.svg"
+    },
+    "rudes": {
+      "providerName": "NK Rudeš",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/5/59/NK_Rude%C5%A1.svg"
+    },
+    "zemun": {
+      "providerName": "FK Zemun",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/3/3d/FK_Zemun.svg"
+    },
+    "macva": {
+      "providerName": "Mačva Šabac",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/4/4a/FK_Ma%C4%8Dva.svg"
+    },
+    "zbrojovka-brno": {
+      "providerName": "Zbrojovka Brno",
+      "externalSource": "https://upload.wikimedia.org/wikipedia/en/b/b3/Logo_of_FC_Zbrojovka_Brno.svg"
     }
   },
   "flags": {

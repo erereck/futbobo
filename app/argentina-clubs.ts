@@ -1,15 +1,12 @@
 import type { Club } from "./game-data";
 
-// Elenco da Primera Nacional argentina na temporada 2026 (36 clubes em duas zonas de 18).
-// Chegaram Godoy Cruz e San Martín de San Juan (rebaixados da Liga Profesional), Acassuso e Midland
-// (Primera B Metropolitana), Ciudad de Bolívar e Atlético de Rafaela (Torneo Federal A).
+// Clubes argentinos de 2027. A Primera Nacional tem duas zonas de 18 clubes.
 // As forças e reputações são valores de balanceamento do Futbobo, não avaliações oficiais.
-export const ARGENTINA_B_CLUBS: Club[] = [
-  // Zona A.
-  { id: "godoy-cruz", name: "Club Deportivo Godoy Cruz Antonio Tomba", shortName: "Godoy Cruz", abbr: "GOD", city: "Godoy Cruz", countryId: "argentina", leagueId: "primera-nacional", primary: "#1a4f9c", secondary: "#ffffff", reputation: 2, strength: 62, academy: 3 },
+export const ARGENTINA_LEAGUE_CLUBS: Club[] = [
+  { id: "godoy-cruz", name: "Club Deportivo Godoy Cruz Antonio Tomba", shortName: "Godoy Cruz", abbr: "GOD", city: "Godoy Cruz", countryId: "argentina", leagueId: "liga-argentina", primary: "#1a4f9c", secondary: "#ffffff", reputation: 2, strength: 62, academy: 3 },
   { id: "colon-santa-fe", name: "Club Atlético Colón", shortName: "Colón", abbr: "COL", city: "Santa Fe", countryId: "argentina", leagueId: "primera-nacional", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 62, academy: 3 },
   { id: "ferro-carril-oeste", name: "Club Ferro Carril Oeste", shortName: "Ferro", abbr: "FER", city: "Buenos Aires", countryId: "argentina", leagueId: "primera-nacional", primary: "#08783e", secondary: "#ffffff", reputation: 2, strength: 61, academy: 4 },
-  { id: "deportivo-madryn", name: "Club Social y Deportivo Madryn", shortName: "Deportivo Madryn", abbr: "MAD", city: "Puerto Madryn", countryId: "argentina", leagueId: "primera-nacional", primary: "#f2c200", secondary: "#111111", reputation: 1, strength: 58, academy: 2 },
+  { id: "deportivo-madryn", name: "Club Social y Deportivo Madryn", shortName: "Deportivo Madryn", abbr: "MAD", city: "Puerto Madryn", countryId: "argentina", leagueId: "liga-argentina", primary: "#f2c200", secondary: "#111111", reputation: 1, strength: 58, academy: 2 },
   { id: "deportivo-moron", name: "Club Deportivo Morón", shortName: "Deportivo Morón", abbr: "MOR", city: "Morón", countryId: "argentina", leagueId: "primera-nacional", primary: "#d71920", secondary: "#ffffff", reputation: 1, strength: 58, academy: 2 },
   { id: "all-boys", name: "Club Atlético All Boys", shortName: "All Boys", abbr: "ALL", city: "Buenos Aires", countryId: "argentina", leagueId: "primera-nacional", primary: "#ffffff", secondary: "#111111", reputation: 1, strength: 57, academy: 3 },
   { id: "almirante-brown", name: "Club Almirante Brown", shortName: "Almirante Brown", abbr: "ABR", city: "Isidro Casanova", countryId: "argentina", leagueId: "primera-nacional", primary: "#f2c200", secondary: "#111111", reputation: 1, strength: 57, academy: 2 },
@@ -22,10 +19,9 @@ export const ARGENTINA_B_CLUBS: Club[] = [
   { id: "defensores-de-belgrano", name: "Club Atlético Defensores de Belgrano", shortName: "Defensores de Belgrano", abbr: "DEB", city: "Buenos Aires", countryId: "argentina", leagueId: "primera-nacional", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 55, academy: 2 },
   { id: "san-telmo", name: "Club Atlético San Telmo", shortName: "San Telmo", abbr: "STE", city: "Dock Sud", countryId: "argentina", leagueId: "primera-nacional", primary: "#6cabe0", secondary: "#ffffff", reputation: 1, strength: 55, academy: 2 },
   { id: "central-norte-salta", name: "Club Atlético Central Norte", shortName: "Central Norte", abbr: "CNO", city: "Salta", countryId: "argentina", leagueId: "primera-nacional", primary: "#111111", secondary: "#ffffff", reputation: 1, strength: 54, academy: 2 },
-  { id: "acassuso", name: "Club Atlético Acassuso", shortName: "Acassuso", abbr: "ACA", city: "Boulogne", countryId: "argentina", leagueId: "primera-nacional", primary: "#1d4f9c", secondary: "#ffffff", reputation: 1, strength: 53, academy: 2 },
-  { id: "san-miguel-ar", name: "Club Atlético San Miguel", shortName: "San Miguel", abbr: "SMI", city: "Los Polvorines", countryId: "argentina", leagueId: "primera-nacional", primary: "#08783e", secondary: "#ffffff", reputation: 1, strength: 53, academy: 2 },
+  { id: "excursionistas", name: "Excursionistas", shortName: "Excursionistas", abbr: "EXC", city: "Buenos Aires", countryId: "argentina", leagueId: "primera-nacional", primary: "#168748", secondary: "#ffffff", reputation: 1, strength: 54, academy: 2 },
+  { id: "arsenal-sarandi", name: "Arsenal Fútbol Club", shortName: "Arsenal de Sarandí", abbr: "ARS", city: "Sarandí", countryId: "argentina", leagueId: "primera-nacional", primary: "#70c4ed", secondary: "#df152f", reputation: 1, strength: 57, academy: 2 },
 
-  // Zona B.
   { id: "san-martin-tucuman", name: "Club Atlético San Martín", shortName: "San Martín de Tucumán", abbr: "SMT", city: "San Miguel de Tucumán", countryId: "argentina", leagueId: "primera-nacional", primary: "#d71920", secondary: "#ffffff", reputation: 2, strength: 63, academy: 3 },
   { id: "quilmes", name: "Quilmes Atlético Club", shortName: "Quilmes", abbr: "QUI", city: "Quilmes", countryId: "argentina", leagueId: "primera-nacional", primary: "#ffffff", secondary: "#1d3f8f", reputation: 2, strength: 62, academy: 3 },
   { id: "chacarita-juniors", name: "Club Atlético Chacarita Juniors", shortName: "Chacarita", abbr: "CHA", city: "Villa Maipú", countryId: "argentina", leagueId: "primera-nacional", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 62, academy: 3 },
@@ -37,11 +33,11 @@ export const ARGENTINA_B_CLUBS: Club[] = [
   { id: "temperley", name: "Club Atlético Temperley", shortName: "Temperley", abbr: "TEM", city: "Temperley", countryId: "argentina", leagueId: "primera-nacional", primary: "#6cabe0", secondary: "#ffffff", reputation: 1, strength: 57, academy: 3 },
   { id: "atletico-rafaela", name: "Asociación Mutual Social y Deportiva Atlético de Rafaela", shortName: "Atlético Rafaela", abbr: "RAF", city: "Rafaela", countryId: "argentina", leagueId: "primera-nacional", primary: "#6cabe0", secondary: "#ffffff", reputation: 1, strength: 57, academy: 3 },
   { id: "gimnasia-y-tiro", name: "Club de Gimnasia y Tiro", shortName: "Gimnasia y Tiro", abbr: "GYT", city: "Salta", countryId: "argentina", leagueId: "primera-nacional", primary: "#ffffff", secondary: "#6cabe0", reputation: 1, strength: 57, academy: 2 },
-  { id: "nueva-chicago", name: "Club Atlético Nueva Chicago", shortName: "Nueva Chicago", abbr: "NCH", city: "Buenos Aires", countryId: "argentina", leagueId: "primera-nacional", primary: "#08783e", secondary: "#111111", reputation: 1, strength: 56, academy: 3 },
+  { id: "san-martin-formosa", name: "San Martín de Formosa", shortName: "San Martín de Formosa", abbr: "SMF", city: "Formosa", countryId: "argentina", leagueId: "primera-nacional", primary: "#152954", secondary: "#ffffff", reputation: 1, strength: 53, academy: 2 },
   { id: "deportivo-maipu", name: "Club Deportivo Maipú", shortName: "Deportivo Maipú", abbr: "MAI", city: "Maipú", countryId: "argentina", leagueId: "primera-nacional", primary: "#d71920", secondary: "#ffffff", reputation: 1, strength: 56, academy: 2 },
   { id: "agropecuario", name: "Club Agropecuario Argentino", shortName: "Agropecuario", abbr: "AGR", city: "Carlos Casares", countryId: "argentina", leagueId: "primera-nacional", primary: "#08783e", secondary: "#d71920", reputation: 1, strength: 56, academy: 2 },
   { id: "almagro-ar", name: "Club Almagro", shortName: "Almagro", abbr: "ALM", city: "José Ingenieros", countryId: "argentina", leagueId: "primera-nacional", primary: "#1d3f8f", secondary: "#111111", reputation: 1, strength: 55, academy: 3 },
   { id: "colegiales-ar", name: "Club Atlético Colegiales", shortName: "Colegiales", abbr: "CLG", city: "Munro", countryId: "argentina", leagueId: "primera-nacional", primary: "#1d3f8f", secondary: "#f2c200", reputation: 1, strength: 55, academy: 2 },
-  { id: "guemes-santiago", name: "Club Atlético Güemes", shortName: "Güemes", abbr: "GUE", city: "Santiago del Estero", countryId: "argentina", leagueId: "primera-nacional", primary: "#1d3f8f", secondary: "#d71920", reputation: 1, strength: 54, academy: 2 },
+  { id: "cipolletti", name: "Cipolletti", shortName: "Cipolletti", abbr: "CIP", city: "Cipolletti", countryId: "argentina", leagueId: "primera-nacional", primary: "#111111", secondary: "#ffffff", reputation: 1, strength: 54, academy: 2 },
   { id: "ferrocarril-midland", name: "Club Atlético Ferrocarril Midland", shortName: "Midland", abbr: "MID", city: "Libertad", countryId: "argentina", leagueId: "primera-nacional", primary: "#ffffff", secondary: "#1d3f8f", reputation: 1, strength: 53, academy: 2 },
 ];

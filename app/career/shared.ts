@@ -1,4 +1,4 @@
-import { CLUBS } from "../game-data";
+import { findClubById, CLUBS } from "../game-data";
 
 export function clamp(value: number, min = 0, max = 100) {
   return Math.max(min, Math.min(max, value));
@@ -17,5 +17,5 @@ export function pick<T>(items: readonly T[], seed: number, salt = 0): T {
 }
 
 export function clubById(id: string) {
-  return CLUBS.find((club) => club.id === id) ?? CLUBS[0];
+  return findClubById(id) ?? CLUBS[0];
 }

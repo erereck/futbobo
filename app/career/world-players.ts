@@ -1,5 +1,5 @@
 import { eliteSeasonProduction } from "./season-production";
-import { CLUBS, COUNTRIES, POSITIONS } from "../game-data";
+import { findClubById, CLUBS, COUNTRIES, POSITIONS } from "../game-data";
 import type { Club, Confederation, PositionKey } from "../game-data";
 import { rankMarketDestinations } from "./transfer-market";
 import { worldPlayerNameForNationality } from "./world-player-name-pools";
@@ -231,7 +231,7 @@ function stableTextSalt(text: string) {
  * World Players, contratos e histórico, sem criar um segundo banco de atletas.
  */
 export function ensureClubSquadPlayers(universe: WorldPlayerUniverse, clubId: string, season: number, target = 14) {
-  const club = CLUBS.find((candidate) => candidate.id === clubId);
+  const club = findClubById(clubId);
   if (!club || !clubId) return universe;
   const wanted = clamp(Math.round(target), 11, SQUAD_POSITION_TEMPLATE.length);
   const current = Object.values(universe.players).filter((player) => player.status !== "retired" && player.currentClubId === clubId);
@@ -329,8 +329,8 @@ function normalizeWorldPlayer(value: unknown, id: string, season: number): World
   const status = raw.status === "active" || raw.status === "loaned" || raw.status === "free-agent" || raw.status === "retired" ? raw.status : "active";
   const nationality = typeof raw.nationality === "string" && COUNTRIES.some((country) => country.id === raw.nationality) ? raw.nationality : "brasil";
   const position = typeof raw.position === "string" && POSITIONS.some((item) => item.key === raw.position) ? raw.position as PositionKey : "MC";
-  const currentClubId = status === "retired" ? "" : typeof raw.currentClubId === "string" && CLUBS.some((club) => club.id === raw.currentClubId) ? raw.currentClubId : "";
-  const parentClubId = typeof raw.parentClubId === "string" && CLUBS.some((club) => club.id === raw.parentClubId) ? raw.parentClubId : "";
+  const currentClubId = status === "retired" ? "" : typeof raw.currentClubId === "string" && findClubById(raw.currentClubId) ? raw.currentClubId : "";
+  const parentClubId = typeof raw.parentClubId === "string" && findClubById(raw.parentClubId) ? raw.parentClubId : "";
   const number = (input: unknown, fallback: number) => Number.isFinite(Number(input)) ? Number(input) : fallback;
   const rawStats = raw.careerStats && typeof raw.careerStats === "object" && !Array.isArray(raw.careerStats) ? raw.careerStats as Record<string, unknown> : {};
   const careerStats: WorldPlayerCareerStats = {
@@ -344,7 +344,7 @@ function normalizeWorldPlayer(value: unknown, id: string, season: number): World
   const validMoveTypes = ["permanent", "loan", "free-agent", "renewal", "generated", "loan-return"];
   const clubHistory = Array.isArray(raw.clubHistory)
     ? raw.clubHistory.filter((spell): spell is Record<string, unknown> => Boolean(spell) && typeof spell === "object" && !Array.isArray(spell)).map((spell) => ({
-      clubId: typeof spell.clubId === "string" && CLUBS.some((club) => club.id === spell.clubId) ? spell.clubId : "",
+      clubId: typeof spell.clubId === "string" && findClubById(spell.clubId) ? spell.clubId : "",
       joinedSeason: number(spell.joinedSeason, season),
       leftSeason: spell.leftSeason === null ? null : Number.isFinite(Number(spell.leftSeason)) ? Number(spell.leftSeason) : season,
       moveType: (validMoveTypes.includes(String(spell.moveType)) ? String(spell.moveType) : "generated") as WorldPlayer["clubHistory"][number]["moveType"],
@@ -358,7 +358,7 @@ function normalizeWorldPlayer(value: unknown, id: string, season: number): World
     season: number(honor.season, season),
     kind: honor.kind === "trophy" ? "trophy" as const : "award" as const,
     name: typeof honor.name === "string" && honor.name ? honor.name : "Reconhecimento",
-    clubId: typeof honor.clubId === "string" && CLUBS.some((club) => club.id === honor.clubId) ? honor.clubId : currentClubId,
+    clubId: typeof honor.clubId === "string" && findClubById(honor.clubId) ? honor.clubId : currentClubId,
     ...(typeof honor.competitionId === "string" ? { competitionId: honor.competitionId } : {}),
   }));
   const overall = clamp(Math.round(number(raw.overall, 60)), 45, 99);

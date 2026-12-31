@@ -93,7 +93,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Futbobo: simulador de carreira de jogador de futebol",
     description:
-      "Do primeiro contrato à última figurinha: 1.194 clubes, 64 ligas, 140 seleções, decisões, transferências e finais no futebol de botão.",
+      "Do primeiro contrato à última figurinha: 1.197 clubes, 64 ligas, 140 seleções, decisões, transferências e finais no futebol de botão.",
     type: "website",
     url: "https://futbobo.top/",
     siteName: "Futbobo",
@@ -116,7 +116,7 @@ const structuredData = {
   url: "https://futbobo.top/",
   image: "https://futbobo.top/og-v7.png",
   description:
-    "Simulador brasileiro de carreira de jogador de futebol, dos 12 anos à aposentadoria, com 1.194 clubes, 64 ligas, 140 seleções e partidas jogáveis de futebol de botão.",
+    "Simulador brasileiro de carreira de jogador de futebol, dos 12 anos à aposentadoria, com 1.197 clubes, 64 ligas, 140 seleções e partidas jogáveis de futebol de botão.",
   genre: ["Esporte", "Simulação", "RPG"],
   gamePlatform: ["Navegador", "Android", "Windows"],
   operatingSystem: ["Web", "Android", "Windows"],

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { CLUBS } from "../../../../game-data";
+import { findClubById } from "../../../../game-data";
 import type { CareerHallEntry } from "../../../../career/model";
 import type { GlobalAchievementUnlock } from "../../../../career/save-system";
 import type { HallLegacySummary } from "../../../../career/legacy-prestige";
@@ -30,7 +30,7 @@ export type HallRow = { entry: CareerHallEntry; legacy: HallLegacySummary };
 
 export function HallSpread({ rows, onBack, onOpen }: { rows: HallRow[]; onBack: () => void; onOpen: (entry: CareerHallEntry) => void }) {
   const top = rows[0];
-  const topClub = top ? CLUBS.find((club) => club.id === top.entry.finalClubId) : undefined;
+  const topClub = top ? findClubById(top.entry.finalClubId) : undefined;
   return (
     <AlbumShell club={topClub ?? ALBUM_INK} tab={null} onTab={() => undefined} showTabs={false} centered label="Hall da Fama">
       <AlbumPage side="left" label="Hall da Fama">
@@ -77,7 +77,7 @@ export function HallSpread({ rows, onBack, onOpen }: { rows: HallRow[]; onBack: 
         {rows.length > 0 ? (
           <ol className={pageStyles.rank}>
             {rows.map(({ entry, legacy }, index) => {
-              const club = CLUBS.find((item) => item.id === entry.finalClubId);
+              const club = findClubById(entry.finalClubId);
               return (
                 <li key={entry.id}>
                   <button type="button" onClick={() => onOpen(entry)} aria-label={`Abrir carreira completa de ${entry.name}`}>
@@ -122,6 +122,7 @@ export function AchievementsSpread({ unlocks, onBack }: { unlocks: GlobalAchieve
   const selectedIndex = ACHIEVEMENTS.findIndex((item) => item.id === selectedId);
   const selected = selectedIndex >= 0 ? ACHIEVEMENTS[selectedIndex] : null;
   const selectedUnlock = selected ? map.get(selected.id) : undefined;
+  const unlockClub = findClubById(selectedUnlock?.clubId);
   const hidden = (rarity: string, unlocked: boolean) => rarity === "lendário" && !unlocked;
 
   return (
@@ -196,7 +197,7 @@ export function AchievementsSpread({ unlocks, onBack }: { unlocks: GlobalAchieve
           <p className={pageStyles.sheetText}>{selectedUnlock || selected.rarity !== "lendário" ? selected.description : "Continue jogando para descobrir."}</p>
           {selectedUnlock ? (
             <div className={pageStyles.unlock}>
-              {selectedUnlock.clubId && CLUBS.some((club) => club.id === selectedUnlock.clubId) ? <ClubBadge club={CLUBS.find((club) => club.id === selectedUnlock.clubId)!} size="sm" /> : null}
+              {unlockClub ? <ClubBadge club={unlockClub} size="sm" /> : null}
               <span>
                 <strong>{selectedUnlock.playerName}</strong>
                 <small>{selectedUnlock.position} · colada {selectedUnlock.unlockedAt ? `em ${new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium" }).format(selectedUnlock.unlockedAt)}` : "antes desta atualização"}</small>

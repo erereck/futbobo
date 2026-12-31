@@ -5,7 +5,7 @@
 // aqui que se traduz "final da Libertadores do Palmeiras contra o River" para
 // um `BotaoMatchSetup`, e o resultado de volta para "campeão / vice".
 
-import { CLUBS, COUNTRIES, countryById, leagueById, type Club, type Country, type PositionKey } from "../game-data";
+import { findClubById, CLUBS, COUNTRIES, countryById, leagueById, type Club, type Country, type PositionKey } from "../game-data";
 import { clubWithPlayerImpact } from "../career/player-club-impact";
 import { VERIFIED_CLUB_ASSET_IDS } from "../verified-club-assets";
 import { difficultyFromStrength } from "./cpu";
@@ -74,7 +74,7 @@ export function pickFinalOpponent(args: {
   season: number;
   competitionId: string;
 }): Club {
-  const club = CLUBS.find((candidate) => candidate.id === args.clubId) ?? CLUBS[0];
+  const club = findClubById(args.clubId) ?? CLUBS[0];
   const confederation = countryById(club.countryId).confederation;
   const eliteFinal = new Set([
     "championsLeague",
@@ -137,7 +137,7 @@ export function pickClubWorldOpponent(args: {
   stageName: string;
   excludedClubIds?: string[];
 }): Club {
-  const club = CLUBS.find((candidate) => candidate.id === args.clubId) ?? CLUBS[0];
+  const club = findClubById(args.clubId) ?? CLUBS[0];
   const userConfederation = countryById(club.countryId).confederation;
   const excluded = new Set([club.id, ...(args.excludedClubIds ?? [])]);
   const eligible = CLUBS.filter((candidate) => !excluded.has(candidate.id));

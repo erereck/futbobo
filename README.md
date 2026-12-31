@@ -18,12 +18,12 @@ O coração do Futbobo.
 
 - Categorias de base dos 12 aos 16–18 anos.
 - 12 posições e quatro caminhos de formação.
-- 733 clubes distribuídos por 41 ligas.
+- 1.197 clubes distribuídos por 64 ligas.
 - Evolução de OVR, potencial, atributos, moral, forma, reputação e condicionamento.
 - Contratos, salários, transferências, empréstimos e pedidos de saída.
 - Seleções de base, Olímpica e principal.
 - Brasileirão, Copa do Brasil, Libertadores, competições europeias, asiáticas e Mundial de Clubes.
-- Segundas divisões jogáveis no Brasil, Inglaterra, Espanha, Itália, Alemanha, França e Portugal.
+- Quatro divisões no Brasil e na Inglaterra, duas na Argentina, Espanha, Itália, Alemanha, França e Portugal.
 - Promoção em ligas compatíveis, com acessos diretos e playoffs específicos de cada campeonato.
 - Lesões, suspensões, fadiga, aposentadoria e declínio.
 - Bola de Ouro, premiações, artilharias, títulos e recordes.

@@ -1,4 +1,5 @@
-import { CLUBS, COUNTRIES, LEAGUES, type Club } from "../game-data";
+import { leagueDivision } from "./league-divisions";
+import { findClubById, CLUBS, COUNTRIES, LEAGUES, type Club, type League } from "../game-data";
 import { randomPlayerAppearance } from "../player-appearance";
 import { botaoTeamFromClub, pickFinalOpponent } from "../botao/adapter";
 import {
@@ -300,7 +301,7 @@ function defaultSeed() {
 }
 
 function cleanClub(clubId: string): Club {
-  return CLUBS.find((club) => club.id === clubId) ?? CLUBS[0];
+  return findClubById(clubId) ?? CLUBS[0];
 }
 
 function continentalCompetitionFor(club: Club) {
@@ -320,6 +321,11 @@ function continentalCompetitionFor(club: Club) {
   return { id: "championsLeague", name: "Champions League" };
 }
 
+function eligibleForContinental(club: Club, league: League | undefined) {
+  return leagueDivision(league?.id ?? club.leagueId) === 1 &&
+    (club.strength >= 70 || (league?.prestige ?? 0) >= 3);
+}
+
 function makeSeasonMatches(
   state: Pick<
     ManagerState,
@@ -333,7 +339,7 @@ function makeSeasonMatches(
   >,
 ): ManagerMatchPlan[] {
   const club = cleanClub(state.currentClubId);
-  const league = LEAGUES.find((item) => item.id === club.leagueId);
+  const league = LEAGUES.find((item) => item.id === (state.currentLeagueId || club.leagueId));
   const continental = continentalCompetitionFor(club);
   const squad = state.squadIds
     .map((id) => state.worldPlayers.players[id])
@@ -353,10 +359,8 @@ function makeSeasonMatches(
   );
   const reachedCupFinal =
     cupRoll < clamp(0.18 + (campaignLevel - 60) / 85, 0.12, 0.72);
-  const continentalEligible =
-    club.strength >= 70 || (league?.prestige ?? 0) >= 3;
   const reachedContinentalFinal =
-    continentalEligible &&
+    eligibleForContinental(club, league) &&
     continentalRoll < clamp(0.08 + (campaignLevel - 68) / 105, 0.05, 0.48);
   const competitionPlans = [
     ...(reachedCupFinal
@@ -663,7 +667,7 @@ function simulateSquadSeasonStats(state: ManagerState, matches: number) {
 
 function simulateManagerSeason(state: ManagerState): ManagerState {
   const club = managerClub(state);
-  const league = LEAGUES.find((item) => item.id === club.leagueId);
+  const league = LEAGUES.find((item) => item.id === (state.currentLeagueId || club.leagueId));
   const squad = managerSquad(state);
   const squadOverall = squad.length
     ? Math.round(
@@ -729,7 +733,7 @@ function simulateManagerSeason(state: ManagerState): ManagerState {
       champion: false,
     },
   ];
-  if (club.strength >= 70 || (league?.prestige ?? 0) >= 3) {
+  if (eligibleForContinental(club, league)) {
     competitions.push({
       id: continental.id,
       name: continental.name,
@@ -1763,7 +1767,7 @@ export function normalizeManagerState(
     safePhase === "career"
       ? savedPendingMatch &&
         matchQueue.some((match) => match.id === savedPendingMatch.id) &&
-        CLUBS.some((candidate) => candidate.id === savedPendingMatch.opponentId)
+        findClubById(savedPendingMatch.opponentId)
         ? savedPendingMatch
         : (matchQueue[0] ?? null)
       : null;
@@ -1780,7 +1784,9 @@ export function normalizeManagerState(
   return {
     ...merged,
     currentClubId: club?.id ?? "",
-    currentLeagueId: club?.leagueId ?? "",
+    currentLeagueId: club && LEAGUES.some((league) => league.id === merged.currentLeagueId)
+      ? merged.currentLeagueId
+      : club?.leagueId ?? "",
     seed,
     season,
     age: Math.max(

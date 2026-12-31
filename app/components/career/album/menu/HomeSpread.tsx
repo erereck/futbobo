@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { CLUBS, COUNTRIES, LEAGUES } from "../../../../game-data";
+import { findClubById, CLUBS, COUNTRIES, LEAGUES } from "../../../../game-data";
 import type { CareerSaveMeta } from "../../../../career/save-system";
 import { FUTBOBO_VERSION, FUTBOBO_VERSION_NAME } from "../../../../version";
 import FutboboIcon from "../../../FutboboIcon";
@@ -33,7 +33,7 @@ const inCreation = (meta: CareerSaveMeta) => ["welcome", "identity", "appearance
 
 /** A figurinha de uma carreira salva, com a camisa do clube atual. */
 function SaveSticker({ meta, size, tilt, className }: { meta: CareerSaveMeta; size: "lg" | "sm"; tilt: string; className?: string }) {
-  const club = CLUBS.find((item) => item.id === meta.clubId);
+  const club = findClubById(meta.clubId);
   const started = !inCreation(meta);
   return (
     <PlayerSticker
@@ -88,7 +88,7 @@ export default function HomeSpread({
   children?: ReactNode;
 }) {
   const [current, ...others] = saves;
-  const currentClub = current ? CLUBS.find((item) => item.id === current.clubId) : undefined;
+  const currentClub = current ? findClubById(current.clubId) : undefined;
   const extras: Array<{ id: MenuScreen; label: string; icon: FutboboIconName; note?: string }> = [
     { id: "hall", label: "Hall da Fama", icon: "hall" },
     { id: "achievements", label: "Conquistas", icon: "medal", note: `${unlocked}/${totalAchievements}` },

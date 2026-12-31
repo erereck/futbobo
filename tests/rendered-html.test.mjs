@@ -353,7 +353,7 @@ test("fecha as seis novas ligas com acesso e torneio asiatico", async () => {
   assert.match(page, /currentLeagueId/);
   assert.match(page, /league\.id === "brasileirao-b" && leaguePosition <= 4/);
   assert.match(page, /championshipPlayoffPromotion/);
-  assert.match(page, /isSecondDivision[\s\S]*cupChampion/);
+  assert.match(page, /leagueDivision\(league\.id\) > 1\) \{\s*if \(!cupChampion\) return null/);
   assert.match(page, /AFC Champions League Elite/);
   assert.match(sync, /afcChampions\.png/);
   assert.match(sync, /china: "cn"/);
@@ -765,7 +765,8 @@ test("classifica para supercopas e recopás e exibe uma galeria completa de tít
   assert.match(page, /function TrophyGallery/);
   assert.match(page, /ÚLTIMAS VOLTAS OLÍMPICAS/);
   assert.match(page, /Sala de troféus/);
-  assert.match(page, /titles=\{shareTitleHighlights\}/);
+  assert.match(page, /titles=\{summaryTitles\}/);
+  assert.match(page, /const posterHonours = shareTitleHighlights\.slice\(0, 4\)/);
   assert.match(page, /Taças da temporada/);
   assert.match(styles, /\.trophy-gallery-hero/);
   assert.match(styles, /\.recent-titles/);
@@ -908,12 +909,12 @@ test("impede ficar no clube depois de um pedido de transferência aceito", async
 test("expande o mercado para ligas e clubes das Américas", async () => {
   const data = (await Promise.all([
     "../app/game-data.ts",
-    "../app/brazil-2026-clubs.ts",
+    "../app/brazil-clubs.ts",
     "../app/english-2026-clubs.ts",
     "../app/russia-ukraine-2026-clubs.ts",
     "../app/middle-east-2026-clubs.ts",
     "../app/tunisia-2026-clubs.ts",
-    "../app/argentina-b-2026-clubs.ts",
+    "../app/argentina-clubs.ts",
     "../app/eastern-europe-2026-clubs.ts",
     "../app/costa-rica-2026-clubs.ts",
     "../app/thailand-2026-clubs.ts",
@@ -1047,7 +1048,7 @@ test("expande o mercado para ligas e clubes das Américas", async () => {
     ["ligue1", 18],
     ["primeira", 18],
     ["eredivisie", 18],
-    ["proleague", 16],
+    ["proleague", 18],
     ["superlig", 18],
     ["austria-bundesliga", 12],
     ["swiss-super-league", 12],
@@ -1055,7 +1056,7 @@ test("expande o mercado para ligas e clubes das Américas", async () => {
   ]);
   for (const [leagueId, officialSize] of completeEuropeanLeagues) {
     assert.ok(
-      (clubCountByLeague.get(leagueId) ?? 0) >= officialSize,
+      (clubCountByLeague.get(leagueId) ?? 0) === officialSize,
       `${leagueId} precisa ter a liga completa`,
     );
   }
@@ -1067,13 +1068,13 @@ test("expande o mercado para ligas e clubes das Américas", async () => {
     ["liga-colombiana", 20],
     ["liga-paraguaia", 12],
     ["liga-equatoriana", 16],
-    ["liga-peruana", 18],
+    ["liga-peruana", 19],
     ["liga-mx", 18],
     ["mls", 30],
   ]);
   for (const [leagueId, officialSize] of completeAmericanLeagues) {
     assert.ok(
-      (clubCountByLeague.get(leagueId) ?? 0) >= officialSize,
+      (clubCountByLeague.get(leagueId) ?? 0) === officialSize,
       `${leagueId} precisa ter a liga completa`,
     );
   }
@@ -2496,7 +2497,7 @@ test("vencer uma copa nacional jogavel recalcula a vaga continental", async () =
   assert.match(page, /function continentalSlotAfterSeason/);
   assert.match(
     page,
-    /league\.id === "championship" \? "europa" : "libertadores"/,
+    /confederation === "EUROPE" \? "europa" : "libertadores"/,
   );
   assert.match(
     page,
@@ -2539,7 +2540,7 @@ test("expande o mapa com Egito, Africa do Sul, Australia e vinte novas selecoes"
     /id: "south-africa-premiership"[\s\S]*name: "Betway Premiership"/,
   );
   assert.match(gameData, /id: "a-league"[\s\S]*name: "A-League Men"/);
-  assert.equal((gameData.match(/leagueId: "egypt-premier"/g) ?? []).length, 21);
+  assert.equal((gameData.match(/leagueId: "egypt-premier"/g) ?? []).length, 20);
   assert.equal(
     (gameData.match(/leagueId: "south-africa-premiership"/g) ?? []).length,
     16,
@@ -2700,7 +2701,7 @@ test("publica metadados completos para buscadores no dominio oficial", async () 
   assert.match(layout, /simulador de carreira de jogador de futebol/);
   assert.match(layout, /"@type": "VideoGame"/);
   assert.match(layout, /alternates:[\s\S]*canonical: "\/"/);
-  assert.match(layout, /1\.194 clubes, 64 ligas, 140 seleções/);
+  assert.match(layout, /1\.197 clubes, 64 ligas, 140 seleções/);
   assert.match(robots, /https:\/\/futbobo\.top\/sitemap\.xml/);
   assert.match(sitemap, /https:\/\/futbobo\.top\/copa\//);
   assert.match(sitemap, /https:\/\/futbobo\.top\/botao\//);

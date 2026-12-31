@@ -1,4 +1,5 @@
-import { CLUBS, COUNTRIES, FIRST_MATCH_EVENT, PRO_EVENTS } from "../game-data";
+import { LEGACY_CLUBS } from "../legacy-clubs";
+import { findClubById, CLUBS, COUNTRIES, FIRST_MATCH_EVENT, PRO_EVENTS } from "../game-data";
 import type { ContinentalSlot, PositionKey } from "../game-data";
 import { createSeasonObjective, legacyTier } from "../career-systems";
 import { MEGA_EVENTS } from "../mega-expansion";
@@ -108,7 +109,7 @@ export function dailyChallenge(now = new Date()) {
 }
 
 export const ORIGINAL_CLUB_PRESENTATION = new Map(
-  CLUBS.map((club) => [club.id, {
+  [...CLUBS, ...LEGACY_CLUBS].map((club) => [club.id, {
     name: club.name,
     shortName: club.shortName,
     abbr: club.abbr,
@@ -121,12 +122,12 @@ export const ORIGINAL_CLUB_PRESENTATION = new Map(
 export function applyCustomClubDefinitions(definitions: CustomClubDefinition[]) {
   // Nomes e cores dos clubes vão mudar: o universo montado com os antigos sai do cache.
   bumpWorldClubRevision();
-  CLUBS.forEach((club) => {
+  [...CLUBS, ...LEGACY_CLUBS].forEach((club) => {
     const original = ORIGINAL_CLUB_PRESENTATION.get(club.id);
     if (original) Object.assign(club, original);
   });
   definitions.forEach((definition) => {
-    const club = CLUBS.find((candidate) => candidate.id === definition.replacedClubId);
+    const club = findClubById(definition.replacedClubId);
     if (!club) return;
     const safeBadge = definition.badge?.startsWith("data:image/") || /^https:\/\//i.test(definition.badge ?? "")
       ? definition.badge
@@ -586,7 +587,7 @@ function normalizePeneira(value: unknown): Peneira | null {
       result: result ? { ...result, rating: Math.max(3, Math.min(10, Number(result.rating) || 3)) } : match.started === true ? walkover : null,
     });
   }
-  const offers = Array.isArray(raw.offers) ? raw.offers.filter((id): id is string => typeof id === "string" && CLUBS.some((club) => club.id === id)).slice(0, 3) : null;
+  const offers = Array.isArray(raw.offers) ? raw.offers.filter((id): id is string => typeof id === "string" && Boolean(findClubById(id))).slice(0, 3) : null;
   const chosen = typeof raw.chosenClubId === "string" && offers?.includes(raw.chosenClubId) ? raw.chosenClubId : null;
   return {
     countryId: raw.countryId,

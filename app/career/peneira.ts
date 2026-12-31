@@ -10,7 +10,7 @@
 import { randomBobTeam, TEAM_COLOR_PAIRS } from "../bobonline/teams/generator";
 import { deriveAbbr, deriveShortName } from "../bobonline/teams/model";
 import { createRng, hashSeed, type Rng } from "../botao/rng";
-import { CLUBS, COUNTRIES, type Club } from "../game-data";
+import { findClubById, CLUBS, COUNTRIES, type Club } from "../game-data";
 import { isEuropeanClub } from "./academy";
 import type { GameState, Peneira, PeneiraMatch, PeneiraMatchResult, PeneiraOpponent, PeneiraStage } from "./model";
 
@@ -226,7 +226,7 @@ export function peneiraOffers(peneira: Peneira): string[] {
   const picks: Array<Club | null> = [];
 
   const fieldMatch = peneira.matches[2];
-  const fieldClub = fieldMatch?.opponent.clubId ? CLUBS.find((club) => club.id === fieldMatch.opponent.clubId) ?? null : null;
+  const fieldClub = fieldMatch?.opponent.clubId ? findClubById(fieldMatch.opponent.clubId) ?? null : null;
   const impressedField = Boolean(fieldClub && fieldMatch?.result && fieldMatch.result.rating >= 8.5);
   const rivalOr = (pool: Club[]) => (impressedField && fieldClub && !taken.has(fieldClub.id) ? (taken.add(fieldClub.id), fieldClub) : pickFrom(rng, pool, taken));
 
@@ -253,7 +253,7 @@ export function peneiraOffers(peneira: Peneira): string[] {
 
 /** Proposta especial na tela: o gigante de fora e o clube que você enfrentou. */
 export function peneiraOfferTag(peneira: Peneira, clubId: string): "giant" | "rival" | null {
-  const club = CLUBS.find((item) => item.id === clubId);
+  const club = findClubById(clubId);
   if (!club) return null;
   if (isPeneiraGiant(club, peneira.countryId)) return "giant";
   if (peneira.matches[2]?.opponent.clubId === clubId) return "rival";
