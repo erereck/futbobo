@@ -1,9 +1,10 @@
+import { LEGACY_CLUBS } from "./legacy-clubs";
 import { ENGLISH_LOWER_CLUBS } from "./english-2026-clubs";
-import { BRAZIL_LOWER_CLUBS } from "./brazil-2026-clubs";
+import { BRAZIL_LOWER_CLUBS } from "./brazil-clubs";
 import { RUSSIA_UKRAINE_CLUBS } from "./russia-ukraine-2026-clubs";
 import { MIDDLE_EAST_CLUBS } from "./middle-east-2026-clubs";
 import { TUNISIA_CLUBS } from "./tunisia-2026-clubs";
-import { ARGENTINA_B_CLUBS } from "./argentina-b-2026-clubs";
+import { ARGENTINA_LEAGUE_CLUBS } from "./argentina-clubs";
 import { COSTA_RICA_CLUBS } from "./costa-rica-2026-clubs";
 import { THAILAND_CLUBS } from "./thailand-2026-clubs";
 import { EASTERN_EUROPE_CLUBS } from "./eastern-europe-2026-clubs";
@@ -393,7 +394,7 @@ export const LEAGUES: League[] = [
   { id: "league-one", countryId: "inglaterra", name: "EFL League One", cupName: "FA Cup", prestige: 2, championsPlaces: 0, europaPlaces: 0, conferencePlaces: 0 },
   { id: "league-two", countryId: "inglaterra", name: "EFL League Two", cupName: "FA Cup", prestige: 1, championsPlaces: 0, europaPlaces: 0, conferencePlaces: 0 },
   { id: "championship", countryId: "inglaterra", name: "EFL Championship", cupName: "FA Cup", prestige: 2, championsPlaces: 0, europaPlaces: 0, conferencePlaces: 0 },
-  // Primera Nacional (2026): a segunda divisão argentina, com duas zonas e acesso à Liga Profesional.
+  // Primera Nacional (2027): a segunda divisão argentina, com duas zonas e acesso à Liga Profesional.
   { id: "primera-nacional", countryId: "argentina", name: "Primera Nacional", cupName: "Copa Argentina", prestige: 1, championsPlaces: 0, europaPlaces: 0, conferencePlaces: 0 },
   // Novas rotas fora do eixo tradicional. Na África e na Austrália,
   // `championsPlaces` representa vagas na competição continental local.
@@ -424,32 +425,31 @@ export function leagueById(id: string): League {
 // use um `id` único e mantenha `countryId` e `leagueId` iguais aos IDs definidos acima.
 // `reputation` vai de 1 a 5; `strength` ajusta a força esportiva (aprox. 55 a 90).
 //
-// Série A 2026, conforme a relação oficial da CBF. Os escudos serão substituídos
-// por uma fonte de dados licenciada; nesta demo cada clube recebe um monograma.
+// Clubes brasileiros de 2027. O campo leagueId define a divisão de cada clube.
 const BRAZIL_CLUBS: Club[] = [
   { id: "athletico", name: "Athletico Paranaense", shortName: "Athletico-PR", abbr: "CAP", city: "Curitiba", state: "PR", countryId: "brasil", leagueId: "brasileirao", primary: "#d71920", secondary: "#111111", reputation: 4, strength: 76, academy: 4 },
   { id: "atletico-mg", name: "Atlético Mineiro", shortName: "Atlético-MG", abbr: "CAM", city: "Belo Horizonte", state: "MG", countryId: "brasil", leagueId: "brasileirao", primary: "#111111", secondary: "#f5f5f5", reputation: 4, strength: 82, academy: 4 },
   { id: "bahia", name: "Esporte Clube Bahia", shortName: "Bahia", abbr: "BAH", city: "Salvador", state: "BA", countryId: "brasil", leagueId: "brasileirao", primary: "#0057a8", secondary: "#e32636", reputation: 4, strength: 80, academy: 4 },
-  { id: "botafogo", name: "Botafogo de Futebol e Regatas", shortName: "Botafogo", abbr: "BOT", city: "Rio de Janeiro", state: "RJ", countryId: "brasil", leagueId: "brasileirao", primary: "#111111", secondary: "#f5f5f5", reputation: 4, strength: 83, academy: 4 },
-  { id: "chapecoense", name: "Associação Chapecoense de Futebol", shortName: "Chapecoense", abbr: "CHA", city: "Chapecó", state: "SC", countryId: "brasil", leagueId: "brasileirao", primary: "#08783e", secondary: "#f5f5f5", reputation: 2, strength: 68, academy: 3 },
+  { id: "botafogo", name: "Botafogo de Futebol e Regatas", shortName: "Botafogo", abbr: "BOT", city: "Rio de Janeiro", state: "RJ", countryId: "brasil", leagueId: "brasileirao-b", primary: "#111111", secondary: "#f5f5f5", reputation: 4, strength: 83, academy: 4 },
+  { id: "chapecoense", name: "Associação Chapecoense de Futebol", shortName: "Chapecoense", abbr: "CHA", city: "Chapecó", state: "SC", countryId: "brasil", leagueId: "brasileirao-b", primary: "#08783e", secondary: "#f5f5f5", reputation: 2, strength: 68, academy: 3 },
   { id: "corinthians", name: "Sport Club Corinthians Paulista", shortName: "Corinthians", abbr: "COR", city: "São Paulo", state: "SP", countryId: "brasil", leagueId: "brasileirao", primary: "#111111", secondary: "#f5f5f5", reputation: 4, strength: 78, academy: 5 },
   { id: "coritiba", name: "Coritiba Foot Ball Club", shortName: "Coritiba", abbr: "CFC", city: "Curitiba", state: "PR", countryId: "brasil", leagueId: "brasileirao", primary: "#08783e", secondary: "#f5f5f5", reputation: 2, strength: 69, academy: 3 },
   { id: "cruzeiro", name: "Cruzeiro Esporte Clube", shortName: "Cruzeiro", abbr: "CRU", city: "Belo Horizonte", state: "MG", countryId: "brasil", leagueId: "brasileirao", primary: "#164194", secondary: "#f5f5f5", reputation: 4, strength: 81, academy: 5 },
   { id: "flamengo", name: "Clube de Regatas do Flamengo", shortName: "Flamengo", abbr: "FLA", city: "Rio de Janeiro", state: "RJ", countryId: "brasil", leagueId: "brasileirao", primary: "#d71920", secondary: "#111111", reputation: 5, strength: 88, academy: 5 },
   { id: "fluminense", name: "Fluminense Football Club", shortName: "Fluminense", abbr: "FLU", city: "Rio de Janeiro", state: "RJ", countryId: "brasil", leagueId: "brasileirao", primary: "#7a1538", secondary: "#007a4d", reputation: 4, strength: 79, academy: 5 },
   { id: "gremio", name: "Grêmio Foot-Ball Porto Alegrense", shortName: "Grêmio", abbr: "GRE", city: "Porto Alegre", state: "RS", countryId: "brasil", leagueId: "brasileirao", primary: "#2a9fd6", secondary: "#111111", reputation: 4, strength: 76, academy: 5 },
-  { id: "internacional", name: "Sport Club Internacional", shortName: "Internacional", abbr: "INT", city: "Porto Alegre", state: "RS", countryId: "brasil", leagueId: "brasileirao", primary: "#d71920", secondary: "#f5f5f5", reputation: 4, strength: 78, academy: 5 },
+  { id: "internacional", name: "Sport Club Internacional", shortName: "Internacional", abbr: "INT", city: "Porto Alegre", state: "RS", countryId: "brasil", leagueId: "brasileirao-b", primary: "#d71920", secondary: "#f5f5f5", reputation: 4, strength: 78, academy: 5 },
   { id: "mirassol", name: "Mirassol Futebol Clube", shortName: "Mirassol", abbr: "MIR", city: "Mirassol", state: "SP", countryId: "brasil", leagueId: "brasileirao", primary: "#f2b705", secondary: "#0a7a3d", reputation: 3, strength: 74, academy: 3 },
   { id: "palmeiras", name: "Sociedade Esportiva Palmeiras", shortName: "Palmeiras", abbr: "PAL", city: "São Paulo", state: "SP", countryId: "brasil", leagueId: "brasileirao", primary: "#08783e", secondary: "#f5f5f5", reputation: 5, strength: 87, academy: 5 },
   { id: "bragantino", name: "Red Bull Bragantino", shortName: "Bragantino", abbr: "RBB", city: "Bragança Paulista", state: "SP", countryId: "brasil", leagueId: "brasileirao", primary: "#f5f5f5", secondary: "#d71920", reputation: 3, strength: 77, academy: 5 },
-  { id: "remo", name: "Clube do Remo", shortName: "Remo", abbr: "REM", city: "Belém", state: "PA", countryId: "brasil", leagueId: "brasileirao", primary: "#162c6c", secondary: "#f5f5f5", reputation: 1, strength: 66, academy: 3 },
+  { id: "remo", name: "Clube do Remo", shortName: "Remo", abbr: "REM", city: "Belém", state: "PA", countryId: "brasil", leagueId: "brasileirao-b", primary: "#162c6c", secondary: "#f5f5f5", reputation: 1, strength: 66, academy: 3 },
   { id: "santos", name: "Santos Futebol Clube", shortName: "Santos", abbr: "SAN", city: "Santos", state: "SP", countryId: "brasil", leagueId: "brasileirao", primary: "#f5f5f5", secondary: "#111111", reputation: 4, strength: 75, academy: 5 },
   { id: "sao-paulo", name: "São Paulo Futebol Clube", shortName: "São Paulo", abbr: "SAO", city: "São Paulo", state: "SP", countryId: "brasil", leagueId: "brasileirao", primary: "#f5f5f5", secondary: "#d71920", reputation: 4, strength: 78, academy: 5 },
   { id: "vasco", name: "Club de Regatas Vasco da Gama", shortName: "Vasco", abbr: "VAS", city: "Rio de Janeiro", state: "RJ", countryId: "brasil", leagueId: "brasileirao", primary: "#111111", secondary: "#f5f5f5", reputation: 3, strength: 74, academy: 5 },
   { id: "vitoria", name: "Esporte Clube Vitória", shortName: "Vitória", abbr: "VIT", city: "Salvador", state: "BA", countryId: "brasil", leagueId: "brasileirao", primary: "#d71920", secondary: "#111111", reputation: 3, strength: 72, academy: 4 },
 ];
 
-// Clubes europeus: nomes reais, sem uso de logos — escudo é sempre o monograma tipográfico do clube.
+// Clubes europeus de 2026/27.
 const EUROPE_CLUBS: Club[] = [
   // Inglaterra — Premier League
   { id: "man-city", name: "Manchester City Football Club", shortName: "Manchester City", abbr: "MCI", city: "Manchester", countryId: "inglaterra", leagueId: "premier", primary: "#6cabe0", secondary: "#f5f5f5", reputation: 5, strength: 90 },
@@ -485,7 +485,6 @@ const EUROPE_CLUBS: Club[] = [
   { id: "celta-vigo", name: "Real Club Celta de Vigo", shortName: "Celta de Vigo", abbr: "CEL", city: "Vigo", countryId: "espanha", leagueId: "laliga", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 2, strength: 67 },
   { id: "getafe", name: "Getafe Club de Fútbol", shortName: "Getafe", abbr: "GET", city: "Getafe", countryId: "espanha", leagueId: "laliga", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 64 },
   { id: "osasuna", name: "Club Atlético Osasuna", shortName: "Osasuna", abbr: "OSA", city: "Pamplona", countryId: "espanha", leagueId: "laliga", primary: "#d71920", secondary: "#274b9f", reputation: 1, strength: 65 },
-  { id: "mallorca", name: "Real Club Deportivo Mallorca", shortName: "Mallorca", abbr: "MLL", city: "Palma", countryId: "espanha", leagueId: "laliga", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 63 },
   { id: "valencia", name: "Valencia Club de Fútbol", shortName: "Valencia", abbr: "VAL", city: "Valência", countryId: "espanha", leagueId: "laliga", primary: "#f5f5f5", secondary: "#f2b705", reputation: 3, strength: 74 },
   { id: "espanyol", name: "Reial Club Deportiu Espanyol de Barcelona", shortName: "Espanyol", abbr: "ESP", city: "Barcelona", countryId: "espanha", leagueId: "laliga", primary: "#274b9f", secondary: "#f5f5f5", reputation: 2, strength: 68 },
   { id: "rayo-vallecano", name: "Rayo Vallecano de Madrid", shortName: "Rayo Vallecano", abbr: "RAY", city: "Madri", countryId: "espanha", leagueId: "laliga", primary: "#d71920", secondary: "#f5f5f5", reputation: 2, strength: 66 },
@@ -527,7 +526,6 @@ const EUROPE_CLUBS: Club[] = [
   { id: "werder-bremen", name: "Sportverein Werder Bremen", shortName: "Werder Bremen", abbr: "SVW", city: "Bremen", countryId: "alemanha", leagueId: "bundesliga", primary: "#08783e", secondary: "#f5f5f5", reputation: 2, strength: 67 },
   { id: "mainz", name: "1. Fußball- und Sportverein Mainz 05", shortName: "Mainz 05", abbr: "M05", city: "Mainz", countryId: "alemanha", leagueId: "bundesliga", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 64 },
   { id: "augsburg", name: "Fußball-Club Augsburg", shortName: "Augsburg", abbr: "FCA", city: "Augsburg", countryId: "alemanha", leagueId: "bundesliga", primary: "#d71920", secondary: "#08783e", reputation: 1, strength: 62 },
-  { id: "wolfsburg", name: "Verein für Leibesübungen Wolfsburg", shortName: "Wolfsburg", abbr: "WOB", city: "Wolfsburg", countryId: "alemanha", leagueId: "bundesliga", primary: "#63e36b", secondary: "#f5f5f5", reputation: 2, strength: 66 },
   { id: "hoffenheim", name: "Turn- und Sportgemeinschaft 1899 Hoffenheim", shortName: "Hoffenheim", abbr: "TSG", city: "Sinsheim", countryId: "alemanha", leagueId: "bundesliga", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 61 },
   { id: "gladbach", name: "Borussia Verein für Leibesübungen Mönchengladbach", shortName: "Borussia Mönchengladbach", abbr: "BMG", city: "Mönchengladbach", countryId: "alemanha", leagueId: "bundesliga", primary: "#111111", secondary: "#f5f5f5", reputation: 3, strength: 72 },
   { id: "union-berlin", name: "1. Fußballclub Union Berlin", shortName: "Union Berlin", abbr: "FCU", city: "Berlim", countryId: "alemanha", leagueId: "bundesliga", primary: "#d71920", secondary: "#f2b705", reputation: 2, strength: 68 },
@@ -546,7 +544,6 @@ const EUROPE_CLUBS: Club[] = [
   { id: "lens", name: "Racing Club de Lens", shortName: "Lens", abbr: "RCL", city: "Lens", countryId: "franca", leagueId: "ligue1", primary: "#f2b705", secondary: "#d71920", reputation: 2, strength: 69 },
   { id: "rennes", name: "Stade Rennais Football Club", shortName: "Rennes", abbr: "REN", city: "Rennes", countryId: "franca", leagueId: "ligue1", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 67 },
   { id: "strasbourg", name: "Racing Club de Strasbourg Alsace", shortName: "Strasbourg", abbr: "RCS", city: "Estrasburgo", countryId: "franca", leagueId: "ligue1", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 64 },
-  { id: "nantes", name: "Football Club de Nantes", shortName: "Nantes", abbr: "NAN", city: "Nantes", countryId: "franca", leagueId: "ligue1", primary: "#f2b705", secondary: "#08783e", reputation: 1, strength: 62 },
   { id: "toulouse", name: "Toulouse Football Club", shortName: "Toulouse", abbr: "TFC", city: "Toulouse", countryId: "franca", leagueId: "ligue1", primary: "#6f42a1", secondary: "#f5f5f5", reputation: 1, strength: 61 },
   { id: "brest", name: "Stade Brestois 29", shortName: "Brest", abbr: "BRE", city: "Brest", countryId: "franca", leagueId: "ligue1", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 60 },
   { id: "paris-fc", name: "Paris Football Club", shortName: "Paris FC", abbr: "PFC", city: "Paris", countryId: "franca", leagueId: "ligue1", primary: "#111111", secondary: "#4a9fd6", reputation: 1, strength: 62 },
@@ -607,29 +604,31 @@ const EUROPE_CLUBS: Club[] = [
   { id: "sint-truiden", name: "Sint-Truidense Voetbalvereniging", shortName: "Sint-Truiden", abbr: "STV", city: "Sint-Truiden", countryId: "belgica", leagueId: "proleague", primary: "#7a1538", secondary: "#f5f5f5", reputation: 1, strength: 59 },
   { id: "oh-leuven", name: "Oud-Heverlee Leuven", shortName: "OH Leuven", abbr: "OHL", city: "Leuven", countryId: "belgica", leagueId: "proleague", primary: "#f5f5f5", secondary: "#111111", reputation: 1, strength: 58 },
   { id: "kortrijk", name: "Koninklijke Voetbalclub Kortrijk", shortName: "Kortrijk", abbr: "KOR", city: "Kortrijk", countryId: "belgica", leagueId: "proleague", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 58 },
-  { id: "rwd-molenbeek", name: "RWD Molenbeek", shortName: "RWD Molenbeek", abbr: "RWD", city: "Bruxelas", countryId: "belgica", leagueId: "proleague", primary: "#111111", secondary: "#63e36b", reputation: 1, strength: 56 },
+  { id: "lommel", name: "Lommel SK", shortName: "Lommel SK", abbr: "LOM", city: "Lommel", countryId: "belgica", leagueId: "proleague", primary: "#078144", secondary: "#ffffff", reputation: 1, strength: 65, academy: 3 },
   { id: "westerlo", name: "Koninklijke Voetbal Club Westerlo", shortName: "Westerlo", abbr: "WES", city: "Westerlo", countryId: "belgica", leagueId: "proleague", primary: "#f2b705", secondary: "#111111", reputation: 1, strength: 57 },
   { id: "charleroi", name: "Royal Charleroi Sporting Club", shortName: "Charleroi", abbr: "SCH", city: "Charleroi", countryId: "belgica", leagueId: "proleague", primary: "#111111", secondary: "#4a9fd6", reputation: 1, strength: 59 },
-  { id: "eupen", name: "Kynningsvle Als Sportvereniging Eupen", shortName: "Eupen", abbr: "EUP", city: "Eupen", countryId: "belgica", leagueId: "proleague", primary: "#111111", secondary: "#f2b705", reputation: 1, strength: 55 },
+  { id: "raal-la-louviere", name: "RAAL La Louvière", shortName: "RAAL La Louvière", abbr: "RAL", city: "La Louvière", countryId: "belgica", leagueId: "proleague", primary: "#008044", secondary: "#ffffff", reputation: 2, strength: 66, academy: 3 },
+  { id: "beveren", name: "SK Beveren", shortName: "SK Beveren", abbr: "BEV", city: "Beveren", countryId: "belgica", leagueId: "proleague", primary: "#ffe132", secondary: "#083778", reputation: 2, strength: 66, academy: 3 },
+  { id: "zulte-waregem", name: "Zulte Waregem", shortName: "Zulte Waregem", abbr: "ZWA", city: "Waregem", countryId: "belgica", leagueId: "proleague", primary: "#d51d28", secondary: "#007b42", reputation: 2, strength: 68, academy: 3 },
   // Turquia — Süper Lig
   { id: "galatasaray", name: "Galatasaray Spor Kulübü", shortName: "Galatasaray", abbr: "GAL", city: "Istambul", countryId: "turquia", leagueId: "superlig", primary: "#d71920", secondary: "#f2b705", reputation: 3, strength: 79 },
   { id: "fenerbahce", name: "Fenerbahçe Spor Kulübü", shortName: "Fenerbahçe", abbr: "FEN", city: "Istambul", countryId: "turquia", leagueId: "superlig", primary: "#f2b705", secondary: "#111111", reputation: 3, strength: 78 },
   { id: "besiktas", name: "Beşiktaş Jimnastik Kulübü", shortName: "Beşiktaş", abbr: "BJK", city: "Istambul", countryId: "turquia", leagueId: "superlig", primary: "#111111", secondary: "#f5f5f5", reputation: 3, strength: 74 },
   { id: "trabzonspor", name: "Trabzonspor Kulübü", shortName: "Trabzonspor", abbr: "TRA", city: "Trabzon", countryId: "turquia", leagueId: "superlig", primary: "#7a1538", secondary: "#4a9fd6", reputation: 2, strength: 71 },
   { id: "basaksehir", name: "İstanbul Başakşehir Futbol Kulübü", shortName: "Başakşehir", abbr: "IBF", city: "Istambul", countryId: "turquia", leagueId: "superlig", primary: "#ff7a1a", secondary: "#111111", reputation: 2, strength: 68 },
-  { id: "adana-demirspor", name: "Adana Demirspor Kulübü", shortName: "Adana Demirspor", abbr: "ADS", city: "Adana", countryId: "turquia", leagueId: "superlig", primary: "#4a9fd6", secondary: "#111111", reputation: 1, strength: 63 },
-  { id: "sivasspor", name: "Sivasspor Kulübü", shortName: "Sivasspor", abbr: "SIV", city: "Sivas", countryId: "turquia", leagueId: "superlig", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 62 },
+  { id: "amed-sfk", name: "Amed SK", shortName: "Amed SK", abbr: "AMD", city: "Diyarbakır", countryId: "turquia", leagueId: "superlig", primary: "#03883e", secondary: "#cb2028", reputation: 2, strength: 67, academy: 3 },
+  { id: "erzurumspor", name: "Erzurumspor", shortName: "Erzurumspor", abbr: "ERZ", city: "Erzurum", countryId: "turquia", leagueId: "superlig", primary: "#1477b9", secondary: "#ffffff", reputation: 2, strength: 67, academy: 3 },
   { id: "konyaspor", name: "Konyaspor Kulübü", shortName: "Konyaspor", abbr: "KON", city: "Konya", countryId: "turquia", leagueId: "superlig", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 63 },
   { id: "kasimpasa", name: "Kasımpaşa Spor Kulübü", shortName: "Kasımpaşa", abbr: "KAS", city: "Istambul", countryId: "turquia", leagueId: "superlig", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 61 },
-  { id: "antalyaspor", name: "Antalyaspor Kulübü", shortName: "Antalyaspor", abbr: "ANY", city: "Antalya", countryId: "turquia", leagueId: "superlig", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 61 },
+  { id: "eyupspor", name: "Eyüpspor", shortName: "Eyüpspor", abbr: "EYU", city: "Istambul", countryId: "turquia", leagueId: "superlig", primary: "#663380", secondary: "#ffcd00", reputation: 2, strength: 69, academy: 3 },
   { id: "alanyaspor", name: "Alanyaspor Kulübü", shortName: "Alanyaspor", abbr: "ALN", city: "Alanya", countryId: "turquia", leagueId: "superlig", primary: "#ff7a1a", secondary: "#111111", reputation: 1, strength: 61 },
   { id: "gaziantep", name: "Gaziantep Futbol Kulübü", shortName: "Gaziantep FK", abbr: "GAZ", city: "Gaziantep", countryId: "turquia", leagueId: "superlig", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 60 },
-  { id: "kayserispor", name: "Kayserispor Kulübü", shortName: "Kayserispor", abbr: "KAY", city: "Kayseri", countryId: "turquia", leagueId: "superlig", primary: "#f2b705", secondary: "#d71920", reputation: 1, strength: 59 },
+  { id: "kocaelispor", name: "Kocaelispor", shortName: "Kocaelispor", abbr: "KOC", city: "İzmit", countryId: "turquia", leagueId: "superlig", primary: "#007b3f", secondary: "#111111", reputation: 2, strength: 68, academy: 3 },
   { id: "rizespor", name: "Çaykur Rizespor Kulübü", shortName: "Rizespor", abbr: "RIZ", city: "Rize", countryId: "turquia", leagueId: "superlig", primary: "#08783e", secondary: "#4a9fd6", reputation: 1, strength: 60 },
   { id: "samsunspor", name: "Samsunspor Kulübü", shortName: "Samsunspor", abbr: "SAM", city: "Samsun", countryId: "turquia", leagueId: "superlig", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 62 },
   { id: "genclerbirligi", name: "Gençlerbirliği Spor Kulübü", shortName: "Gençlerbirliği", abbr: "GEB", city: "Ancara", countryId: "turquia", leagueId: "superlig", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 58 },
   { id: "goztepe", name: "Göztepe Spor Kulübü", shortName: "Göztepe", abbr: "GOZ", city: "Esmirna", countryId: "turquia", leagueId: "superlig", primary: "#f2b705", secondary: "#d71920", reputation: 1, strength: 60 },
-  { id: "hatayspor", name: "Hatayspor Kulübü", shortName: "Hatayspor", abbr: "HAT", city: "Antáquia", countryId: "turquia", leagueId: "superlig", primary: "#7a1538", secondary: "#f5f5f5", reputation: 1, strength: 57 },
+  { id: "corum-fk", name: "Çorum FK", shortName: "Çorum FK", abbr: "COR", city: "Çorum", countryId: "turquia", leagueId: "superlig", primary: "#c8181b", secondary: "#111111", reputation: 2, strength: 66, academy: 3 },
   // Áustria — Bundesliga
   { id: "sturm-graz", name: "Sportklub Sturm Graz", shortName: "Sturm Graz", abbr: "STU", city: "Graz", countryId: "austria", leagueId: "austria-bundesliga", primary: "#111111", secondary: "#f5f5f5", reputation: 2, strength: 73 },
   { id: "salzburg", name: "Fußball Club Red Bull Salzburg", shortName: "Red Bull Salzburg", abbr: "RBS", city: "Salzburgo", countryId: "austria", leagueId: "austria-bundesliga", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 3, strength: 76 },
@@ -638,10 +637,10 @@ const EUROPE_CLUBS: Club[] = [
   { id: "lask", name: "Linzer Athletik-Sport-Klub", shortName: "LASK", abbr: "LAS", city: "Linz", countryId: "austria", leagueId: "austria-bundesliga", primary: "#111111", secondary: "#f5f5f5", reputation: 1, strength: 66 },
   { id: "wolfsberger-ac", name: "Wolfsberger Athletiksport Club", shortName: "Wolfsberger AC", abbr: "WAC", city: "Wolfsberg", countryId: "austria", leagueId: "austria-bundesliga", primary: "#7a1538", secondary: "#f2b705", reputation: 1, strength: 61 },
   { id: "hartberg", name: "Turn- und Sportunion Hartberg", shortName: "Hartberg", abbr: "HAR", city: "Hartberg", countryId: "austria", leagueId: "austria-bundesliga", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 58 },
-  { id: "austria-klagenfurt", name: "Sportklub Austria Klagenfurt", shortName: "Austria Klagenfurt", abbr: "AUK", city: "Klagenfurt", countryId: "austria", leagueId: "austria-bundesliga", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 58 },
+  { id: "austria-lustenau", name: "Austria Lustenau", shortName: "Austria Lustenau", abbr: "AUL", city: "Lustenau", countryId: "austria", leagueId: "austria-bundesliga", primary: "#007b4b", secondary: "#ffffff", reputation: 1, strength: 64, academy: 3 },
   { id: "grazer-ak", name: "Grazer Athletiksport-Klub 1902", shortName: "Grazer AK", abbr: "GAK", city: "Graz", countryId: "austria", leagueId: "austria-bundesliga", primary: "#111111", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   { id: "wsg-tirol", name: "Wattener Sportgemeinschaft Tirol", shortName: "WSG Tirol", abbr: "WSG", city: "Wattens", countryId: "austria", leagueId: "austria-bundesliga", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 58 },
-  { id: "blau-weiss-linz", name: "Fußballclub Blau-Weiß Linz", shortName: "Blau-Weiß Linz", abbr: "BWL", city: "Linz", countryId: "austria", leagueId: "austria-bundesliga", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 55 },
+  { id: "ried", name: "SV Ried", shortName: "SV Ried", abbr: "RIE", city: "Ried im Innkreis", countryId: "austria", leagueId: "austria-bundesliga", primary: "#0a7a3f", secondary: "#111111", reputation: 2, strength: 66, academy: 3 },
   { id: "altach", name: "Sportclub Rheindorf Altach", shortName: "Altach", abbr: "ALT", city: "Altach", countryId: "austria", leagueId: "austria-bundesliga", primary: "#111111", secondary: "#f2b705", reputation: 1, strength: 57 },
   // Suíça — Super League
   { id: "young-boys", name: "Berner Sport Club Young Boys", shortName: "Young Boys", abbr: "YB", city: "Berna", countryId: "suica", leagueId: "swiss-super-league", primary: "#f2b705", secondary: "#111111", reputation: 2, strength: 74 },
@@ -652,9 +651,9 @@ const EUROPE_CLUBS: Club[] = [
   { id: "grasshoppers", name: "Grasshopper Club Zürich", shortName: "Grasshoppers", abbr: "GCZ", city: "Zurique", countryId: "suica", leagueId: "swiss-super-league", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 58 },
   { id: "st-gallen", name: "Fußball Club St. Gallen 1879", shortName: "St. Gallen", abbr: "STG", city: "St. Gallen", countryId: "suica", leagueId: "swiss-super-league", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 60 },
   { id: "lausanne-sport", name: "Football Club Lausanne-Sport", shortName: "Lausanne-Sport", abbr: "LAU", city: "Lausanne", countryId: "suica", leagueId: "swiss-super-league", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 57 },
-  { id: "winterthur", name: "Fußball Club Winterthur", shortName: "Winterthur", abbr: "WIN", city: "Winterthur", countryId: "suica", leagueId: "swiss-super-league", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 55 },
+  { id: "thun", name: "FC Thun", shortName: "FC Thun", abbr: "THU", city: "Thun", countryId: "suica", leagueId: "swiss-super-league", primary: "#e51a1c", secondary: "#ffffff", reputation: 3, strength: 72, academy: 3 },
   { id: "luzern", name: "Fußball Club Luzern", shortName: "Luzern", abbr: "LUZ", city: "Lucerna", countryId: "suica", leagueId: "swiss-super-league", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 58 },
-  { id: "yverdon", name: "Yverdon Sport Football Club", shortName: "Yverdon Sport", abbr: "YVE", city: "Yverdon-les-Bains", countryId: "suica", leagueId: "swiss-super-league", primary: "#f5f5f5", secondary: "#111111", reputation: 1, strength: 55 },
+  { id: "vaduz", name: "FC Vaduz", shortName: "FC Vaduz", abbr: "VAD", city: "Vaduz", countryId: "liechtenstein", leagueId: "swiss-super-league", primary: "#cc1927", secondary: "#ffffff", reputation: 1, strength: 65, academy: 3 },
   { id: "sion", name: "Football Club Sion", shortName: "Sion", abbr: "SIO", city: "Sion", countryId: "suica", leagueId: "swiss-super-league", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   // Escócia — Scottish Premiership
   { id: "celtic", name: "Celtic Football Club", shortName: "Celtic", abbr: "CFC", city: "Glasgow", countryId: "escocia", leagueId: "premiership-sco", primary: "#08783e", secondary: "#f5f5f5", reputation: 3, strength: 76 },
@@ -667,7 +666,7 @@ const EUROPE_CLUBS: Club[] = [
   { id: "st-mirren", name: "St Mirren Football Club", shortName: "St Mirren", abbr: "STM", city: "Paisley", countryId: "escocia", leagueId: "premiership-sco", primary: "#111111", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   { id: "motherwell", name: "Motherwell Football Club", shortName: "Motherwell", abbr: "MOT", city: "Motherwell", countryId: "escocia", leagueId: "premiership-sco", primary: "#f2b705", secondary: "#7a1538", reputation: 1, strength: 58 },
   { id: "kilmarnock", name: "Kilmarnock Football Club", shortName: "Kilmarnock", abbr: "KIL", city: "Kilmarnock", countryId: "escocia", leagueId: "premiership-sco", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 57 },
-  { id: "ross-county", name: "Ross County Football Club", shortName: "Ross County", abbr: "ROC", city: "Dingwall", countryId: "escocia", leagueId: "premiership-sco", primary: "#111111", secondary: "#4a9fd6", reputation: 1, strength: 55 },
+  { id: "falkirk", name: "Falkirk", shortName: "Falkirk", abbr: "FAL", city: "Falkirk", countryId: "escocia", leagueId: "premiership-sco", primary: "#14284a", secondary: "#ffffff", reputation: 2, strength: 66, academy: 3 },
   { id: "st-johnstone", name: "St Johnstone Football Club", shortName: "St Johnstone", abbr: "STJ", city: "Perth", countryId: "escocia", leagueId: "premiership-sco", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 56 },
 ];
 
@@ -685,7 +684,7 @@ const ARGENTINA_CLUBS: Club[] = [
   { id: "newells", name: "Club Atlético Newell's Old Boys", shortName: "Newell's Old Boys", abbr: "NOB", city: "Rosário", countryId: "argentina", leagueId: "liga-argentina", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 66 },
   { id: "lanus", name: "Club Atlético Lanús", shortName: "Lanús", abbr: "LAN", city: "Lanús", countryId: "argentina", leagueId: "liga-argentina", primary: "#7a1538", secondary: "#f5f5f5", reputation: 2, strength: 67 },
   { id: "defensa-justicia", name: "Club Social y Deportivo Defensa y Justicia", shortName: "Defensa y Justicia", abbr: "DYJ", city: "Florencio Varela", countryId: "argentina", leagueId: "liga-argentina", primary: "#f2b705", secondary: "#08783e", reputation: 1, strength: 63 },
-  { id: "aldosivi", name: "Club Atlético Aldosivi", shortName: "Aldosivi", abbr: "ALD", city: "Mar del Plata", countryId: "argentina", leagueId: "liga-argentina", primary: "#08783e", secondary: "#f2b705", reputation: 1, strength: 57 },
+  { id: "aldosivi", name: "Club Atlético Aldosivi", shortName: "Aldosivi", abbr: "ALD", city: "Mar del Plata", countryId: "argentina", leagueId: "primera-nacional", primary: "#08783e", secondary: "#f2b705", reputation: 1, strength: 57 },
   { id: "deportivo-riestra", name: "Deportivo Riestra", shortName: "Deportivo Riestra", abbr: "RIE", city: "Buenos Aires", countryId: "argentina", leagueId: "liga-argentina", primary: "#111111", secondary: "#f5f5f5", reputation: 1, strength: 58 },
   { id: "instituto", name: "Instituto Atlético Central Córdoba", shortName: "Instituto", abbr: "INS", city: "Córdoba", countryId: "argentina", leagueId: "liga-argentina", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 61 },
   { id: "union-santa-fe", name: "Club Atlético Unión", shortName: "Unión", abbr: "USF", city: "Santa Fe", countryId: "argentina", leagueId: "liga-argentina", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 61 },
@@ -696,7 +695,7 @@ const ARGENTINA_CLUBS: Club[] = [
   { id: "gimnasia-lp", name: "Club de Gimnasia y Esgrima La Plata", shortName: "Gimnasia LP", abbr: "GLP", city: "La Plata", countryId: "argentina", leagueId: "liga-argentina", primary: "#f5f5f5", secondary: "#274b9f", reputation: 2, strength: 63 },
   { id: "belgrano", name: "Club Atlético Belgrano", shortName: "Belgrano", abbr: "BEL", city: "Córdoba", countryId: "argentina", leagueId: "liga-argentina", primary: "#4a9fd6", secondary: "#111111", reputation: 2, strength: 64 },
   { id: "tigre", name: "Club Atlético Tigre", shortName: "Tigre", abbr: "TIG", city: "Victoria", countryId: "argentina", leagueId: "liga-argentina", primary: "#274b9f", secondary: "#d71920", reputation: 1, strength: 61 },
-  { id: "estudiantes-rio-cuarto", name: "Asociación Atlética Estudiantes", shortName: "Estudiantes RC", abbr: "ERC", city: "Río Cuarto", countryId: "argentina", leagueId: "liga-argentina", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 55 },
+  { id: "estudiantes-rio-cuarto", name: "Asociación Atlética Estudiantes", shortName: "Estudiantes RC", abbr: "ERC", city: "Río Cuarto", countryId: "argentina", leagueId: "primera-nacional", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 55 },
   { id: "argentinos-juniors", name: "Asociación Atlética Argentinos Juniors", shortName: "Argentinos Juniors", abbr: "ARG", city: "Buenos Aires", countryId: "argentina", leagueId: "liga-argentina", primary: "#d71920", secondary: "#f5f5f5", reputation: 2, strength: 67 },
   { id: "sarmiento-junin", name: "Club Atlético Sarmiento", shortName: "Sarmiento", abbr: "SAR", city: "Junín", countryId: "argentina", leagueId: "liga-argentina", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   { id: "banfield", name: "Club Atlético Banfield", shortName: "Banfield", abbr: "BAN", city: "Banfield", countryId: "argentina", leagueId: "liga-argentina", primary: "#08783e", secondary: "#f5f5f5", reputation: 2, strength: 62 },
@@ -709,19 +708,19 @@ const URUGUAY_CLUBS: Club[] = [
   { id: "nacional-uru", name: "Club Nacional de Football", shortName: "Nacional", abbr: "NAC", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 4, strength: 75 },
   { id: "penarol", name: "Club Atlético Peñarol", shortName: "Peñarol", abbr: "PEN", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#f2b705", secondary: "#111111", reputation: 4, strength: 75 },
   { id: "defensor-sporting", name: "Defensor Sporting Club", shortName: "Defensor Sporting", abbr: "DEF", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#7a1538", secondary: "#f5f5f5", reputation: 2, strength: 65 },
-  { id: "danubio", name: "Danubio Fútbol Club", shortName: "Danubio", abbr: "DAN", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#f2b705", secondary: "#111111", reputation: 2, strength: 63 },
+  { id: "albion-uru", name: "Albion", shortName: "Albion", abbr: "ALB", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#172a5d", secondary: "#bf1321", reputation: 1, strength: 59, academy: 2 },
   { id: "liverpool-uru", name: "Liverpool Fútbol Club", shortName: "Liverpool FC", abbr: "LIV", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#111111", secondary: "#f5f5f5", reputation: 2, strength: 62 },
-  { id: "cerro-largo", name: "Cerro Largo Fútbol Club", shortName: "Cerro Largo", abbr: "CEL", city: "Melo", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 58 },
+  { id: "central-espanol", name: "Central Español", shortName: "Central Español", abbr: "CES", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#d12234", secondary: "#16345d", reputation: 1, strength: 57, academy: 2 },
   { id: "wanderers-uru", name: "Montevideo Wanderers Fútbol Club", shortName: "Montevideo Wanderers", abbr: "MWF", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#111111", secondary: "#f5f5f5", reputation: 1, strength: 60 },
   { id: "boston-river", name: "Club Atlético Boston River", shortName: "Boston River", abbr: "BOR", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#d71920", secondary: "#08783e", reputation: 1, strength: 58 },
   { id: "plaza-colonia", name: "Club Plaza Colonia de Deportes", shortName: "Plaza Colonia", abbr: "PLC", city: "Colônia do Sacramento", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 56 },
   { id: "racing-montevideo", name: "Racing Club de Montevideo", shortName: "Racing Montevideo", abbr: "RCM", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   { id: "cerro-uru", name: "Club Atlético Cerro", shortName: "Cerro", abbr: "CER", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 56 },
   { id: "juventud-las-piedras", name: "Club Atlético Juventud", shortName: "Juventud", abbr: "JUV", city: "Las Piedras", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 55 },
-  { id: "miramar-misiones", name: "Club Sportivo Miramar Misiones", shortName: "Miramar Misiones", abbr: "MIR", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 55 },
+  { id: "rentistas", name: "Rentistas", shortName: "Rentistas", abbr: "REN", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#ed2134", secondary: "#ffffff", reputation: 1, strength: 58, academy: 2 },
   { id: "montevideo-city-torque", name: "Montevideo City Torque", shortName: "Montevideo City", abbr: "MCT", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#4a9fd6", secondary: "#111111", reputation: 1, strength: 59 },
-  { id: "progreso", name: "Club Atlético Progreso", shortName: "Progreso", abbr: "PRO", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#f2b705", secondary: "#d71920", reputation: 1, strength: 56 },
-  { id: "river-plate-uru", name: "Club Atlético River Plate", shortName: "River Plate-URU", abbr: "RPU", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 58 },
+  { id: "deportivo-maldonado", name: "Deportivo Maldonado", shortName: "Deportivo Maldonado", abbr: "MAL", city: "Maldonado", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#109447", secondary: "#e12828", reputation: 1, strength: 60, academy: 2 },
+  { id: "colon-uru", name: "Colón-URU", shortName: "Colón-URU", abbr: "COL", city: "Montevidéu", countryId: "uruguai", leagueId: "liga-uruguaia", primary: "#0a8140", secondary: "#de2431", reputation: 1, strength: 56, academy: 2 },
 ];
 
 const CHILE_CLUBS: Club[] = [
@@ -732,12 +731,12 @@ const CHILE_CLUBS: Club[] = [
   { id: "cobresal", name: "Club de Deportes Cobresal", shortName: "Cobresal", abbr: "COB", city: "El Salvador", countryId: "chile", leagueId: "liga-chilena", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 61 },
   { id: "huachipato", name: "Club Deportivo Huachipato", shortName: "Huachipato", abbr: "HUA", city: "Talcahuano", countryId: "chile", leagueId: "liga-chilena", primary: "#111111", secondary: "#4a9fd6", reputation: 2, strength: 63 },
   { id: "everton-vina", name: "Everton de Viña del Mar", shortName: "Everton de Viña", abbr: "EVE", city: "Viña del Mar", countryId: "chile", leagueId: "liga-chilena", primary: "#274b9f", secondary: "#f2b705", reputation: 2, strength: 64 },
-  { id: "union-espanola", name: "Unión Española", shortName: "Unión Española", abbr: "UES", city: "Santiago", countryId: "chile", leagueId: "liga-chilena", primary: "#d71920", secondary: "#f2b705", reputation: 1, strength: 61 },
+  { id: "cobreloa", name: "Cobreloa", shortName: "Cobreloa", abbr: "COB", city: "Calama", countryId: "chile", leagueId: "liga-chilena", primary: "#fd6b13", secondary: "#111111", reputation: 1, strength: 63, academy: 3 },
   { id: "audax-italiano", name: "Audax Club Sportivo Italiano", shortName: "Audax Italiano", abbr: "AUD", city: "Santiago", countryId: "chile", leagueId: "liga-chilena", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 59 },
   { id: "nublense", name: "Club Deportivo Ñublense", shortName: "Ñublense", abbr: "NUB", city: "Chillán", countryId: "chile", leagueId: "liga-chilena", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 58 },
   { id: "ohiggins", name: "O'Higgins Fútbol Club", shortName: "O'Higgins", abbr: "OHI", city: "Rancagua", countryId: "chile", leagueId: "liga-chilena", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 2, strength: 63 },
   { id: "coquimbo-unido", name: "Coquimbo Unido", shortName: "Coquimbo Unido", abbr: "COQ", city: "Coquimbo", countryId: "chile", leagueId: "liga-chilena", primary: "#f2b705", secondary: "#111111", reputation: 2, strength: 65 },
-  { id: "union-la-calera", name: "Club de Deportes Unión La Calera", shortName: "Unión La Calera", abbr: "ULC", city: "La Calera", countryId: "chile", leagueId: "liga-chilena", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 59 },
+  { id: "san-luis-quillota", name: "San Luis de Quillota", shortName: "San Luis de Quillota", abbr: "SLQ", city: "Quillota", countryId: "chile", leagueId: "liga-chilena", primary: "#ffdd14", secondary: "#121212", reputation: 1, strength: 59, academy: 2 },
   { id: "deportes-la-serena", name: "Club de Deportes La Serena", shortName: "Deportes La Serena", abbr: "DLS", city: "La Serena", countryId: "chile", leagueId: "liga-chilena", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   { id: "deportes-limache", name: "Club de Deportes Limache", shortName: "Deportes Limache", abbr: "LIM", city: "Limache", countryId: "chile", leagueId: "liga-chilena", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 55 },
   { id: "deportes-concepcion", name: "Club Social y de Deportes Concepción", shortName: "Deportes Concepción", abbr: "DCO", city: "Concepción", countryId: "chile", leagueId: "liga-chilena", primary: "#a675ff", secondary: "#f5f5f5", reputation: 1, strength: 56 },
@@ -756,14 +755,14 @@ const COLOMBIA_CLUBS: Club[] = [
   { id: "deportivo-pasto", name: "Asociación Deportivo Pasto", shortName: "Deportivo Pasto", abbr: "PAS", city: "Pasto", countryId: "colombia", leagueId: "liga-colombiana", primary: "#d71920", secondary: "#274b9f", reputation: 1, strength: 59 },
   { id: "alianza-valledupar", name: "Alianza Fútbol Club", shortName: "Alianza FC", abbr: "ALI", city: "Valledupar", countryId: "colombia", leagueId: "liga-colombiana", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   { id: "atletico-bucaramanga", name: "Club Atlético Bucaramanga", shortName: "Bucaramanga", abbr: "BUC", city: "Bucaramanga", countryId: "colombia", leagueId: "liga-colombiana", primary: "#f2b705", secondary: "#08783e", reputation: 2, strength: 66 },
-  { id: "boyaca-chico", name: "Boyacá Chicó Fútbol Club", shortName: "Boyacá Chicó", abbr: "CHI", city: "Tunja", countryId: "colombia", leagueId: "liga-colombiana", primary: "#111111", secondary: "#f2b705", reputation: 1, strength: 56 },
+  { id: "real-cartagena", name: "Real Cartagena Fútbol Club", shortName: "Real Cartagena", abbr: "CAR", city: "Cartagena", countryId: "colombia", leagueId: "liga-colombiana", primary: "#ffce00", secondary: "#0b8b45", reputation: 1, strength: 60, academy: 2 },
   { id: "cucuta-deportivo", name: "Cúcuta Deportivo Fútbol Club", shortName: "Cúcuta Deportivo", abbr: "CUC", city: "Cúcuta", countryId: "colombia", leagueId: "liga-colombiana", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 59 },
   { id: "fortaleza-ceif", name: "Fortaleza CEIF", shortName: "Fortaleza CEIF", abbr: "FOR", city: "Bogotá", countryId: "colombia", leagueId: "liga-colombiana", primary: "#274b9f", secondary: "#d71920", reputation: 1, strength: 61 },
-  { id: "jaguares-cordoba", name: "Jaguares de Córdoba Fútbol Club", shortName: "Jaguares", abbr: "JAG", city: "Montería", countryId: "colombia", leagueId: "liga-colombiana", primary: "#4a9fd6", secondary: "#08783e", reputation: 1, strength: 56 },
+  { id: "deportivo-pereira", name: "Deportivo Pereira", shortName: "Deportivo Pereira", abbr: "PER", city: "Pereira", countryId: "colombia", leagueId: "liga-colombiana", primary: "#ffc900", secondary: "#d31b28", reputation: 1, strength: 65, academy: 3 },
   { id: "la-equidad", name: "Internacional de Bogotá", shortName: "Internacional Bogotá", abbr: "IBO", city: "Bogotá", countryId: "colombia", leagueId: "liga-colombiana", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 59 },
   { id: "llaneros", name: "Llaneros Fútbol Club", shortName: "Llaneros", abbr: "LLA", city: "Villavicencio", countryId: "colombia", leagueId: "liga-colombiana", primary: "#f2b705", secondary: "#274b9f", reputation: 1, strength: 55 },
   { id: "aguilas-doradas", name: "Águilas Doradas", shortName: "Águilas Doradas", abbr: "AGD", city: "Rionegro", countryId: "colombia", leagueId: "liga-colombiana", primary: "#f2b705", secondary: "#111111", reputation: 1, strength: 61 },
-  { id: "union-magdalena", name: "Unión Magdalena", shortName: "Unión Magdalena", abbr: "UMA", city: "Santa Marta", countryId: "colombia", leagueId: "liga-colombiana", primary: "#274b9f", secondary: "#d71920", reputation: 1, strength: 55 },
+  { id: "deportes-quindio", name: "Deportes Quindío", shortName: "Deportes Quindío", abbr: "QUI", city: "Armenia", countryId: "colombia", leagueId: "liga-colombiana", primary: "#218346", secondary: "#ffffff", reputation: 1, strength: 60, academy: 2 },
 ];
 
 const PARAGUAY_CLUBS: Club[] = [
@@ -778,7 +777,7 @@ const PARAGUAY_CLUBS: Club[] = [
   { id: "general-caballero", name: "General Caballero de Juan León Mallorquín", shortName: "General Caballero", abbr: "GCM", city: "Juan León Mallorquín", countryId: "paraguai", leagueId: "liga-paraguaia", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 56 },
   { id: "ameliano", name: "Club Sportivo Ameliano", shortName: "Sportivo Ameliano", abbr: "AME", city: "Assunção", countryId: "paraguai", leagueId: "liga-paraguaia", primary: "#274b9f", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   { id: "deportivo-recoleta", name: "Deportivo Recoleta", shortName: "Recoleta", abbr: "REC", city: "Assunção", countryId: "paraguai", leagueId: "liga-paraguaia", primary: "#f2b705", secondary: "#08783e", reputation: 1, strength: 55 },
-  { id: "atletico-tembetary", name: "Club Atlético Tembetary", shortName: "Tembetary", abbr: "TEM", city: "Ypané", countryId: "paraguai", leagueId: "liga-paraguaia", primary: "#d71920", secondary: "#08783e", reputation: 1, strength: 54 },
+  { id: "deportivo-santani", name: "Deportivo Santaní", shortName: "Deportivo Santaní", abbr: "SAN", city: "San Estanislao", countryId: "paraguai", leagueId: "liga-paraguaia", primary: "#111111", secondary: "#ffffff", reputation: 1, strength: 56, academy: 2 },
 ];
 
 const ECUADOR_CLUBS: Club[] = [
@@ -787,7 +786,7 @@ const ECUADOR_CLUBS: Club[] = [
   { id: "ldu-quito", name: "Liga Deportiva Universitaria de Quito", shortName: "LDU Quito", abbr: "LDU", city: "Quito", countryId: "equador", leagueId: "liga-equatoriana", primary: "#f5f5f5", secondary: "#111111", reputation: 3, strength: 72 },
   { id: "independiente-valle", name: "Independiente del Valle", shortName: "Ind. del Valle", abbr: "IDV", city: "Sangolquí", countryId: "equador", leagueId: "liga-equatoriana", primary: "#111111", secondary: "#63e36b", reputation: 3, strength: 71 },
   { id: "aucas", name: "Sociedad Deportiva Aucas", shortName: "Aucas", abbr: "AUC", city: "Quito", countryId: "equador", leagueId: "liga-equatoriana", primary: "#f2b705", secondary: "#08783e", reputation: 1, strength: 60 },
-  { id: "el-nacional", name: "Club Deportivo El Nacional", shortName: "El Nacional", abbr: "ELN", city: "Quito", countryId: "equador", leagueId: "liga-equatoriana", primary: "#d71920", secondary: "#4a9fd6", reputation: 2, strength: 65 },
+  { id: "guayaquil-city", name: "Guayaquil City", shortName: "Guayaquil City", abbr: "GYE", city: "Guayaquil", countryId: "equador", leagueId: "liga-equatoriana", primary: "#77b4e0", secondary: "#ffffff", reputation: 1, strength: 61, academy: 2 },
   { id: "deportivo-cuenca", name: "Club Deportivo Cuenca", shortName: "Deportivo Cuenca", abbr: "CUE", city: "Cuenca", countryId: "equador", leagueId: "liga-equatoriana", primary: "#d71920", secondary: "#f2b705", reputation: 1, strength: 60 },
   { id: "mushuc-runa", name: "Mushuc Runa Sporting Club", shortName: "Mushuc Runa", abbr: "MUR", city: "Ambato", countryId: "equador", leagueId: "liga-equatoriana", primary: "#08783e", secondary: "#f5f5f5", reputation: 1, strength: 58 },
   { id: "orense", name: "Orense Sporting Club", shortName: "Orense", abbr: "ORE", city: "Machala", countryId: "equador", leagueId: "liga-equatoriana", primary: "#08783e", secondary: "#f2b705", reputation: 1, strength: 57 },
@@ -795,9 +794,9 @@ const ECUADOR_CLUBS: Club[] = [
   { id: "macara", name: "Club Social y Deportivo Macará", shortName: "Macará", abbr: "MAC", city: "Ambato", countryId: "equador", leagueId: "liga-equatoriana", primary: "#4a9fd6", secondary: "#f5f5f5", reputation: 1, strength: 57 },
   { id: "tecnico-universitario", name: "Club Técnico Universitario", shortName: "Técnico Universitario", abbr: "TEC", city: "Ambato", countryId: "equador", leagueId: "liga-equatoriana", primary: "#d71920", secondary: "#f5f5f5", reputation: 1, strength: 56 },
   { id: "libertad-loja", name: "Libertad Fútbol Club", shortName: "Libertad Loja", abbr: "LFC", city: "Loja", countryId: "equador", leagueId: "liga-equatoriana", primary: "#ff7a1a", secondary: "#111111", reputation: 1, strength: 55 },
-  { id: "delfin", name: "Delfín Sporting Club", shortName: "Delfín", abbr: "DEL", city: "Manta", countryId: "equador", leagueId: "liga-equatoriana", primary: "#4a9fd6", secondary: "#f2b705", reputation: 1, strength: 59 },
-  { id: "manta-fc", name: "Manta Fútbol Club", shortName: "Manta FC", abbr: "MAN", city: "Manta", countryId: "equador", leagueId: "liga-equatoriana", primary: "#4a9fd6", secondary: "#111111", reputation: 1, strength: 55 },
-  { id: "vinotinto-ecuador", name: "Vinotinto Ecuador Fútbol Club", shortName: "Vinotinto Ecuador", abbr: "VIN", city: "Quito", countryId: "equador", leagueId: "liga-equatoriana", primary: "#7a1538", secondary: "#4a9fd6", reputation: 1, strength: 54 },
+  { id: "leones-norte", name: "Leones del Norte", shortName: "Leones del Norte", abbr: "LDN", city: "Atuntaqui", countryId: "equador", leagueId: "liga-equatoriana", primary: "#a3121c", secondary: "#111111", reputation: 1, strength: 60, academy: 2 },
+  { id: "atletico-rojiblanco", name: "Atlético Rojiblanco", shortName: "Atlético Rojiblanco", abbr: "ARO", city: "Guayaquil", countryId: "equador", leagueId: "liga-equatoriana", primary: "#db1520", secondary: "#ffffff", reputation: 1, strength: 60, academy: 2 },
+  { id: "9-de-octubre", name: "9 de Octubre", shortName: "9 de Octubre", abbr: "OCT", city: "Guayaquil", countryId: "equador", leagueId: "liga-equatoriana", primary: "#0c0c0c", secondary: "#7ecee8", reputation: 1, strength: 58, academy: 2 },
 ];
 
 const PERU_CLUBS: Club[] = [
@@ -816,9 +815,10 @@ const PERU_CLUBS: Club[] = [
   { id: "comerciantes-unidos", name: "Club Social Deportivo y Cultural Comerciantes Unidos", shortName: "Comerciantes Unidos", abbr: "COM", city: "Cutervo", countryId: "peru", leagueId: "liga-peruana", primary: "#a675ff", secondary: "#f2b705", reputation: 1, strength: 55 },
   { id: "juan-pablo-ii", name: "Asociación Deportiva Cultural Juan Pablo II", shortName: "Juan Pablo II", abbr: "JPI", city: "Chongoyape", countryId: "peru", leagueId: "liga-peruana", primary: "#f2b705", secondary: "#4a9fd6", reputation: 1, strength: 54 },
   { id: "los-chankas", name: "Club Deportivo Los Chankas", shortName: "Los Chankas", abbr: "CHA", city: "Andahuaylas", countryId: "peru", leagueId: "liga-peruana", primary: "#a675ff", secondary: "#f5f5f5", reputation: 1, strength: 56 },
-  { id: "utc-cajamarca", name: "Universidad Técnica de Cajamarca", shortName: "UTC", abbr: "UTC", city: "Cajamarca", countryId: "peru", leagueId: "liga-peruana", primary: "#d71920", secondary: "#f2b705", reputation: 1, strength: 56 },
-  { id: "ayacucho-fc", name: "Ayacucho Fútbol Club", shortName: "Ayacucho FC", abbr: "AYA", city: "Ayacucho", countryId: "peru", leagueId: "liga-peruana", primary: "#ff7a1a", secondary: "#f5f5f5", reputation: 1, strength: 55 },
-  { id: "alianza-universidad", name: "Club Social Deportivo Alianza Universidad", shortName: "Alianza Universidad", abbr: "AUH", city: "Huánuco", countryId: "peru", leagueId: "liga-peruana", primary: "#274b9f", secondary: "#d71920", reputation: 1, strength: 54 },
+  { id: "deportivo-moquegua", name: "Deportivo Moquegua", shortName: "Deportivo Moquegua", abbr: "MOQ", city: "Moquegua", countryId: "peru", leagueId: "liga-peruana", primary: "#0f0f0f", secondary: "#d7ae39", reputation: 1, strength: 60, academy: 2 },
+  { id: "carlos-mannucci", name: "Carlos A. Mannucci", shortName: "Carlos A. Mannucci", abbr: "MAN", city: "Trujillo", countryId: "peru", leagueId: "liga-peruana", primary: "#1a4289", secondary: "#e12835", reputation: 1, strength: 59, academy: 2 },
+  { id: "san-martin-peru", name: "Universidad San Martín", shortName: "Universidad San Martín", abbr: "USM", city: "Lima", countryId: "peru", leagueId: "liga-peruana", primary: "#ffffff", secondary: "#17375e", reputation: 1, strength: 60, academy: 2 },
+  { id: "deportivo-binacional", name: "Deportivo Binacional", shortName: "Binacional", abbr: "BIN", city: "Juliaca", countryId: "peru", leagueId: "liga-peruana", primary: "#42a5e6", secondary: "#ffffff", reputation: 1, strength: 58, academy: 2 },
 ];
 
 // Liga MX: elegível à Copa de Campeões Concacaf conforme campanha nacional.
@@ -838,7 +838,7 @@ const MEXICO_CLUBS: Club[] = [
   { id: "atlas", name: "Atlas Fútbol Club", shortName: "Atlas", abbr: "ATL", city: "Guadalajara", countryId: "mexico", leagueId: "liga-mx", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 66 },
   { id: "atletico-san-luis", name: "Club Atlético de San Luis", shortName: "Atlético San Luis", abbr: "ASL", city: "San Luis Potosí", countryId: "mexico", leagueId: "liga-mx", primary: "#d71920", secondary: "#274b9f", reputation: 1, strength: 63 },
   { id: "fc-juarez", name: "Fútbol Club Juárez", shortName: "FC Juárez", abbr: "JUA", city: "Ciudad Juárez", countryId: "mexico", leagueId: "liga-mx", primary: "#08783e", secondary: "#111111", reputation: 1, strength: 61 },
-  { id: "mazatlan", name: "Mazatlán Fútbol Club", shortName: "Mazatlán FC", abbr: "MAZ", city: "Mazatlán", countryId: "mexico", leagueId: "liga-mx", primary: "#a675ff", secondary: "#111111", reputation: 1, strength: 59 },
+  { id: "atlante", name: "Atlante", shortName: "Atlante", abbr: "ATL", city: "Cidade do México", countryId: "mexico", leagueId: "liga-mx", primary: "#811c3e", secondary: "#072c63", reputation: 2, strength: 66, academy: 3 },
   { id: "necaxa", name: "Club Necaxa", shortName: "Necaxa", abbr: "NEC", city: "Aguascalientes", countryId: "mexico", leagueId: "liga-mx", primary: "#d71920", secondary: "#f5f5f5", reputation: 2, strength: 64 },
   { id: "tijuana", name: "Club Tijuana Xoloitzcuintles", shortName: "Tijuana", abbr: "TIJ", city: "Tijuana", countryId: "mexico", leagueId: "liga-mx", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 62 },
 ];
@@ -892,11 +892,11 @@ const SAUDI_CLUBS: Club[] = [
   { id: "al-khaleej", name: "Al-Khaleej Football Club", shortName: "Al-Khaleej", abbr: "KHA", city: "Saihat", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#009f4d", secondary: "#ffffff", reputation: 2, strength: 69, academy: 2 },
   { id: "al-fayha", name: "Al-Fayha Football Club", shortName: "Al-Fayha", abbr: "FAY", city: "Al-Majma'ah", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#0f5eb0", secondary: "#ffffff", reputation: 2, strength: 69, academy: 2 },
   { id: "al-riyadh", name: "Al-Riyadh Saudi Club", shortName: "Al-Riyadh", abbr: "RIY", city: "Riade", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#ffffff", secondary: "#1a3d8f", reputation: 2, strength: 68, academy: 2 },
-  { id: "al-wehda", name: "Al-Wehda Football Club", shortName: "Al-Wehda", abbr: "WEH", city: "Meca", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#d81e2e", secondary: "#ffffff", reputation: 2, strength: 67, academy: 2 },
-  { id: "damac", name: "Damac Football Club", shortName: "Damac", abbr: "DAM", city: "Khamis Mushait", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#0a6b3c", secondary: "#ffffff", reputation: 2, strength: 67, academy: 2 },
-  { id: "al-okhdood", name: "Al-Okhdood Club", shortName: "Al-Okhdood", abbr: "OKH", city: "Najran", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#7a1f2b", secondary: "#ffffff", reputation: 1, strength: 64, academy: 2 },
+  { id: "abha", name: "Abha", shortName: "Abha", abbr: "ABH", city: "Abha", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#7cbde5", secondary: "#ffffff", reputation: 1, strength: 65, academy: 3 },
+  { id: "al-diriyah", name: "Al-Diriyah", shortName: "Al-Diriyah", abbr: "DIR", city: "Diriyah", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#832c28", secondary: "#ed9235", reputation: 2, strength: 67, academy: 3 },
+  { id: "al-faisaly-ksa", name: "Al-Faisaly", shortName: "Al-Faisaly", abbr: "FAI", city: "Harmah", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#8c2545", secondary: "#ffffff", reputation: 1, strength: 65, academy: 3 },
   { id: "al-kholood", name: "Al-Kholood Club", shortName: "Al-Kholood", abbr: "KHO", city: "Ar Rass", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#1c8a5a", secondary: "#ffffff", reputation: 1, strength: 63, academy: 1 },
-  { id: "al-najma", name: "Al-Najma Club", shortName: "Al-Najma", abbr: "NAJ", city: "Unaizah", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#0f4d92", secondary: "#ffffff", reputation: 1, strength: 62, academy: 1 },
+  { id: "neom", name: "NEOM SC", shortName: "NEOM SC", abbr: "NEO", city: "Tabuk", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#113652", secondary: "#e9be6d", reputation: 3, strength: 74, academy: 3 },
   { id: "al-hazem", name: "Al-Hazem Club", shortName: "Al-Hazem", abbr: "HAZ", city: "Ar Rass", countryId: "arabia-saudita", leagueId: "saudi-pro-league", primary: "#b31b25", secondary: "#ffffff", reputation: 1, strength: 61, academy: 1 },
 ];
 
@@ -925,14 +925,16 @@ const JAPAN_CLUBS: Club[] = [
   { id: "shimizu-s-pulse", name: "Shimizu S-Pulse", shortName: "Shimizu", abbr: "SHI", city: "Shizuoka", countryId: "japao", leagueId: "j1-league", primary: "#f5820b", secondary: "#111111", reputation: 2, strength: 68, academy: 3 },
 ];
 
-// K League 1: doze clubes, calendário curto e disputa apertada no topo.
+// K League 1: 14 clubes, calendário curto e disputa apertada no topo.
 const KOREA_CLUBS: Club[] = [
   { id: "ulsan-hd", name: "Ulsan Hyundai Development", shortName: "Ulsan HD", abbr: "ULS", city: "Ulsan", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#0033a0", secondary: "#f5c400", reputation: 4, strength: 77, academy: 4 },
   { id: "jeonbuk-motors", name: "Jeonbuk Hyundai Motors", shortName: "Jeonbuk", abbr: "JEO", city: "Jeonju", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#00693e", secondary: "#ffffff", reputation: 4, strength: 76, academy: 4 },
   { id: "pohang-steelers", name: "Pohang Steelers", shortName: "Pohang", abbr: "POH", city: "Pohang", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#a2231d", secondary: "#111111", reputation: 3, strength: 74, academy: 4 },
   { id: "fc-seoul", name: "Football Club Seoul", shortName: "FC Seoul", abbr: "SEO", city: "Seul", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#d7141a", secondary: "#111111", reputation: 3, strength: 73, academy: 4 },
   { id: "gangwon-fc", name: "Gangwon Football Club", shortName: "Gangwon", abbr: "GAN", city: "Chuncheon", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#f5820b", secondary: "#111111", reputation: 3, strength: 72, academy: 3 },
-  { id: "gimcheon-sangmu", name: "Gimcheon Sangmu FC", shortName: "Gimcheon", abbr: "GIM", city: "Gimcheon", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#d7141a", secondary: "#ffffff", reputation: 2, strength: 71, academy: 2 },
+  { id: "bucheon", name: "Bucheon FC 1995", shortName: "Bucheon FC 1995", abbr: "BUC", city: "Bucheon", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#cf1928", secondary: "#111111", reputation: 1, strength: 65, academy: 3 },
+  { id: "incheon-united", name: "Incheon United", shortName: "Incheon United", abbr: "INC", city: "Incheon", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#006cb5", secondary: "#111111", reputation: 2, strength: 69, academy: 3 },
+  { id: "suwon-bluewings", name: "Suwon Samsung Bluewings", shortName: "Suwon Samsung Bluewings", abbr: "SSB", city: "Suwon", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#144993", secondary: "#de1726", reputation: 2, strength: 69, academy: 3 },
   { id: "gwangju-fc", name: "Gwangju Football Club", shortName: "Gwangju", abbr: "GWA", city: "Gwangju", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#f5c400", secondary: "#111111", reputation: 2, strength: 70, academy: 3 },
   { id: "daejeon-hana", name: "Daejeon Hana Citizen", shortName: "Daejeon", abbr: "DAE", city: "Daejeon", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#6b2c91", secondary: "#ffffff", reputation: 2, strength: 70, academy: 3 },
   { id: "suwon-fc", name: "Suwon Football Club", shortName: "Suwon FC", abbr: "SUW", city: "Suwon", countryId: "coreia-do-sul", leagueId: "k-league", primary: "#0072bc", secondary: "#ffffff", reputation: 2, strength: 69, academy: 3 },
@@ -950,34 +952,33 @@ const CHINA_CLUBS: Club[] = [
   { id: "chengdu-rongcheng", name: "Chengdu Rongcheng Football Club", shortName: "Chengdu", abbr: "CHE", city: "Chengdu", countryId: "china", leagueId: "csl", primary: "#f5c400", secondary: "#111111", reputation: 2, strength: 72, academy: 2 },
   { id: "zhejiang-fc", name: "Zhejiang Professional Football Club", shortName: "Zhejiang", abbr: "ZHE", city: "Hangzhou", countryId: "china", leagueId: "csl", primary: "#0072bc", secondary: "#ffffff", reputation: 2, strength: 70, academy: 3 },
   { id: "tianjin-tiger", name: "Tianjin Jinmen Tiger", shortName: "Tianjin", abbr: "TIA", city: "Tianjin", countryId: "china", leagueId: "csl", primary: "#0f4d92", secondary: "#ffffff", reputation: 2, strength: 68, academy: 2 },
-  { id: "wuhan-three-towns", name: "Wuhan Three Towns Football Club", shortName: "Wuhan", abbr: "WUH", city: "Wuhan", countryId: "china", leagueId: "csl", primary: "#d7141a", secondary: "#f5c400", reputation: 2, strength: 68, academy: 2 },
+  { id: "chongqing-tonglianglong", name: "Chongqing Tonglianglong", shortName: "Chongqing Tonglianglong", abbr: "CQT", city: "Chongqing", countryId: "china", leagueId: "csl", primary: "#d71920", secondary: "#ffdb15", reputation: 2, strength: 66, academy: 3 },
   { id: "henan-fc", name: "Henan Football Club", shortName: "Henan", abbr: "HEN", city: "Zhengzhou", countryId: "china", leagueId: "csl", primary: "#d7141a", secondary: "#ffffff", reputation: 2, strength: 66, academy: 2 },
-  { id: "qingdao-hainiu", name: "Qingdao Hainiu Football Club", shortName: "Qingdao Hainiu", abbr: "QIH", city: "Qingdao", countryId: "china", leagueId: "csl", primary: "#0072bc", secondary: "#111111", reputation: 2, strength: 66, academy: 2 },
-  { id: "meizhou-hakka", name: "Meizhou Hakka Football Club", shortName: "Meizhou", abbr: "MEI", city: "Meizhou", countryId: "china", leagueId: "csl", primary: "#00693e", secondary: "#f5c400", reputation: 1, strength: 65, academy: 2 },
-  { id: "changchun-yatai", name: "Changchun Yatai Football Club", shortName: "Changchun", abbr: "CHA", city: "Changchun", countryId: "china", leagueId: "csl", primary: "#d7141a", secondary: "#ffffff", reputation: 1, strength: 65, academy: 2 },
+  { id: "liaoning-tieren", name: "Liaoning Tieren", shortName: "Liaoning Tieren", abbr: "LNT", city: "Shenyang", countryId: "china", leagueId: "csl", primary: "#c51e22", secondary: "#ffffff", reputation: 1, strength: 65, academy: 3 },
+  { id: "guangdong", name: "Guangdong GZ-Power", shortName: "Guangdong GZ-Power", abbr: "GZP", city: "Guangzhou", countryId: "china", leagueId: "csl", primary: "#ffde01", secondary: "#111111", reputation: 1, strength: 64, academy: 3 },
+  { id: "nantong", name: "Nantong Zhiyun", shortName: "Nantong Zhiyun", abbr: "NTZ", city: "Nantong", countryId: "china", leagueId: "csl", primary: "#155cca", secondary: "#ffffff", reputation: 1, strength: 63, academy: 3 },
   { id: "dalian-yingbo", name: "Dalian Yingbo Football Club", shortName: "Dalian", abbr: "DAL", city: "Dalian", countryId: "china", leagueId: "csl", primary: "#0033a0", secondary: "#ffffff", reputation: 1, strength: 64, academy: 3 },
   { id: "shenzhen-peng-city", name: "Shenzhen Peng City Football Club", shortName: "Peng City", abbr: "SZP", city: "Shenzhen", countryId: "china", leagueId: "csl", primary: "#0f4d92", secondary: "#f5820b", reputation: 1, strength: 64, academy: 2 },
   { id: "yunnan-yukun", name: "Yunnan Yukun Football Club", shortName: "Yunnan", abbr: "YUN", city: "Kunming", countryId: "china", leagueId: "csl", primary: "#d7141a", secondary: "#f5c400", reputation: 1, strength: 63, academy: 2 },
   { id: "qingdao-west-coast", name: "Qingdao West Coast Football Club", shortName: "Qingdao WC", abbr: "QWC", city: "Qingdao", countryId: "china", leagueId: "csl", primary: "#f5820b", secondary: "#111111", reputation: 1, strength: 63, academy: 2 },
 ];
 
-// Brasileirão Série B. Reputação limitada a 3 de propósito: clube de segunda
-// divisão não deve começar a carreira com vaga de Libertadores na mão.
+// Mantemos a ordem dos clubes brasileiros existentes para preservar os sorteios por seed.
 const BRAZIL_B_CLUBS: Club[] = [
   { id: "sport", name: "Sport Club do Recife", shortName: "Sport", abbr: "SPT", city: "Recife", state: "PE", countryId: "brasil", leagueId: "brasileirao-b", primary: "#d71920", secondary: "#111111", reputation: 3, strength: 71, academy: 4 },
   { id: "ceara", name: "Ceará Sporting Club", shortName: "Ceará", abbr: "CEA", city: "Fortaleza", state: "CE", countryId: "brasil", leagueId: "brasileirao-b", primary: "#111111", secondary: "#f5f5f5", reputation: 3, strength: 71, academy: 3 },
   { id: "goias", name: "Goiás Esporte Clube", shortName: "Goiás", abbr: "GOI", city: "Goiânia", state: "GO", countryId: "brasil", leagueId: "brasileirao-b", primary: "#00703c", secondary: "#ffffff", reputation: 3, strength: 70, academy: 4 },
   { id: "atletico-go", name: "Atlético Clube Goianiense", shortName: "Atlético-GO", abbr: "ACG", city: "Goiânia", state: "GO", countryId: "brasil", leagueId: "brasileirao-b", primary: "#d71920", secondary: "#111111", reputation: 3, strength: 70, academy: 3 },
   { id: "cuiaba", name: "Cuiabá Esporte Clube", shortName: "Cuiabá", abbr: "CUI", city: "Cuiabá", state: "MT", countryId: "brasil", leagueId: "brasileirao-b", primary: "#00703c", secondary: "#f5c400", reputation: 2, strength: 69, academy: 2 },
-  { id: "america-mg", name: "América Futebol Clube", shortName: "América-MG", abbr: "AME", city: "Belo Horizonte", state: "MG", countryId: "brasil", leagueId: "brasileirao-b", primary: "#00703c", secondary: "#f5f5f5", reputation: 3, strength: 68, academy: 4 },
+  { id: "america-mg", name: "América Futebol Clube", shortName: "América-MG", abbr: "AME", city: "Belo Horizonte", state: "MG", countryId: "brasil", leagueId: "brasileirao-c", primary: "#00703c", secondary: "#f5f5f5", reputation: 3, strength: 68, academy: 4 },
   { id: "criciuma", name: "Criciúma Esporte Clube", shortName: "Criciúma", abbr: "CRI", city: "Criciúma", state: "SC", countryId: "brasil", leagueId: "brasileirao-b", primary: "#f5c400", secondary: "#111111", reputation: 2, strength: 68, academy: 3 },
-  { id: "juventude", name: "Esporte Clube Juventude", shortName: "Juventude", abbr: "JUV", city: "Caxias do Sul", state: "RS", countryId: "brasil", leagueId: "brasileirao-b", primary: "#00703c", secondary: "#f5f5f5", reputation: 2, strength: 68, academy: 3 },
-  { id: "novorizontino", name: "Grêmio Novorizontino", shortName: "Novorizontino", abbr: "NOV", city: "Novo Horizonte", state: "SP", countryId: "brasil", leagueId: "brasileirao-b", primary: "#f5c400", secondary: "#111111", reputation: 2, strength: 68, academy: 2 },
-  { id: "avai", name: "Avaí Futebol Clube", shortName: "Avaí", abbr: "AVA", city: "Florianópolis", state: "SC", countryId: "brasil", leagueId: "brasileirao-b", primary: "#0057a8", secondary: "#f5f5f5", reputation: 2, strength: 67, academy: 3 },
-  { id: "ponte-preta", name: "Associação Atlética Ponte Preta", shortName: "Ponte Preta", abbr: "PON", city: "Campinas", state: "SP", countryId: "brasil", leagueId: "brasileirao-b", primary: "#111111", secondary: "#f5f5f5", reputation: 2, strength: 66, academy: 4 },
+  { id: "juventude", name: "Esporte Clube Juventude", shortName: "Juventude", abbr: "JUV", city: "Caxias do Sul", state: "RS", countryId: "brasil", leagueId: "brasileirao", primary: "#00703c", secondary: "#f5f5f5", reputation: 2, strength: 68, academy: 3 },
+  { id: "novorizontino", name: "Grêmio Novorizontino", shortName: "Novorizontino", abbr: "NOV", city: "Novo Horizonte", state: "SP", countryId: "brasil", leagueId: "brasileirao", primary: "#f5c400", secondary: "#111111", reputation: 2, strength: 68, academy: 2 },
+  { id: "avai", name: "Avaí Futebol Clube", shortName: "Avaí", abbr: "AVA", city: "Florianópolis", state: "SC", countryId: "brasil", leagueId: "brasileirao-c", primary: "#0057a8", secondary: "#f5f5f5", reputation: 2, strength: 67, academy: 3 },
+  { id: "ponte-preta", name: "Associação Atlética Ponte Preta", shortName: "Ponte Preta", abbr: "PON", city: "Campinas", state: "SP", countryId: "brasil", leagueId: "brasileirao-c", primary: "#111111", secondary: "#f5f5f5", reputation: 2, strength: 66, academy: 4 },
   { id: "crb", name: "Clube de Regatas Brasil", shortName: "CRB", abbr: "CRB", city: "Maceió", state: "AL", countryId: "brasil", leagueId: "brasileirao-b", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 66, academy: 2 },
   { id: "paysandu", name: "Paysandu Sport Club", shortName: "Paysandu", abbr: "PAY", city: "Belém", state: "PA", countryId: "brasil", leagueId: "brasileirao-c", primary: "#0057a8", secondary: "#f5f5f5", reputation: 2, strength: 65, academy: 2 },
-  { id: "vila-nova", name: "Vila Nova Futebol Clube", shortName: "Vila Nova", abbr: "VIL", city: "Goiânia", state: "GO", countryId: "brasil", leagueId: "brasileirao-b", primary: "#d71920", secondary: "#f5f5f5", reputation: 2, strength: 65, academy: 2 },
+  { id: "vila-nova", name: "Vila Nova Futebol Clube", shortName: "Vila Nova", abbr: "VIL", city: "Goiânia", state: "GO", countryId: "brasil", leagueId: "brasileirao", primary: "#d71920", secondary: "#f5f5f5", reputation: 2, strength: 65, academy: 2 },
   { id: "botafogo-sp", name: "Botafogo Futebol Clube", shortName: "Botafogo-SP", abbr: "BSP", city: "Ribeirão Preto", state: "SP", countryId: "brasil", leagueId: "brasileirao-b", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 65, academy: 2 },
   { id: "guarani", name: "Guarani Futebol Clube", shortName: "Guarani", abbr: "GUA", city: "Campinas", state: "SP", countryId: "brasil", leagueId: "brasileirao-c", primary: "#00703c", secondary: "#f5f5f5", reputation: 2, strength: 64, academy: 3 },
   { id: "nautico", name: "Clube Náutico Capibaribe", shortName: "Náutico", abbr: "NAU", city: "Recife", state: "PE", countryId: "brasil", leagueId: "brasileirao-b", primary: "#d71920", secondary: "#f5f5f5", reputation: 2, strength: 64, academy: 3 },
@@ -1015,7 +1016,7 @@ const ENGLAND_B_CLUBS: Club[] = [
   { id: "luton", name: "Luton Town Football Club", shortName: "Luton", abbr: "LUT", city: "Luton", countryId: "inglaterra", leagueId: "league-one", primary: "#f78f1e", secondary: "#002d5b", reputation: 1, strength: 63, academy: 3 },
 ];
 
-// Egyptian Premier League 2025/26. Al Ahly, Zamalek e Pyramids formam o pote
+// Egyptian Premier League 2026/27. Al Ahly, Zamalek e Pyramids formam o pote
 // continental; a cauda longa deixa a carreira africana ter degraus de verdade.
 const EGYPT_CLUBS: Club[] = [
   { id: "al-ahly-cairo", name: "Al Ahly Sporting Club", shortName: "Al Ahly", abbr: "AHL", city: "Cairo", countryId: "egito", leagueId: "egypt-premier", primary: "#d71920", secondary: "#ffffff", reputation: 5, strength: 81, academy: 5 },
@@ -1026,22 +1027,21 @@ const EGYPT_CLUBS: Club[] = [
   { id: "national-bank-egypt", name: "National Bank of Egypt Sporting Club", shortName: "National Bank", abbr: "NBE", city: "Cairo", countryId: "egito", leagueId: "egypt-premier", primary: "#ef7d00", secondary: "#111111", reputation: 2, strength: 69, academy: 2 },
   { id: "modern-sport", name: "Modern Sport Football Club", shortName: "Modern Sport", abbr: "MOD", city: "Cairo", countryId: "egito", leagueId: "egypt-premier", primary: "#d71920", secondary: "#274b9f", reputation: 2, strength: 68, academy: 3 },
   { id: "zed-fc", name: "ZED Football Club", shortName: "ZED FC", abbr: "ZED", city: "Giza", countryId: "egito", leagueId: "egypt-premier", primary: "#ff7a1a", secondary: "#111111", reputation: 2, strength: 68, academy: 4 },
-  { id: "enppi", name: "Engineering for the Petroleum and Process Industries Sporting Club", shortName: "ENPPI", abbr: "ENP", city: "Cairo", countryId: "egito", leagueId: "egypt-premier", primary: "#0072bc", secondary: "#f2b705", reputation: 2, strength: 67, academy: 4 },
-  { id: "pharco", name: "Pharco Football Club", shortName: "Pharco", abbr: "PHA", city: "Alexandria", countryId: "egito", leagueId: "egypt-premier", primary: "#f58220", secondary: "#111111", reputation: 2, strength: 66, academy: 2 },
+  { id: "enppi", name: "El Sharkia ENPPI", shortName: "El Sharkia ENPPI", abbr: "ENP", city: "Cairo", countryId: "egito", leagueId: "egypt-premier", primary: "#0072bc", secondary: "#f2b705", reputation: 2, strength: 67, academy: 4 },
+  { id: "abu-qir", name: "Abu Qir Semad", shortName: "Abu Qir Semad", abbr: "AQS", city: "Alexandria", countryId: "egito", leagueId: "egypt-premier", primary: "#e3c127", secondary: "#13438b", reputation: 1, strength: 62, academy: 3 },
   { id: "smouha", name: "Smouha Sporting Club", shortName: "Smouha", abbr: "SMO", city: "Alexandria", countryId: "egito", leagueId: "egypt-premier", primary: "#0072bc", secondary: "#ffffff", reputation: 2, strength: 66, academy: 3 },
-  { id: "petrojet", name: "Petrojet Sporting Club", shortName: "Petrojet", abbr: "PET", city: "Suez", countryId: "egito", leagueId: "egypt-premier", primary: "#d71920", secondary: "#274b9f", reputation: 2, strength: 65, academy: 2 },
+  { id: "petrojet", name: "Montakhab El Suez Petrojet", shortName: "Petrojet", abbr: "PET", city: "Suez", countryId: "egito", leagueId: "egypt-premier", primary: "#d71920", secondary: "#274b9f", reputation: 2, strength: 65, academy: 2 },
   { id: "al-ittihad-alexandria", name: "Al Ittihad Alexandria Club", shortName: "Al Ittihad", abbr: "ITA", city: "Alexandria", countryId: "egito", leagueId: "egypt-premier", primary: "#08783e", secondary: "#ffffff", reputation: 3, strength: 65, academy: 3 },
   { id: "el-gouna", name: "El Gouna Football Club", shortName: "El Gouna", abbr: "GOU", city: "El Gouna", countryId: "egito", leagueId: "egypt-premier", primary: "#f58220", secondary: "#ffffff", reputation: 2, strength: 64, academy: 2 },
   { id: "ghazl-el-mahalla", name: "Ghazl El Mahalla Sporting Club", shortName: "Ghazl El Mahalla", abbr: "GHA", city: "El Mahalla El Kubra", countryId: "egito", leagueId: "egypt-premier", primary: "#4a9fd6", secondary: "#ffffff", reputation: 2, strength: 64, academy: 3 },
-  { id: "ismaily", name: "Ismaily Sporting Club", shortName: "Ismaily", abbr: "ISM", city: "Ismailia", countryId: "egito", leagueId: "egypt-premier", primary: "#f2b705", secondary: "#274b9f", reputation: 3, strength: 64, academy: 4 },
+  { id: "asyut-petroleum", name: "Asyut Petroleum", shortName: "Asyut Petroleum", abbr: "ASY", city: "Assiut", countryId: "egito", leagueId: "egypt-premier", primary: "#0c73c0", secondary: "#df392f", reputation: 1, strength: 61, academy: 2 },
   { id: "talaea-el-gaish", name: "Tala'ea El Gaish Sporting Club", shortName: "Tala'ea El Gaish", abbr: "TEG", city: "Cairo", countryId: "egito", leagueId: "egypt-premier", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 63, academy: 2 },
-  { id: "haras-el-hodood", name: "Haras El Hodood Sporting Club", shortName: "Haras El Hodood", abbr: "HAR", city: "Alexandria", countryId: "egito", leagueId: "egypt-premier", primary: "#111111", secondary: "#d71920", reputation: 1, strength: 62, academy: 2 },
+  { id: "el-qanah", name: "El Qanah", shortName: "El Qanah", abbr: "QAN", city: "Ismaília", countryId: "egito", leagueId: "egypt-premier", primary: "#122a53", secondary: "#d7e9ff", reputation: 1, strength: 62, academy: 3 },
   { id: "al-mokawloon", name: "Al Mokawloon Al Arab Sporting Club", shortName: "Al Mokawloon", abbr: "MOK", city: "Cairo", countryId: "egito", leagueId: "egypt-premier", primary: "#f2b705", secondary: "#111111", reputation: 3, strength: 62, academy: 5 },
   { id: "wadi-degla", name: "Wadi Degla Sporting Club", shortName: "Wadi Degla", abbr: "WAD", city: "Cairo", countryId: "egito", leagueId: "egypt-premier", primary: "#f2b705", secondary: "#111111", reputation: 2, strength: 61, academy: 4 },
-  { id: "kahrabaa-ismailia", name: "Kahrabaa Ismailia Sporting Club", shortName: "Kahrabaa Ismailia", abbr: "KIS", city: "Ismailia", countryId: "egito", leagueId: "egypt-premier", primary: "#f2b705", secondary: "#08783e", reputation: 1, strength: 59, academy: 2 },
 ];
 
-// Betway Premiership 2025/26.
+// Betway Premiership 2026/27.
 const SOUTH_AFRICA_CLUBS: Club[] = [
   { id: "mamelodi-sundowns", name: "Mamelodi Sundowns Football Club", shortName: "Mamelodi Sundowns", abbr: "SUN", city: "Pretoria", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#f2b705", secondary: "#274b9f", reputation: 5, strength: 78, academy: 5 },
   { id: "orlando-pirates", name: "Orlando Pirates Football Club", shortName: "Orlando Pirates", abbr: "ORL", city: "Johannesburg", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#111111", secondary: "#ffffff", reputation: 5, strength: 77, academy: 5 },
@@ -1057,11 +1057,11 @@ const SOUTH_AFRICA_CLUBS: Club[] = [
   { id: "marumo-gallants", name: "Marumo Gallants Football Club", shortName: "Marumo Gallants", abbr: "MAR", city: "Bloemfontein", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#08783e", secondary: "#f2b705", reputation: 2, strength: 64, academy: 2 },
   { id: "durban-city", name: "Durban City Football Club", shortName: "Durban City", abbr: "DUR", city: "Durban", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 64, academy: 3 },
   { id: "siwelele", name: "Siwelele Football Club", shortName: "Siwelele", abbr: "SIW", city: "Bloemfontein", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#08783e", secondary: "#ffffff", reputation: 2, strength: 63, academy: 3 },
-  { id: "magesi", name: "Magesi Football Club", shortName: "Magesi", abbr: "MAG", city: "Polokwane", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#274b9f", secondary: "#f2b705", reputation: 1, strength: 62, academy: 2 },
-  { id: "orbit-college", name: "Orbit College Football Club", shortName: "Orbit College", abbr: "ORB", city: "Rustenburg", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#7a1f2b", secondary: "#f2b705", reputation: 1, strength: 60, academy: 3 },
+  { id: "kruger-united", name: "Kruger United FC", shortName: "Kruger United", abbr: "KRU", city: "Bushbuckridge", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#133e83", secondary: "#ffffff", reputation: 1, strength: 62, academy: 3 },
+  { id: "milford", name: "Milford FC", shortName: "Milford FC", abbr: "MIL", city: "Richards Bay", countryId: "africa-do-sul", leagueId: "south-africa-premiership", primary: "#2459aa", secondary: "#ffffff", reputation: 1, strength: 62, academy: 3 },
 ];
 
-// A-League Men 2025/26: os dois clubes neozelandeses disputam a liga australiana,
+// A-League Men 2026/27: os dois clubes neozelandeses disputam a liga australiana,
 // mas preservam país e identidade para mercado, base e Mundial.
 const AUSTRALIA_CLUBS: Club[] = [
   { id: "melbourne-city", name: "Melbourne City Football Club", shortName: "Melbourne City", abbr: "MCY", city: "Melbourne", countryId: "australia", leagueId: "a-league", primary: "#69b3e7", secondary: "#ffffff", reputation: 4, strength: 73, academy: 4 },
@@ -1085,7 +1085,7 @@ const MOROCCO_CLUBS: Club[] = [
   { id: "far-rabat", name: "Association Sportive des Forces Armées Royales", shortName: "FAR Rabat", abbr: "FAR", city: "Rabat", countryId: "marrocos", leagueId: "botola-pro", primary: "#111111", secondary: "#d71920", reputation: 4, strength: 75, academy: 5 },
   { id: "maghreb-fes", name: "Maghreb Association Sportive de Fès", shortName: "Maghreb Fès", abbr: "MAS", city: "Fès", countryId: "marrocos", leagueId: "botola-pro", primary: "#f2b705", secondary: "#111111", reputation: 3, strength: 71, academy: 4 },
   { id: "fus-rabat", name: "Fath Union Sport", shortName: "FUS Rabat", abbr: "FUS", city: "Rabat", countryId: "marrocos", leagueId: "botola-pro", primary: "#d71920", secondary: "#ffffff", reputation: 3, strength: 70, academy: 5 },
-  { id: "olympic-safi", name: "Olympic Club de Safi", shortName: "Olympic Safi", abbr: "OCS", city: "Safi", countryId: "marrocos", leagueId: "botola-pro", primary: "#274b9f", secondary: "#d71920", reputation: 3, strength: 69, academy: 3 },
+  { id: "widad-temara", name: "Widad Témara", shortName: "Widad Témara", abbr: "WST", city: "Témara", countryId: "marrocos", leagueId: "botola-pro", primary: "#d61c2c", secondary: "#ffffff", reputation: 1, strength: 63, academy: 3 },
   { id: "ittihad-tanger", name: "Ittihad Riadhi de Tanger", shortName: "Ittihad Tanger", abbr: "IRT", city: "Tânger", countryId: "marrocos", leagueId: "botola-pro", primary: "#274b9f", secondary: "#ffffff", reputation: 3, strength: 69, academy: 3 },
   { id: "difaa-el-jadida", name: "Difaâ Hassani El Jadidi", shortName: "Difaâ El Jadida", abbr: "DHJ", city: "El Jadida", countryId: "marrocos", leagueId: "botola-pro", primary: "#08783e", secondary: "#ffffff", reputation: 3, strength: 68, academy: 4 },
   { id: "hassania-agadir", name: "Hassania Union Sport d'Agadir", shortName: "Hassania Agadir", abbr: "HUSA", city: "Agadir", countryId: "marrocos", leagueId: "botola-pro", primary: "#d71920", secondary: "#ffffff", reputation: 3, strength: 68, academy: 4 },
@@ -1093,8 +1093,8 @@ const MOROCCO_CLUBS: Club[] = [
   { id: "union-touarga", name: "Union Touarga Sportif", shortName: "Union Touarga", abbr: "UTS", city: "Rabat", countryId: "marrocos", leagueId: "botola-pro", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 66, academy: 4 },
   { id: "renaissance-zemamra", name: "Renaissance Club Athletic Zemamra", shortName: "RCA Zemamra", abbr: "RCZ", city: "Zemamra", countryId: "marrocos", leagueId: "botola-pro", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 65, academy: 2 },
   { id: "kawkab-marrakech", name: "Kawkab Athlétique Club de Marrakech", shortName: "Kawkab Marrakech", abbr: "KAC", city: "Marrakech", countryId: "marrocos", leagueId: "botola-pro", primary: "#d71920", secondary: "#ffffff", reputation: 3, strength: 65, academy: 4 },
-  { id: "olympique-dcheira", name: "Olympique Dcheira", shortName: "Olympique Dcheira", abbr: "ODC", city: "Dcheira", countryId: "marrocos", leagueId: "botola-pro", primary: "#08783e", secondary: "#ffffff", reputation: 1, strength: 62, academy: 2 },
-  { id: "yacoub-el-mansour", name: "Union Sportive Yacoub El Mansour", shortName: "Yacoub El Mansour", abbr: "USYM", city: "Rabat", countryId: "marrocos", leagueId: "botola-pro", primary: "#f2b705", secondary: "#111111", reputation: 1, strength: 61, academy: 3 },
+  { id: "moghreb-tetouan", name: "Moghreb Tétouan", shortName: "Moghreb Tétouan", abbr: "MAT", city: "Tétouan", countryId: "marrocos", leagueId: "botola-pro", primary: "#de1726", secondary: "#ffffff", reputation: 1, strength: 65, academy: 3 },
+  { id: "amal-tiznit", name: "US Amal Tiznit", shortName: "US Amal Tiznit", abbr: "UST", city: "Tiznit", countryId: "marrocos", leagueId: "botola-pro", primary: "#1552a2", secondary: "#ffffff", reputation: 1, strength: 62, academy: 3 },
 ];
 
 const GREECE_CLUBS: Club[] = [
@@ -1110,8 +1110,8 @@ const GREECE_CLUBS: Club[] = [
   { id: "volos", name: "Volos New Football Club", shortName: "Volos", abbr: "VOL", city: "Volos", countryId: "grecia", leagueId: "super-league-greece", primary: "#274b9f", secondary: "#d71920", reputation: 2, strength: 66, academy: 3 },
   { id: "panetolikos", name: "Panetolikos Football Club", shortName: "Panetolikos", abbr: "PNT", city: "Agrínio", countryId: "grecia", leagueId: "super-league-greece", primary: "#f2b705", secondary: "#274b9f", reputation: 2, strength: 65, academy: 3 },
   { id: "kifisia", name: "Athlitiki Enosi Kifisia Football Club", shortName: "Kifisia", abbr: "KIF", city: "Kifisia", countryId: "grecia", leagueId: "super-league-greece", primary: "#274b9f", secondary: "#ffffff", reputation: 1, strength: 64, academy: 3 },
-  { id: "ael-larissa", name: "Athlitiki Enosi Larissa Football Club", shortName: "AEL Larissa", abbr: "AEL", city: "Larissa", countryId: "grecia", leagueId: "super-league-greece", primary: "#8c1b3f", secondary: "#ffffff", reputation: 2, strength: 63, academy: 4 },
-  { id: "panserraikos", name: "Panserraikos Football Club", shortName: "Panserraikos", abbr: "PNS", city: "Serres", countryId: "grecia", leagueId: "super-league-greece", primary: "#d71920", secondary: "#ffffff", reputation: 1, strength: 61, academy: 3 },
+  { id: "iraklis", name: "Iraklis", shortName: "Iraklis", abbr: "IRA", city: "Salônica", countryId: "grecia", leagueId: "super-league-greece", primary: "#1173bb", secondary: "#ffffff", reputation: 2, strength: 66, academy: 3 },
+  { id: "kalamata", name: "Kalamata", shortName: "Kalamata", abbr: "KAL", city: "Kalamata", countryId: "grecia", leagueId: "super-league-greece", primary: "#111111", secondary: "#ffffff", reputation: 1, strength: 65, academy: 3 },
 ];
 
 const BOLIVIA_CLUBS: Club[] = [
@@ -1124,7 +1124,7 @@ const BOLIVIA_CLUBS: Club[] = [
   { id: "nacional-potosi", name: "Club Atlético Nacional Potosí", shortName: "Nacional Potosí", abbr: "NAP", city: "Potosí", countryId: "bolivia", leagueId: "liga-boliviana", primary: "#d71920", secondary: "#ffffff", reputation: 3, strength: 67, academy: 3 },
   { id: "independiente-petrolero", name: "Club Independiente Petrolero", shortName: "Independiente Petrolero", abbr: "IND", city: "Sucre", countryId: "bolivia", leagueId: "liga-boliviana", primary: "#d71920", secondary: "#111111", reputation: 3, strength: 66, academy: 3 },
   { id: "universitario-vinto", name: "Fútbol Club Universitario", shortName: "Universitario Vinto", abbr: "UNI", city: "Vinto", countryId: "bolivia", leagueId: "liga-boliviana", primary: "#d71920", secondary: "#274b9f", reputation: 2, strength: 65, academy: 4 },
-  { id: "gv-san-jose", name: "Gualberto Villarroel Club Deportivo San José", shortName: "GV San José", abbr: "GVS", city: "Oruro", countryId: "bolivia", leagueId: "liga-boliviana", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 65, academy: 3 },
+  { id: "san-juan-bol", name: "Integración del Norte San Juan FC", shortName: "IN San Juan", abbr: "SJU", city: "San Juan de Yapacaní", countryId: "bolivia", leagueId: "liga-boliviana", primary: "#f3771b", secondary: "#198a3b", reputation: 1, strength: 58, academy: 2 },
   { id: "guabira", name: "Club Deportivo Guabirá", shortName: "Guabirá", abbr: "GUA", city: "Montero", countryId: "bolivia", leagueId: "liga-boliviana", primary: "#d71920", secondary: "#ffffff", reputation: 2, strength: 64, academy: 3 },
   { id: "san-antonio-bulo-bulo", name: "Club Deportivo San Antonio Bulo Bulo", shortName: "San Antonio", abbr: "SAB", city: "Entre Ríos", countryId: "bolivia", leagueId: "liga-boliviana", primary: "#08783e", secondary: "#ffffff", reputation: 2, strength: 64, academy: 2 },
   { id: "real-tomayapo", name: "Club Deportivo Real Tomayapo", shortName: "Real Tomayapo", abbr: "TOM", city: "Tarija", countryId: "bolivia", leagueId: "liga-boliviana", primary: "#d71920", secondary: "#274b9f", reputation: 2, strength: 63, academy: 2 },
@@ -1145,9 +1145,9 @@ const VENEZUELA_CLUBS: Club[] = [
   { id: "portuguesa-ven", name: "Portuguesa Fútbol Club", shortName: "Portuguesa FC", abbr: "POR", city: "Acarigua", countryId: "venezuela", leagueId: "liga-futve", primary: "#d71920", secondary: "#111111", reputation: 3, strength: 66, academy: 4 },
   { id: "estudiantes-merida", name: "Estudiantes de Mérida Fútbol Club", shortName: "Estudiantes Mérida", abbr: "EME", city: "Mérida", countryId: "venezuela", leagueId: "liga-futve", primary: "#d71920", secondary: "#274b9f", reputation: 3, strength: 66, academy: 5 },
   { id: "zamora-ven", name: "Zamora Fútbol Club", shortName: "Zamora FC", abbr: "ZAM", city: "Barinas", countryId: "venezuela", leagueId: "liga-futve", primary: "#111111", secondary: "#ffffff", reputation: 3, strength: 65, academy: 4 },
-  { id: "anzoategui-fc", name: "Anzoátegui Fútbol Club", shortName: "Anzoátegui", abbr: "ANZ", city: "Puerto La Cruz", countryId: "venezuela", leagueId: "liga-futve", primary: "#f2b705", secondary: "#d71920", reputation: 2, strength: 63, academy: 3 },
+  { id: "rayo-zuliano", name: "Rayo Zuliano", shortName: "Rayo Zuliano", abbr: "RZU", city: "Maracaibo", countryId: "venezuela", leagueId: "liga-futve", primary: "#16499b", secondary: "#ffdc14", reputation: 1, strength: 61, academy: 2 },
   { id: "trujillanos", name: "Trujillanos Fútbol Club", shortName: "Trujillanos", abbr: "TRU", city: "Valera", countryId: "venezuela", leagueId: "liga-futve", primary: "#f2b705", secondary: "#8c1b3f", reputation: 2, strength: 61, academy: 4 },
-  { id: "yaracuyanos", name: "Yaracuyanos Fútbol Club", shortName: "Yaracuyanos", abbr: "YAR", city: "San Felipe", countryId: "venezuela", leagueId: "liga-futve", primary: "#274b9f", secondary: "#ffffff", reputation: 1, strength: 59, academy: 3 },
+  { id: "barquisimeto-sc", name: "Barquisimeto SC", shortName: "Barquisimeto SC", abbr: "BSC", city: "Barquisimeto", countryId: "venezuela", leagueId: "liga-futve", primary: "#5b1d1c", secondary: "#ff7438", reputation: 1, strength: 58, academy: 2 },
 ];
 
 // Expansão Norte/Leste Europeu — Denmark
@@ -1162,8 +1162,8 @@ const DENMARK_CLUBS: Club[] = [
   { id: "viborg", name: "Viborg Fodsports Forening", shortName: "Viborg FF", abbr: "VFF", city: "Viborg", countryId: "dinamarca", leagueId: "danish-superliga", primary: "#08783e", secondary: "#ffffff", reputation: 2, strength: 66, academy: 4 },
   { id: "ob-odense", name: "Odense Boldklub", shortName: "OB", abbr: "OB", city: "Odense", countryId: "dinamarca", leagueId: "danish-superliga", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 65, academy: 4 },
   { id: "sonderjyske", name: "Sønderjyske Fodbold", shortName: "Sønderjyske", abbr: "SON", city: "Haderslev", countryId: "dinamarca", leagueId: "danish-superliga", primary: "#4a9fd6", secondary: "#ffffff", reputation: 1, strength: 62, academy: 3 },
-  { id: "vejle", name: "Vejle Boldklub", shortName: "Vejle BK", abbr: "VEJ", city: "Vejle", countryId: "dinamarca", leagueId: "danish-superliga", primary: "#d71920", secondary: "#ffffff", reputation: 2, strength: 62, academy: 4 },
-  { id: "fredericia", name: "Fodbold Club Fredericia", shortName: "FC Fredericia", abbr: "FRE", city: "Fredericia", countryId: "dinamarca", leagueId: "danish-superliga", primary: "#d71920", secondary: "#111111", reputation: 1, strength: 59, academy: 3 },
+  { id: "horsens", name: "AC Horsens", shortName: "AC Horsens", abbr: "ACH", city: "Horsens", countryId: "dinamarca", leagueId: "danish-superliga", primary: "#ffdb18", secondary: "#111111", reputation: 2, strength: 66, academy: 3 },
+  { id: "lyngby", name: "Lyngby BK", shortName: "Lyngby BK", abbr: "LBK", city: "Kongens Lyngby", countryId: "dinamarca", leagueId: "danish-superliga", primary: "#16498e", secondary: "#ffffff", reputation: 2, strength: 67, academy: 3 },
 ];
 
 // Expansão Norte/Leste Europeu — Norway
@@ -1182,8 +1182,8 @@ const NORWAY_CLUBS: Club[] = [
   { id: "kfum-oslo", name: "KFUM-Kameratene Oslo", shortName: "KFUM Oslo", abbr: "KFU", city: "Oslo", countryId: "noruega", leagueId: "eliteserien", primary: "#d71920", secondary: "#ffffff", reputation: 1, strength: 64, academy: 4 },
   { id: "kristiansund", name: "Kristiansund Ballklubb", shortName: "Kristiansund BK", abbr: "KBK", city: "Kristiansund", countryId: "noruega", leagueId: "eliteserien", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 63, academy: 3 },
   { id: "sandefjord", name: "Sandefjord Fotball", shortName: "Sandefjord", abbr: "SAN", city: "Sandefjord", countryId: "noruega", leagueId: "eliteserien", primary: "#274b9f", secondary: "#d71920", reputation: 1, strength: 62, academy: 3 },
-  { id: "aalesund", name: "Aalesunds Fotballklubb", shortName: "Aalesund", abbr: "AAF", city: "Ålesund", countryId: "noruega", leagueId: "eliteserien", primary: "#f58220", secondary: "#274b9f", reputation: 2, strength: 61, academy: 4 },
-  { id: "start", name: "Idrettsklubben Start", shortName: "IK Start", abbr: "STA", city: "Kristiansand", countryId: "noruega", leagueId: "eliteserien", primary: "#f2b705", secondary: "#111111", reputation: 2, strength: 60, academy: 4 },
+  { id: "stromsgodset", name: "Strømsgodset", shortName: "Strømsgodset", abbr: "SIF", city: "Drammen", countryId: "noruega", leagueId: "eliteserien", primary: "#063269", secondary: "#ffffff", reputation: 2, strength: 66, academy: 3 },
+  { id: "haugesund", name: "Haugesund", shortName: "Haugesund", abbr: "FKH", city: "Haugesund", countryId: "noruega", leagueId: "eliteserien", primary: "#ffffff", secondary: "#005baf", reputation: 1, strength: 65, academy: 3 },
 ];
 
 // Expansão Norte/Leste Europeu — Sweden
@@ -1198,10 +1198,10 @@ const SWEDEN_CLUBS: Club[] = [
   { id: "ifk-goteborg", name: "Idrottsföreningen Kamraterna Göteborg", shortName: "IFK Göteborg", abbr: "IFK", city: "Gothenburg", countryId: "suecia", leagueId: "allsvenskan", primary: "#274b9f", secondary: "#ffffff", reputation: 4, strength: 69, academy: 5 },
   { id: "gais", name: "Göteborgs Atlet- och Idrottssällskap", shortName: "GAIS", abbr: "GAI", city: "Gothenburg", countryId: "suecia", leagueId: "allsvenskan", primary: "#08783e", secondary: "#111111", reputation: 2, strength: 67, academy: 4 },
   { id: "sirius", name: "Idrottsklubben Sirius Fotboll", shortName: "IK Sirius", abbr: "SIR", city: "Uppsala", countryId: "suecia", leagueId: "allsvenskan", primary: "#274b9f", secondary: "#111111", reputation: 2, strength: 65, academy: 4 },
-  { id: "halmstad", name: "Halmstads Bollklubb", shortName: "Halmstads BK", abbr: "HBK", city: "Halmstad", countryId: "suecia", leagueId: "allsvenskan", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 64, academy: 4 },
+  { id: "falkenberg", name: "Falkenbergs FF", shortName: "Falkenbergs FF", abbr: "FFF", city: "Falkenberg", countryId: "suecia", leagueId: "allsvenskan", primary: "#ffdb18", secondary: "#16498e", reputation: 1, strength: 63, academy: 3 },
   { id: "brommapojkarna", name: "Idrottsföreningen Brommapojkarna", shortName: "IF Brommapojkarna", abbr: "BP", city: "Estocolmo", countryId: "suecia", leagueId: "allsvenskan", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 64, academy: 5 },
   { id: "kalmar", name: "Kalmar Fotbollförening", shortName: "Kalmar FF", abbr: "KFF", city: "Kalmar", countryId: "suecia", leagueId: "allsvenskan", primary: "#d71920", secondary: "#ffffff", reputation: 2, strength: 63, academy: 4 },
-  { id: "degerfors", name: "Degerfors Idrottsförening", shortName: "Degerfors IF", abbr: "DEG", city: "Degerfors", countryId: "suecia", leagueId: "allsvenskan", primary: "#d71920", secondary: "#ffffff", reputation: 2, strength: 62, academy: 4 },
+  { id: "norrkoping", name: "IFK Norrköping", shortName: "IFK Norrköping", abbr: "NOR", city: "Norrköping", countryId: "suecia", leagueId: "allsvenskan", primary: "#ffffff", secondary: "#154b95", reputation: 2, strength: 67, academy: 3 },
   { id: "vasteras", name: "Västerås Sportklubb Fotboll", shortName: "Västerås SK", abbr: "VSK", city: "Västerås", countryId: "suecia", leagueId: "allsvenskan", primary: "#08783e", secondary: "#ffffff", reputation: 1, strength: 61, academy: 4 },
   { id: "orgryte", name: "Örgryte Idrottssällskap", shortName: "Örgryte IS", abbr: "OIS", city: "Gothenburg", countryId: "suecia", leagueId: "allsvenskan", primary: "#d71920", secondary: "#274b9f", reputation: 2, strength: 60, academy: 4 },
 ];
@@ -1219,13 +1219,13 @@ const POLAND_CLUBS: Club[] = [
   { id: "piast-gliwice", name: "Gliwicki Klub Sportowy Piast Gliwice", shortName: "Piast Gliwice", abbr: "PIA", city: "Gliwice", countryId: "polonia", leagueId: "ekstraklasa", primary: "#274b9f", secondary: "#d71920", reputation: 3, strength: 68, academy: 4 },
   { id: "gks-katowice", name: "GKS Katowice", shortName: "GKS Katowice", abbr: "GKS", city: "Katowice", countryId: "polonia", leagueId: "ekstraklasa", primary: "#f2b705", secondary: "#08783e", reputation: 3, strength: 67, academy: 4 },
   { id: "motor-lublin", name: "Motor Lublin", shortName: "Motor Lublin", abbr: "MOT", city: "Lublin", countryId: "polonia", leagueId: "ekstraklasa", primary: "#f2b705", secondary: "#ffffff", reputation: 2, strength: 67, academy: 4 },
-  { id: "lechia-gdansk", name: "Klub Sportowy Lechia Gdańsk", shortName: "Lechia Gdańsk", abbr: "LGD", city: "Gdańsk", countryId: "polonia", leagueId: "ekstraklasa", primary: "#08783e", secondary: "#ffffff", reputation: 3, strength: 66, academy: 5 },
+  { id: "wisla-krakow", name: "Wisła Kraków", shortName: "Wisła Kraków", abbr: "WIS", city: "Cracóvia", countryId: "polonia", leagueId: "ekstraklasa", primary: "#ce182b", secondary: "#ffffff", reputation: 2, strength: 69, academy: 3 },
   { id: "korona-kielce", name: "Korona Kielce", shortName: "Korona Kielce", abbr: "KOR", city: "Kielce", countryId: "polonia", leagueId: "ekstraklasa", primary: "#f2b705", secondary: "#d71920", reputation: 2, strength: 66, academy: 4 },
   { id: "radomiak-radom", name: "Radomiak Radom", shortName: "Radomiak Radom", abbr: "RAD", city: "Radom", countryId: "polonia", leagueId: "ekstraklasa", primary: "#08783e", secondary: "#ffffff", reputation: 2, strength: 65, academy: 4 },
   { id: "zaglebie-lubin", name: "Zagłębie Lubin", shortName: "Zagłębie Lubin", abbr: "ZAG", city: "Lubin", countryId: "polonia", leagueId: "ekstraklasa", primary: "#f58220", secondary: "#ffffff", reputation: 3, strength: 65, academy: 5 },
   { id: "wisla-plock", name: "Wisła Płock", shortName: "Wisła Płock", abbr: "WPL", city: "Płock", countryId: "polonia", leagueId: "ekstraklasa", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 63, academy: 4 },
-  { id: "arka-gdynia", name: "Arka Gdynia", shortName: "Arka Gdynia", abbr: "ARK", city: "Gdynia", countryId: "polonia", leagueId: "ekstraklasa", primary: "#f2b705", secondary: "#274b9f", reputation: 3, strength: 62, academy: 4 },
-  { id: "bruk-bet-termalica", name: "Bruk-Bet Termalica Nieciecza", shortName: "Bruk-Bet Termalica", abbr: "BBT", city: "Nieciecza", countryId: "polonia", leagueId: "ekstraklasa", primary: "#f58220", secondary: "#274b9f", reputation: 1, strength: 60, academy: 3 },
+  { id: "slask-wroclaw", name: "Śląsk Wrocław", shortName: "Śląsk Wrocław", abbr: "SLA", city: "Wrocław", countryId: "polonia", leagueId: "ekstraklasa", primary: "#14703c", secondary: "#ffffff", reputation: 2, strength: 68, academy: 3 },
+  { id: "wieczysta", name: "Wieczysta Kraków", shortName: "Wieczysta Kraków", abbr: "WIE", city: "Cracóvia", countryId: "polonia", leagueId: "ekstraklasa", primary: "#ffdb00", secondary: "#111111", reputation: 1, strength: 66, academy: 3 },
 ];
 
 // Expansão Norte/Leste Europeu — Croatia
@@ -1239,14 +1239,13 @@ const CROATIA_CLUBS: Club[] = [
   { id: "lokomotiva-zagreb", name: "Nogometni Klub Lokomotiva Zagreb", shortName: "Lokomotiva", abbr: "LOK", city: "Zagreb", countryId: "croacia", leagueId: "hnl", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 65, academy: 5 },
   { id: "slaven-belupo", name: "Nogometni Klub Slaven Belupo", shortName: "Slaven Belupo", abbr: "SLA", city: "Koprivnica", countryId: "croacia", leagueId: "hnl", primary: "#274b9f", secondary: "#d71920", reputation: 2, strength: 63, academy: 4 },
   { id: "gorica-cro", name: "Hrvatski Nogometni Klub Gorica", shortName: "HNK Gorica", abbr: "GOR", city: "Velika Gorica", countryId: "croacia", leagueId: "hnl", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 62, academy: 4 },
-  { id: "vukovar-1991", name: "Hrvatski Nogometni Klub Vukovar 1991", shortName: "Vukovar 1991", abbr: "VUK", city: "Vukovar", countryId: "croacia", leagueId: "hnl", primary: "#274b9f", secondary: "#ffffff", reputation: 1, strength: 58, academy: 3 },
+  { id: "rudes", name: "NK Rudeš", shortName: "NK Rudeš", abbr: "RUD", city: "Zagreb", countryId: "croacia", leagueId: "hnl", primary: "#1a4d9c", secondary: "#ffffff", reputation: 1, strength: 63, academy: 3 },
 ];
 
 // Expansão Norte/Leste Europeu — Serbia
 const SERBIA_CLUBS: Club[] = [
   { id: "red-star-belgrade", name: "Fudbalski Klub Crvena zvezda", shortName: "Estrela Vermelha", abbr: "CZV", city: "Belgrado", countryId: "servia", leagueId: "serbian-superliga", primary: "#d71920", secondary: "#ffffff", reputation: 5, strength: 80, academy: 5 },
   { id: "partizan", name: "Fudbalski Klub Partizan", shortName: "Partizan", abbr: "PAR", city: "Belgrado", countryId: "servia", leagueId: "serbian-superliga", primary: "#111111", secondary: "#ffffff", reputation: 5, strength: 76, academy: 5 },
-  { id: "tsc-backa-topola", name: "Fudbalski Klub TSC", shortName: "TSC Bačka Topola", abbr: "TSC", city: "Bačka Topola", countryId: "servia", leagueId: "serbian-superliga", primary: "#274b9f", secondary: "#ffffff", reputation: 3, strength: 71, academy: 5 },
   { id: "vojvodina", name: "Fudbalski Klub Vojvodina", shortName: "Vojvodina", abbr: "VOJ", city: "Novi Sad", countryId: "servia", leagueId: "serbian-superliga", primary: "#d71920", secondary: "#ffffff", reputation: 4, strength: 70, academy: 5 },
   { id: "cukaricki", name: "Fudbalski Klub Čukarički", shortName: "Čukarički", abbr: "CUK", city: "Belgrado", countryId: "servia", leagueId: "serbian-superliga", primary: "#111111", secondary: "#ffffff", reputation: 3, strength: 69, academy: 5 },
   { id: "radnicki-1923", name: "Fudbalski Klub Radnički 1923", shortName: "Radnički 1923", abbr: "R23", city: "Kragujevac", countryId: "servia", leagueId: "serbian-superliga", primary: "#d71920", secondary: "#ffffff", reputation: 3, strength: 68, academy: 4 },
@@ -1255,9 +1254,8 @@ const SERBIA_CLUBS: Club[] = [
   { id: "mladost-lucani", name: "Fudbalski Klub Mladost Lučani", shortName: "Mladost Lučani", abbr: "MLA", city: "Lučani", countryId: "servia", leagueId: "serbian-superliga", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 65, academy: 4 },
   { id: "radnicki-nis", name: "Fudbalski Klub Radnički Niš", shortName: "Radnički Niš", abbr: "RNI", city: "Niš", countryId: "servia", leagueId: "serbian-superliga", primary: "#d71920", secondary: "#ffffff", reputation: 3, strength: 65, academy: 4 },
   { id: "zeleznicar-pancevo", name: "Fudbalski Klub Železničar Pančevo", shortName: "Železničar", abbr: "ZEL", city: "Pančevo", countryId: "servia", leagueId: "serbian-superliga", primary: "#274b9f", secondary: "#d71920", reputation: 2, strength: 64, academy: 4 },
-  { id: "spartak-subotica", name: "Fudbalski Klub Spartak Subotica", shortName: "Spartak Subotica", abbr: "SPS", city: "Subotica", countryId: "servia", leagueId: "serbian-superliga", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 63, academy: 4 },
-  { id: "napredak", name: "Fudbalski Klub Napredak Kruševac", shortName: "Napredak", abbr: "NAP", city: "Kruševac", countryId: "servia", leagueId: "serbian-superliga", primary: "#d71920", secondary: "#ffffff", reputation: 2, strength: 62, academy: 4 },
-  { id: "javor", name: "Fudbalski Klub Javor Ivanjica", shortName: "Javor-Matis", abbr: "JAV", city: "Ivanjica", countryId: "servia", leagueId: "serbian-superliga", primary: "#d71920", secondary: "#111111", reputation: 2, strength: 61, academy: 3 },
+  { id: "zemun", name: "FK Zemun", shortName: "FK Zemun", abbr: "ZEM", city: "Belgrado", countryId: "servia", leagueId: "serbian-superliga", primary: "#007547", secondary: "#205ea0", reputation: 1, strength: 62, academy: 3 },
+  { id: "macva", name: "Mačva Šabac", shortName: "Mačva Šabac", abbr: "MAC", city: "Šabac", countryId: "servia", leagueId: "serbian-superliga", primary: "#d71c27", secondary: "#111111", reputation: 1, strength: 62, academy: 3 },
   { id: "radnik-surdulica", name: "Fudbalski Klub Radnik Surdulica", shortName: "Radnik Surdulica", abbr: "RAD", city: "Surdulica", countryId: "servia", leagueId: "serbian-superliga", primary: "#274b9f", secondary: "#ffffff", reputation: 1, strength: 60, academy: 3 },
   { id: "imt-belgrade", name: "Fudbalski Klub IMT", shortName: "IMT", abbr: "IMT", city: "Belgrado", countryId: "servia", leagueId: "serbian-superliga", primary: "#d71920", secondary: "#ffffff", reputation: 1, strength: 59, academy: 4 },
 ];
@@ -1273,7 +1271,7 @@ const CZECH_CLUBS: Club[] = [
   { id: "hradec-kralove", name: "Football Club Hradec Králové", shortName: "Hradec Králové", abbr: "HKR", city: "Hradec Králové", countryId: "republica-tcheca", leagueId: "chance-liga", primary: "#111111", secondary: "#ffffff", reputation: 2, strength: 69, academy: 4 },
   { id: "bohemians-1905", name: "Bohemians Praha 1905", shortName: "Bohemians 1905", abbr: "BOH", city: "Praga", countryId: "republica-tcheca", leagueId: "chance-liga", primary: "#08783e", secondary: "#ffffff", reputation: 3, strength: 68, academy: 4 },
   { id: "mlada-boleslav", name: "Fotbalový Klub Mladá Boleslav", shortName: "Mladá Boleslav", abbr: "MLB", city: "Mladá Boleslav", countryId: "republica-tcheca", leagueId: "chance-liga", primary: "#274b9f", secondary: "#ffffff", reputation: 3, strength: 68, academy: 4 },
-  { id: "karvina", name: "Městský Fotbalový Klub Karviná", shortName: "Karviná", abbr: "KAR", city: "Karviná", countryId: "republica-tcheca", leagueId: "chance-liga", primary: "#08783e", secondary: "#ffffff", reputation: 2, strength: 67, academy: 4 },
+  { id: "zbrojovka-brno", name: "Zbrojovka Brno", shortName: "Zbrojovka Brno", abbr: "ZBR", city: "Brno", countryId: "republica-tcheca", leagueId: "chance-liga", primary: "#db1c26", secondary: "#ffffff", reputation: 2, strength: 66, academy: 3 },
   { id: "teplice", name: "Fotbalový Klub Teplice", shortName: "Teplice", abbr: "TEP", city: "Teplice", countryId: "republica-tcheca", leagueId: "chance-liga", primary: "#f2b705", secondary: "#274b9f", reputation: 2, strength: 66, academy: 4 },
   { id: "slovacko", name: "Football Club Slovácko", shortName: "Slovácko", abbr: "SLO", city: "Uherské Hradiště", countryId: "republica-tcheca", leagueId: "chance-liga", primary: "#274b9f", secondary: "#ffffff", reputation: 2, strength: 65, academy: 4 },
   { id: "pardubice", name: "Fotbalový Klub Pardubice", shortName: "Pardubice", abbr: "PAR", city: "Pardubice", countryId: "republica-tcheca", leagueId: "chance-liga", primary: "#d71920", secondary: "#ffffff", reputation: 2, strength: 64, academy: 4 },
@@ -1295,7 +1293,7 @@ export const CLUBS: Club[] = [
   ...RUSSIA_UKRAINE_CLUBS,
   ...MIDDLE_EAST_CLUBS,
   ...TUNISIA_CLUBS,
-  ...ARGENTINA_B_CLUBS,
+  ...ARGENTINA_LEAGUE_CLUBS,
   ...ARGENTINA_CLUBS,
   ...URUGUAY_CLUBS,
   ...CHILE_CLUBS,
@@ -1324,8 +1322,15 @@ export const CLUBS: Club[] = [
   ...COSTA_RICA_CLUBS,
   ...THAILAND_CLUBS,
   ...EASTERN_EUROPE_CLUBS,
-  { id: "girona", name: "Girona Futbol Club", shortName: "Girona", abbr: "GIR", city: "Girona", countryId: "espanha", leagueId: "laliga", primary: "#d71920", secondary: "#ffffff", reputation: 3, strength: 78, academy: 4 },
 ];
+
+// A lista ativa recebe também as segundas divisões instaladas após a importação.
+const legacyClubsById = new Map(LEGACY_CLUBS.map((club) => [club.id, club]));
+
+export function findClubById(id: string | undefined): Club | undefined {
+  if (!id) return undefined;
+  return CLUBS.find((club) => club.id === id) ?? legacyClubsById.get(id);
+}
 
 export const FORMATIONS: Formation[] = [
   { id: "artista", icon: "✦", title: "Bola no pé", subtitle: "Técnica acima de tudo", description: "Mais drible, passe e criatividade. O físico demora um pouco mais.", technical: 9, physical: 1, mental: 4, risk: 2, archetype: "O Artista" },

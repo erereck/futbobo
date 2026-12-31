@@ -23,7 +23,7 @@ const NEW_LEAGUES = [
 ];
 const club = (id) => CLUBS.find((item) => item.id === id);
 
-test("as cinco ligas novas existem com os elencos de 2026/27 e dados válidos", () => {
+test("as cinco ligas novas existem com os elencos de 2026/27 e 2027 e dados válidos", () => {
   assert.equal(new Set(CLUBS.map((item) => item.id)).size, CLUBS.length, "ids de clube únicos");
   for (const { id, countryId, clubs, confederation } of NEW_LEAGUES) {
     const league = LEAGUES.find((item) => item.id === id);
@@ -61,14 +61,14 @@ test("Primera Nacional é a segunda divisão argentina: acesso, copa, mercado e 
   assert.deepEqual(resolveExtraSecondDivisionPromotion("primera-nacional", 3, 0, 0), { topLeagueId: "liga-argentina", playoff: true });
   assert.equal(resolveExtraSecondDivisionPromotion("primera-nacional", 9, 0, 0), null);
   // Continental só ganhando a Copa Argentina.
-  const godoy = club("godoy-cruz");
+  const aldosivi = club("aldosivi");
   const league = LEAGUES.find((item) => item.id === "primera-nacional");
-  assert.equal(academy.initialContinentalSlot(godoy), null);
-  assert.equal(academy.continentalSlotAfterSeason(godoy, league, true, false, 1), null);
-  assert.equal(academy.continentalSlotAfterSeason(godoy, league, false, true, 9), "libertadores");
+  assert.equal(academy.initialContinentalSlot(aldosivi), null);
+  assert.equal(academy.continentalSlotAfterSeason(aldosivi, league, true, false, 1), null);
+  assert.equal(academy.continentalSlotAfterSeason(aldosivi, league, false, true, 9), "libertadores");
   // Mercado doméstico e sem seleção principal enquanto joga a segunda divisão.
   assert.ok(SECOND_DIVISION_LEAGUES.has("primera-nacional"));
-  assert.equal(canReceiveSeniorCallUp({ seniorNationalCallUp: false, currentLeagueId: "primera-nacional", currentClubId: "godoy-cruz", academyClubId: "godoy-cruz" }), false);
+  assert.equal(canReceiveSeniorCallUp({ seniorNationalCallUp: false, currentLeagueId: "primera-nacional", currentClubId: "aldosivi", academyClubId: "aldosivi" }), false);
   // Diretório: Argentina com as duas divisões, na ordem.
   const argentina = clubPickerGroups("", "argentina").find((group) => group.country.id === "argentina");
   assert.deepEqual(argentina.leagues.map(({ league: item, division }) => [item.id, division]), [["liga-argentina", 1], ["primera-nacional", 2]]);
@@ -151,4 +151,34 @@ test("Romênia, Bulgária, Chipre, Hungria, Costa Rica e Tailândia: elencos, va
   }
   for (const id of ["ferencvaros", "saprissa", "buriram-united", "ludogorets", "apoel", "fcsb"]) assert.ok(VERIFIED_CLUB_ASSET_IDS.has(id), id);
   assert.equal(VERIFIED_CLUB_ASSET_IDS.has("dunav-ruse"), false);
+});
+
+test("divisões de 2027 e 2026/27 têm os participantes da temporada e preservam os IDs", () => {
+  const expected = [
+    ["liga-argentina", 30, "godoy-cruz", "deportivo-madryn"],
+    ["primera-nacional", 36, "aldosivi", "estudiantes-rio-cuarto", "excursionistas", "arsenal-sarandi", "cipolletti", "san-martin-formosa"],
+    ["segunda-division", 22, "girona", "mallorca", "sabadell"],
+    ["serie-b-italia", 20, "hellas-verona", "vicenza"],
+    ["2-bundesliga", 18, "wolfsburg", "energie-cottbus"],
+    ["ligue-2", 18, "nantes", "sochaux"],
+    ["liga-portugal-2", 18, "avs", "amarante"],
+    ["k-league", 14, "suwon-bluewings", "suwon-fc"],
+    ["egypt-premier", 20, "abu-qir"],
+    ["serbian-superliga", 14, "zemun", "macva"],
+    ["eliteserien", 16, "haugesund", "stromsgodset"],
+    ["allsvenskan", 16, "norrkoping", "falkenberg"],
+  ];
+  for (const [leagueId, count, ...ids] of expected) {
+    const members = CLUBS.filter((item) => item.leagueId === leagueId);
+    assert.equal(members.length, count, leagueId);
+    for (const id of ids) assert.ok(members.some((item) => item.id === id), id);
+  }
+  for (const id of ["nueva-chicago", "guemes-santiago", "san-miguel-ar", "acassuso"]) assert.equal(club(id), undefined);
+  for (const item of CLUBS.filter((item) => leagueDivision(item.leagueId) > 1)) {
+    assert.equal(academy.initialContinentalSlot(item), null, item.id);
+    const league = LEAGUES.find((entry) => entry.id === item.leagueId);
+    assert.equal(academy.continentalSlotAfterSeason(item, league, true, false, 1), null, item.id);
+    const cupSlot = ["brasil", "argentina"].includes(league.countryId) ? "libertadores" : "europa";
+    assert.equal(academy.continentalSlotAfterSeason(item, league, false, true, 7), cupSlot, item.id);
+  }
 });

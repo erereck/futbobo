@@ -47,7 +47,7 @@ import {
 } from "../../career/save-system";
 import { SAVE_KEY } from "../../career/state";
 import type { WorldPlayer } from "../../career/world-player-model";
-import { CLUBS, COUNTRIES, LEAGUES } from "../../game-data";
+import { findClubById, CLUBS, COUNTRIES, LEAGUES } from "../../game-data";
 import { PlayerAppearancePortrait } from "../../PlayerAppearanceEditor";
 import {
   randomPlayerAppearance,
@@ -316,7 +316,7 @@ export default function ManagerGame({ onExit }: { onExit?: () => void }) {
         title: state.lastDecision.consequence,
       });
     state.history.slice(0, 4).forEach((match) => {
-      const rival = CLUBS.find((candidate) => candidate.id === match.opponentId);
+      const rival = findClubById(match.opponentId);
       items.push({
         id: `match-${match.id}`,
         title: `${club.shortName} ${match.score} ${rival?.shortName ?? "Adversário"} · ${match.competitionName}`,
@@ -1135,7 +1135,7 @@ export default function ManagerGame({ onExit }: { onExit?: () => void }) {
               .reverse()
               .map((record) => {
                 const recordClub =
-                  CLUBS.find((candidate) => candidate.id === record.clubId) ??
+                  findClubById(record.clubId) ??
                   club;
                 const originalIndex = state.seasonHistory.findIndex(
                   (candidate) =>
@@ -1319,7 +1319,7 @@ export default function ManagerGame({ onExit }: { onExit?: () => void }) {
                             <strong>
                               {record.season} ·{" "}
                               {
-                                CLUBS.find((item) => item.id === record.clubId)
+                                findClubById(record.clubId)
                                   ?.shortName
                               }
                             </strong>
@@ -1454,11 +1454,9 @@ export default function ManagerGame({ onExit }: { onExit?: () => void }) {
                 <div>
                   {state.history.slice(0, 12).map((item) => {
                     const itemClub =
-                      CLUBS.find((candidate) => candidate.id === item.clubId) ??
+                      findClubById(item.clubId) ??
                       club;
-                    const rival = CLUBS.find(
-                      (candidate) => candidate.id === item.opponentId,
-                    );
+                    const rival = findClubById(item.opponentId);
                     return (
                       <article key={item.id}>
                         <time>{item.season}</time>
@@ -1564,9 +1562,7 @@ export default function ManagerGame({ onExit }: { onExit?: () => void }) {
                         <strong>{player.name}</strong>
                         <small>
                           {
-                            CLUBS.find(
-                              (item) => item.id === player.currentClubId,
-                            )?.shortName
+                            findClubById(player.currentClubId)?.shortName
                           }
                         </small>
                         <span>{player.overall} OVR</span>
@@ -1639,9 +1635,7 @@ export default function ManagerGame({ onExit }: { onExit?: () => void }) {
                           <strong>{player.name}</strong>
                           <small>
                             {
-                              CLUBS.find(
-                                (item) => item.id === player.currentClubId,
-                              )?.shortName
+                              findClubById(player.currentClubId)?.shortName
                             }
                           </small>
                           <span>{money(marketFee(player))}</span>
@@ -1665,9 +1659,7 @@ export default function ManagerGame({ onExit }: { onExit?: () => void }) {
                   .reverse()
                   .map((record) => {
                     const recordClub =
-                      CLUBS.find(
-                        (candidate) => candidate.id === record.clubId,
-                      ) ?? club;
+                      findClubById(record.clubId) ?? club;
                     return (
                       <article
                         className={worldStyles.officialCard}

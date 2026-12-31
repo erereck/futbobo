@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { CLUBS, COUNTRIES, POSITIONS } from "../../../../game-data";
+import { findClubById, COUNTRIES, POSITIONS } from "../../../../game-data";
 import type { Club, Country } from "../../../../game-data";
 import type { GameState } from "../../../../career/model";
 import type { PlayerStoryPreset } from "../../../../player-stories";
@@ -20,7 +20,7 @@ export type IntroKit = { primary: string; secondary: string; club?: Club; countr
  */
 export function introKit(game: GameState): IntroKit {
   const country = COUNTRIES.find((item) => item.id === game.nationality) ?? COUNTRIES[0];
-  const club = !CREATION_PHASES.has(game.phase) && game.academyClubId ? CLUBS.find((item) => item.id === game.academyClubId) : undefined;
+  const club = !CREATION_PHASES.has(game.phase) && game.academyClubId ? findClubById(game.academyClubId) : undefined;
   return club ? { primary: club.primary, secondary: club.secondary, club, country } : { primary: country.primary, secondary: country.secondary, country };
 }
 

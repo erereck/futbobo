@@ -1,4 +1,4 @@
-import { CLUBS } from "../game-data";
+import { findClubById } from "../game-data";
 import { awardPrestige } from "./legacy-prestige";
 import type { GameState } from "./model";
 import type { WorldPlayer } from "./world-player-model";
@@ -32,7 +32,7 @@ function playersForState(state: GameState) {
 }
 
 function clubShortName(clubId: string) {
-  return CLUBS.find((club) => club.id === clubId)?.shortName ?? "clube desconhecido";
+  return findClubById(clubId)?.shortName ?? "clube desconhecido";
 }
 
 function ballonDorWins(player: WorldPlayer) {

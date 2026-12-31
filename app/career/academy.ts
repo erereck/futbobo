@@ -285,7 +285,7 @@ export function isEuropeanClub(club: Club) {
 export function initialContinentalSlot(club: Club): ContinentalSlot | null {
   // Suspensão de clubes russos nas competições da UEFA em 2026/27.
   if (club.countryId === "russia") return null;
-  if (club.leagueId === "brasileirao-b" || club.leagueId === "championship" || club.leagueId === "brasileirao-c" || club.leagueId === "brasileirao-d" || club.leagueId === "league-one" || club.leagueId === "league-two" || club.leagueId === "primera-nacional") return null;
+  if (leagueDivision(club.leagueId) > 1) return null;
   const confederation = clubConfederation(club);
   if (confederation === "SOUTH_AMERICA") return club.reputation >= 4 ? "libertadores" : club.reputation >= 3 ? "sudamericana" : null;
   if (confederation === "NORTH_AMERICA") return club.reputation >= 4 ? "concacaf" : null;
@@ -307,15 +307,12 @@ export function continentalSlotAfterSeason(
   leaguePosition: number,
 ): ContinentalSlot | null {
   if (club.countryId === "russia") return null;
-  if (league.id === "brasileirao-c" || league.id === "brasileirao-d") return cupChampion ? "libertadores" : null;
-  if (league.id === "league-one" || league.id === "league-two") return cupChampion ? "europa" : null;
-  const isSecondDivision = league.id === "brasileirao-b" || league.id === "championship" || league.id === "primera-nacional";
-  if (isSecondDivision) {
-    // Segunda divisão só vai ao continente ganhando a copa nacional (Copa do Brasil, FA Cup, Copa Argentina).
-    if (!cupChampion) return null;
-    return league.id === "championship" ? "europa" : "libertadores";
-  }
   const confederation = clubConfederation(club);
+  // Fora da elite, só o título da copa nacional dá vaga continental.
+  if (leagueDivision(league.id) > 1) {
+    if (!cupChampion) return null;
+    return confederation === "EUROPE" ? "europa" : "libertadores";
+  }
   if (confederation === "SOUTH_AMERICA") {
     if (leagueChampion || cupChampion || leaguePosition <= 6) return "libertadores";
     if (leaguePosition <= 12) return "sudamericana";

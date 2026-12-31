@@ -9,7 +9,7 @@ import { ensureContrastingKits } from "../botao/kits";
 import { hashSeed } from "../botao/rng";
 import type { BotaoMatchSetup, BotaoRules, BotaoTeam } from "../botao/types";
 import { crestDataUrl } from "../bobonline/teams/crest";
-import { CLUBS, type PositionKey } from "../game-data";
+import { findClubById, type PositionKey } from "../game-data";
 import { visualRosterForMatch, type PlayerAppearance } from "../player-appearance";
 import type { Peneira, PeneiraOpponent, PeneiraStage } from "./model";
 import { PENEIRA_PLAYER_OVERALL, PENEIRA_STAGE_INFO, PENEIRA_TEAM_STRENGTH } from "./peneira";
@@ -24,7 +24,7 @@ const PENEIRA_BIBS: Record<PeneiraStage, readonly [string, string]> = {
 /** Escudo do adversário: o do clube de verdade, ou o desenhado na hora para o time inventado. */
 export function peneiraOpponentBadge(opponent: PeneiraOpponent): string | undefined {
   if (opponent.clubId) {
-    const club = CLUBS.find((item) => item.id === opponent.clubId);
+    const club = findClubById(opponent.clubId);
     return club ? clubBadgePath(club) : undefined;
   }
   return crestDataUrl({ abbr: opponent.abbr, primary: opponent.primary, secondary: opponent.secondary, crest: opponent.crest ?? 0 });

@@ -141,7 +141,7 @@ test("aceite registra compra e empréstimo, preserva salário e volta após trê
   const offer = cityOffer(state);
   const loaned = completeSimulationTransfer({ ...state, transferMarketOffers: [offer] }, offer.clubId);
   assert.equal(loaned.currentClubId, "girona");
-  assert.equal(loaned.currentLeagueId, "laliga");
+  assert.equal(loaned.currentLeagueId, "segunda-division");
   assert.equal(loaned.activeLoan.parentClubId, "man-city");
   assert.equal(loaned.loanParentClubId, "man-city");
   assert.equal(loaned.loanEndSeason, state.season + 3);
